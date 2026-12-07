@@ -25,7 +25,8 @@ export type UseCase = {
 export type OfferPricing =
   | { kind: "forfait"; amount: number; note: string }
   | { kind: "from"; amount: number; note: string }
-  | { kind: "perDay"; amount: number; groupMax: number; note: string }
+  /** Prix par participant et par journée, avec un minimum de participants facturés et une taille de groupe maximale. */
+  | { kind: "perPerson"; amount: number; minPeople: number; groupMax: number; note: string }
   /** Abonnement mensuel, prix d'entrée par unité (par exemple par workflow en production). */
   | { kind: "perMonth"; amount: number; unit: string; note: string }
 
@@ -41,7 +42,7 @@ export type OfferDetail = {
   crumb: string
   lead: string
   duration: string
-  /** Prix affiché : forfait fixe, « sur devis, à partir de », ou prix à la journée. */
+  /** Prix affiché : forfait fixe, « sur devis, à partir de », prix par participant ou abonnement mensuel. */
   pricing: OfferPricing
   /** Libellé du bouton d'action de la page d'offre (par défaut « Demander un devis »). */
   ctaLabel?: string

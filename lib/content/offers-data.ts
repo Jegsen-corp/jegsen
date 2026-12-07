@@ -25,12 +25,12 @@ export function priceLabels(pricing: OfferPricing) {
       return { fact: `${amount}, forfait`, cardLabel: "Forfait", card: amount, compact: amount }
     case "from":
       return { fact: `Sur devis, à partir de ${amount}`, cardLabel: "Sur devis, à partir de", card: amount, compact: `dès ${amount}` }
-    case "perDay":
+    case "perPerson":
       return {
-        fact: `À partir de ${amount} la journée`,
-        cardLabel: "À partir de",
-        card: `${amount} / jour`,
-        compact: `dès ${amount} / jour`,
+        fact: `${amount} par participant`,
+        cardLabel: `Dès ${pricing.minPeople} participants`,
+        card: `${amount} / participant`,
+        compact: `${amount} / participant`,
       }
     case "perMonth":
       return {
@@ -65,7 +65,7 @@ const offerSources: OfferSource[] = [
   {
     slug: "diagnostic-rentabilite-ia",
     metaTitle: "Diagnostic IA pour PME et ETI, ROI chiffré | Jegsen IA",
-    metaDescription: "Diagnostic IA en une semaine, forfait de 1 900 € HT : 2 à 3 cas d'usage chiffrés, hypothèses de ROI, risques et prochaines étapes. PME et ETI, Nantes et toute la France.",
+    metaDescription: "Diagnostic IA en une semaine, forfait de 1 500 € HT : 2 cas d'usage chiffrés, hypothèses de ROI, risques et prochaines étapes. PME et ETI, Nantes et toute la France.",
     kicker: "Pour commencer",
     title: "Diagnostic de rentabilité IA",
     crumb: "Diagnostic IA",
@@ -73,8 +73,8 @@ const offerSources: OfferSource[] = [
     duration: "1 semaine",
     pricing: {
       kind: "forfait",
-      amount: 1900,
-      note: "Forfait de 1 900 € HT. Si vous enchaînez avec un sprint d'intégration, ce montant en est déduit.",
+      amount: 1500,
+      note: "Forfait de 1 500 € HT. Si vous enchaînez avec un projet d'intégration de 5 000 € HT ou plus, ce montant en est déduit.",
     },
     ctaLabel: "Réserver un diagnostic",
     cardDeliverable: "Plan d'action chiffré, avec hypothèses de ROI et risques",
@@ -84,11 +84,11 @@ const offerSources: OfferSource[] = [
       "Vous avez des équipes qui ressaisissent, trient, contrôlent ou reformulent toute la journée.",
       "Vous voulez un chiffrage avant d'engager un budget de développement.",
     ],
-    stepsLead: "Trois jours de travail répartis sur une semaine : une journée avec vos équipes, puis l'analyse et la restitution.",
+    stepsLead: "Deux jours de travail répartis sur une semaine : une journée avec vos équipes, puis l'analyse et la restitution.",
     steps: [
       {
         title: "Cartographie",
-        text: "Une journée avec les équipes concernées : entretiens, observation de deux ou trois processus, outils et flux de documents.",
+        text: "Une journée avec les équipes concernées : entretiens, observation de deux processus, outils et flux de documents.",
       },
       {
         title: "Mesure",
@@ -96,7 +96,7 @@ const offerSources: OfferSource[] = [
       },
       {
         title: "Sélection",
-        text: "Deux à trois cas d'usage retenus, chacun avec un gain estimé, un coût de mise en œuvre et un niveau de risque.",
+        text: "Deux cas d'usage retenus, chacun avec un gain estimé, un coût de mise en œuvre et un niveau de risque.",
       },
       {
         title: "Feuille de route",
@@ -105,7 +105,7 @@ const offerSources: OfferSource[] = [
     ],
     deliverables: [
       "Cartographie des processus étudiés",
-      "2 à 3 cas d'usage détaillés et chiffrés",
+      "2 cas d'usage détaillés et chiffrés",
       "Hypothèses de ROI explicites et vérifiables",
       "Analyse des risques : données, sécurité, conformité, adoption",
       "Feuille de route priorisée",
@@ -138,8 +138,8 @@ const offerSources: OfferSource[] = [
     duration: "2 à 6 semaines",
     pricing: {
       kind: "from",
-      amount: 5000,
-      note: "Sur devis, à partir de 5 000 € HT selon le processus et les outils à connecter. Devis ferme après le diagnostic ou un premier échange.",
+      amount: 2900,
+      note: "Sur devis, à partir de 2 900 € HT pour un processus simple, avec un ou deux outils connectés. Au-delà, le prix dépend du nombre d'outils, des volumes et des contrôles à mettre en place. Le prix ferme vous est annoncé avant de commencer.",
     },
     cardDeliverable: "Workflow opérationnel, tests, documentation, sécurisation et mesure des gains",
     factDeliverable: "Workflow opérationnel",
@@ -263,17 +263,18 @@ const offerSources: OfferSource[] = [
   {
     slug: "programme-formation-ia",
     metaTitle: "Formation IA en entreprise et adoption | Jegsen IA, Nantes",
-    metaDescription: "Formation IA des équipes, charte d'utilisation, ateliers par métier et accompagnement à l'adoption sur 1 à 3 semaines, avec indicateurs et bilan des gains.",
+    metaDescription: "Formation IA des équipes, 250 € HT par participant et par journée : charte d'utilisation, ateliers par métier et accompagnement à l'adoption, avec indicateurs et bilan des gains.",
     kicker: "Formez vos équipes",
     title: "Programme IA et adoption",
     crumb: "Formation IA",
     lead: "Un outil que personne n'utilise ne rapporte rien. Nous formons vos équipes et encadrons les usages pour que les gains se matérialisent.",
     duration: "1 à 3 semaines",
     pricing: {
-      kind: "perDay",
-      amount: 1500,
+      kind: "perPerson",
+      amount: 250,
+      minPeople: 4,
       groupMax: 10,
-      note: "À partir de 1 500 € HT la journée, pour un groupe de 10 personnes au plus. Devis selon le nombre de journées et de groupes.",
+      note: "250 € HT par participant et par journée, de 4 à 10 participants par groupe (1 000 € HT la journée au minimum). Devis selon le nombre de journées et de groupes.",
     },
     cardDeliverable: "Équipes formées, usages encadrés, indicateurs d'adoption et bilan de gains",
     factDeliverable: "Équipes formées",
@@ -313,6 +314,10 @@ const offerSources: OfferSource[] = [
       {
         q: "La formation peut-elle être financée par notre OPCO ?",
         a: "Une prise en charge par un OPCO suppose que l'organisme de formation soit certifié Qualiopi pour la catégorie d'actions concernée. Nous indiquons au devis si l'action est éligible.",
+      },
+      {
+        q: "Et si nous ne sommes que deux ou trois ?",
+        a: "La journée est alors facturée 1 000 € HT, le prix de quatre participants. Au-delà de dix personnes, nous constituons un deuxième groupe pour que chacun travaille sur ses propres tâches.",
       },
       {
         q: "Faut-il des connaissances techniques ?",

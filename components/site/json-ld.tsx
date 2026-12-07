@@ -2,15 +2,16 @@ import { offerDetails } from "@/lib/content/offers"
 import type { FaqItem, OfferPricing } from "@/lib/content/types"
 import { founders, site } from "@/lib/site"
 
-/** Prix au format schema.org : forfait (price), à partir de (minPrice), prix à la journée ou au mois. */
+/** Prix au format schema.org : forfait (price), à partir de (minPrice), prix par participant ou au mois. */
 export function priceSpecification(p: OfferPricing, exact = false) {
   const base = { priceCurrency: "EUR", valueAddedTaxIncluded: false }
   if (p.kind === "from") return { "@type": "PriceSpecification", minPrice: p.amount, ...base }
-  if (p.kind === "perDay")
+  if (p.kind === "perPerson")
     return {
       "@type": "UnitPriceSpecification",
       price: p.amount,
-      referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "DAY" },
+      unitText: "par participant et par journée",
+      eligibleQuantity: { "@type": "QuantitativeValue", minValue: p.minPeople, maxValue: p.groupMax, unitText: "participants" },
       ...base,
     }
   if (p.kind === "perMonth")

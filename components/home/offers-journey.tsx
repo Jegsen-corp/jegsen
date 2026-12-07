@@ -14,7 +14,7 @@ type Pitch = { name: string; promise: string; line: string; badge?: string }
 
 /** Textes du parcours projet, dans l'ordre. */
 const PITCH: Record<string, Pitch> = {
-  "diagnostic-rentabilite-ia": { name: "Diagnostic", promise: "Savoir où l'IA rapporte.", line: "Deux à trois cas d'usage chiffrés, avec ROI, risques et feuille de route.", badge: "Déduit du sprint" },
+  "diagnostic-rentabilite-ia": { name: "Diagnostic", promise: "Savoir où l'IA rapporte.", line: "Deux cas d'usage chiffrés, avec ROI, risques et feuille de route.", badge: "Déductible du projet" },
   "sprint-integration-ia": { name: "Intégration", promise: "Automatiser un premier processus.", line: "Mis en production, branché sur vos outils, gains mesurés." },
   "maintenance-suivi-ia": { name: "Maintenance", promise: "Garder les gains dans la durée.", line: "Supervision, corrections et suivi des gains, mois après mois." },
 }
@@ -104,7 +104,7 @@ function TrainingBand({ o }: { o: OfferSummary }) {
         </ul>
         <div className="mt-auto flex items-end justify-between gap-4 pt-7">
           <div>
-            <p className="m-0 text-[12.5px] text-ink-3">{o.duration} · à partir de</p>
+            <p className="m-0 text-[12.5px] text-ink-3">{o.duration} · <span className="whitespace-nowrap">{o.priceLabel.toLowerCase()}</span></p>
             <p className="m-0 font-display font-semibold tracking-[-0.035em] whitespace-nowrap">
               <span className="text-[1.5rem]">{amount}</span>
               {unit && <span className="ml-1 text-[14px] font-medium tracking-normal text-ink-3">/ {unit}</span>}

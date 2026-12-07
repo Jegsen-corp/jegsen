@@ -50,7 +50,7 @@ const faq = [
   },
   {
     q: "Combien coûte une automatisation par l'IA ?",
-    a: "Un sprint d'intégration est établi sur devis, à partir de 5 000 € HT selon le processus et les outils à connecter. Le diagnostic de rentabilité, forfait de 1 900 € HT déduit du sprint si vous l'enchaînez, permet de chiffrer le gain avant d'engager ce budget.",
+    a: "Un sprint d'intégration est établi sur devis, à partir de 2 900 € HT pour un processus simple, selon les outils à connecter. Le diagnostic de rentabilité, forfait de 1 500 € HT, permet de chiffrer le gain avant d'engager ce budget : il est déduit des projets de 5 000 € HT ou plus.",
   },
   {
     q: "Faut-il changer de logiciels ?",

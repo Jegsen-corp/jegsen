@@ -88,7 +88,7 @@ const commitments = [
 const faq = [
   {
     q: "Par quoi commencer ?",
-    a: "Par le diagnostic de rentabilité : une semaine, en forfait, pour identifier deux à trois cas d'usage chiffrés. Si vous avez déjà un processus précis en tête, nous pouvons démarrer directement par un sprint d'intégration.",
+    a: "Par le diagnostic de rentabilité : une semaine, en forfait, pour identifier deux cas d'usage chiffrés. Si vous avez déjà un processus précis en tête, nous pouvons démarrer directement par un sprint d'intégration.",
   },
   {
     q: "Quelle taille d'entreprise accompagnez-vous ?",
@@ -216,7 +216,7 @@ export default function HomePage() {
           <Reveal className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[14px] text-ink-2">
             <span>Prix de départ publiés</span>
             <span aria-hidden="true" className="hidden text-ink-3 sm:inline">·</span>
-            <span>Diagnostic déduit du sprint</span>
+            <span>Diagnostic déduit des projets dès 5 000 € HT</span>
             <span aria-hidden="true" className="hidden text-ink-3 sm:inline">·</span>
             <span>Gains mesurés en production</span>
           </Reveal>
