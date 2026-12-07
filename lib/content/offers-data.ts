@@ -268,7 +268,7 @@ const offerSources: OfferSource[] = [
     title: "Programme IA et adoption",
     crumb: "Formation IA",
     lead: "Un outil que personne n'utilise ne rapporte rien. Nous formons vos équipes et encadrons les usages pour que les gains se matérialisent.",
-    duration: "1 à 3 semaines",
+    duration: "1 à 3 journées",
     pricing: {
       kind: "perPerson",
       amount: 250,
@@ -284,7 +284,7 @@ const offerSources: OfferSource[] = [
       "Vous avez déployé une solution et voulez qu'elle soit réellement adoptée.",
       "Vous devez organiser la maîtrise de l'IA de vos équipes (article 4 du règlement européen sur l'IA).",
     ],
-    stepsLead: "1 à 3 semaines, avec des points d'étape réguliers et des décisions prises sur la base de vos chiffres.",
+    stepsLead: "1 à 3 journées par groupe, selon le nombre d'ateliers par métier, avec un bilan fondé sur vos chiffres.",
     steps: [
       {
         title: "État des lieux",
