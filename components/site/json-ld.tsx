@@ -12,6 +12,8 @@ export function priceSpecification(p: OfferPricing, exact = false) {
       price: p.amount,
       unitText: "par participant et par journée",
       eligibleQuantity: { "@type": "QuantitativeValue", minValue: p.minPeople, maxValue: p.groupMax, unitText: "participants" },
+      // Plafond de la journée, quel que soit le nombre de participants.
+      maxPrice: p.dayCap,
       ...base,
     }
   if (p.kind === "perMonth")

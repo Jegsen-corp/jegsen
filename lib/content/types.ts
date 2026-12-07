@@ -26,7 +26,7 @@ export type OfferPricing =
   | { kind: "forfait"; amount: number; note: string }
   | { kind: "from"; amount: number; note: string }
   /** Prix par participant et par journée, avec un minimum de participants facturés et une taille de groupe maximale. */
-  | { kind: "perPerson"; amount: number; minPeople: number; groupMax: number; note: string }
+  | { kind: "perPerson"; amount: number; minPeople: number; groupMax: number; dayCap: number; note: string }
   /** Abonnement mensuel, prix d'entrée par unité (par exemple par workflow en production). */
   | { kind: "perMonth"; amount: number; unit: string; note: string }
 

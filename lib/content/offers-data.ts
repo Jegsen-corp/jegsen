@@ -274,7 +274,8 @@ const offerSources: OfferSource[] = [
       amount: 250,
       minPeople: 4,
       groupMax: 10,
-      note: "250 € HT par participant et par journée, de 4 à 10 participants par groupe (1 000 € HT la journée au minimum). Devis selon le nombre de journées et de groupes.",
+      dayCap: 1500,
+      note: "250 € HT par participant et par journée, de 4 à 10 participants par groupe : 1 000 € HT la journée au minimum, 1 500 € HT au plus. Devis selon le nombre de journées et de groupes.",
     },
     cardDeliverable: "Équipes formées, usages encadrés, indicateurs d'adoption et bilan de gains",
     factDeliverable: "Équipes formées",
@@ -318,6 +319,10 @@ const offerSources: OfferSource[] = [
       {
         q: "Et si nous ne sommes que deux ou trois ?",
         a: "La journée est alors facturée 1 000 € HT, le prix de quatre participants. Au-delà de dix personnes, nous constituons un deuxième groupe pour que chacun travaille sur ses propres tâches.",
+      },
+      {
+        q: "Et pour un groupe complet ?",
+        a: "La journée est plafonnée à 1 500 € HT. À partir de six participants, le prix ne bouge plus, jusqu'à dix personnes.",
       },
       {
         q: "Faut-il des connaissances techniques ?",
