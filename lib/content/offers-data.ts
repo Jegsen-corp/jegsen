@@ -25,10 +25,10 @@ export function priceLabels(pricing: OfferPricing) {
       return { fact: `${amount}, forfait`, cardLabel: "Forfait", card: amount, compact: amount }
     case "from":
       return { fact: `Sur devis, à partir de ${amount}`, cardLabel: "Sur devis, à partir de", card: amount, compact: `dès ${amount}` }
-    case "perPerson":
+    case "training":
       return {
-        fact: `${amount} par participant`,
-        cardLabel: `Dès ${pricing.minPeople} participants`,
+        fact: `${amount} par participant, ${formatEuros(pricing.teamPrice)} HT par équipe`,
+        cardLabel: "Forfait par participant",
         card: `${amount} / participant`,
         compact: `${amount} / participant`,
       }
@@ -256,26 +256,28 @@ const offerSources: OfferSource[] = [
       },
       {
         q: "Et après la mise en production ?",
-        a: "Le workflow vous appartient. Pour qu'il reste fiable quand vos logiciels, vos documents ou les modèles d'IA évoluent, nous proposons une [maintenance et un suivi des gains](/offres/maintenance-suivi-ia), à partir de 150 € HT par mois et par workflow.",
+        a: "Le workflow vous appartient. Pour qu'il reste fiable quand vos logiciels, vos documents ou les modèles d'IA évoluent, nous proposons une [maintenance et un suivi des gains](/offres/maintenance-suivi-ia), à partir de 290 € HT par mois et par workflow.",
       },
     ],
   },
   {
     slug: "programme-formation-ia",
     metaTitle: "Formation IA en entreprise et adoption | Jegsen IA, Nantes",
-    metaDescription: "Formation IA des équipes, 250 € HT par participant et par journée : charte d'utilisation, ateliers par métier et accompagnement à l'adoption, avec indicateurs et bilan des gains.",
+    metaDescription: "Formation IA des équipes en 2 jours : 950 € HT par participant, ou 3 500 € HT pour votre équipe. Charte d'utilisation, ateliers par métier, indicateurs et bilan des gains.",
     kicker: "Formez vos équipes",
     title: "Programme IA et adoption",
     crumb: "Formation IA",
     lead: "Un outil que personne n'utilise ne rapporte rien. Nous formons vos équipes et encadrons les usages pour que les gains se matérialisent.",
-    duration: "1 à 3 journées",
+    duration: "2 jours",
     pricing: {
-      kind: "perPerson",
-      amount: 250,
+      kind: "training",
+      amount: 950,
+      days: 2,
       minPeople: 4,
-      groupMax: 10,
-      dayCap: 1500,
-      note: "250 € HT par participant et par journée, de 4 à 10 participants par groupe : 1 000 € HT la journée au minimum, 1 500 € HT au plus. Devis selon le nombre de journées et de groupes.",
+      teamPrice: 3500,
+      teamMin: 3,
+      teamMax: 10,
+      note: "Forfait de 2 jours : 950 € HT par participant en session ouverte, maintenue dès 4 inscrits, ou 3 500 € HT pour votre équipe dans vos locaux, de 3 à 10 personnes.",
     },
     cardDeliverable: "Équipes formées, usages encadrés, indicateurs d'adoption et bilan de gains",
     factDeliverable: "Équipes formées",
@@ -284,7 +286,7 @@ const offerSources: OfferSource[] = [
       "Vous avez déployé une solution et voulez qu'elle soit réellement adoptée.",
       "Vous devez organiser la maîtrise de l'IA de vos équipes (article 4 du règlement européen sur l'IA).",
     ],
-    stepsLead: "1 à 3 journées par groupe, selon le nombre d'ateliers par métier, avec un bilan fondé sur vos chiffres.",
+    stepsLead: "Deux jours par groupe, en session ouverte ou dans vos locaux, avec un bilan fondé sur vos chiffres.",
     steps: [
       {
         title: "État des lieux",
@@ -317,12 +319,12 @@ const offerSources: OfferSource[] = [
         a: "Une prise en charge par un OPCO suppose que l'organisme de formation soit certifié Qualiopi pour la catégorie d'actions concernée. Nous indiquons au devis si l'action est éligible.",
       },
       {
-        q: "Et si nous ne sommes que deux ou trois ?",
-        a: "La journée est alors facturée 1 000 € HT, le prix de quatre participants. Au-delà de dix personnes, nous constituons un deuxième groupe pour que chacun travaille sur ses propres tâches.",
+        q: "Session ouverte ou formation dans vos locaux ?",
+        a: "En session ouverte, chaque participant paie 950 € HT pour les deux jours, aux côtés de personnes d'autres entreprises. La session est maintenue dès quatre inscrits. Dans vos locaux, la formation coûte 3 500 € HT pour toute votre équipe, de trois à dix personnes, et les ateliers portent sur vos propres tâches.",
       },
       {
-        q: "Et pour un groupe complet ?",
-        a: "La journée est plafonnée à 1 500 € HT. À partir de six participants, le prix ne bouge plus, jusqu'à dix personnes.",
+        q: "Et si nous sommes plus de dix ?",
+        a: "Nous constituons un deuxième groupe, pour que chacun travaille sur ses propres tâches.",
       },
       {
         q: "Faut-il des connaissances techniques ?",
@@ -336,15 +338,15 @@ const offerSources: OfferSource[] = [
   },
   /**
    * Maintenance et suivi (MCO). Offre de suite, vendue par workflow en production.
-   * Prix décidés le 25/10/2026 (étude tarifaire) : Essentiel 150 €, Standard 350 € et Premium 750 € HT par mois et par workflow.
-   * Premium promet une prise en charge prioritaire, sans délai chiffré tant que les fondateurs sont en alternance,
-   * le rapport mensuel des gains (Standard : bilan trimestriel) et une revue technique trimestrielle.
+   * Prix décidés le 12/12/2026 : deux paliers, Standard 290 € (MCO) et Premium 590 € HT (MCO et MCI, maintien en
+   * condition d'innovation) par mois et par workflow. Premium promet une prise en charge prioritaire, sans délai chiffré,
+   * et une revue d'innovation tous les six mois, avec mise en place plafonnée à deux jours de travail par semestre.
    * Hébergement et consommation des modèles d'IA : sur devis, dans la proposition.
    */
   {
     slug: "maintenance-suivi-ia",
     metaTitle: "Maintenance et suivi des automatisations IA (MCO) | Jegsen IA",
-    metaDescription: "Maintenance de vos workflows IA en production : supervision, correctifs, mises à jour des connecteurs et des modèles, suivi des gains. Dès 150 € HT par mois.",
+    metaDescription: "Maintenance de vos workflows IA en production : supervision, correctifs, mises à jour, suivi des gains et, en Premium, les progrès de l'IA intégrés tous les six mois. Dès 290 € HT par mois.",
     kicker: "Après la mise en production",
     title: "Maintenance et suivi",
     crumb: "Maintenance IA",
@@ -352,9 +354,9 @@ const offerSources: OfferSource[] = [
     duration: "Abonnement mensuel",
     pricing: {
       kind: "perMonth",
-      amount: 150,
+      amount: 290,
       unit: "workflow",
-      note: "À partir de 150 € HT par mois et par workflow en production, selon le palier. L'hébergement et la consommation des modèles d'IA dépendent de vos volumes : ils sont chiffrés à part, dans la proposition.",
+      note: "290 € HT par mois et par workflow en production en Standard, 590 € HT en Premium. L'hébergement et la consommation des modèles d'IA dépendent de vos volumes : ils sont chiffrés à part, dans la proposition.",
     },
     ctaLabel: "Parler de la maintenance",
     cardDeliverable: "Workflows supervisés, corrigés et mis à jour, avec suivi des gains",
@@ -362,35 +364,27 @@ const offerSources: OfferSource[] = [
     followUp: true,
     tiers: [
       {
-        name: "Essentiel",
-        amount: 150,
-        tagline: "Pour garder un workflow fiable.",
+        name: "Standard",
+        amount: 290,
+        tagline: "Pour garder un workflow fiable et suivre ses gains.",
         items: [
           "Supervision et alertes",
           "Correction des anomalies",
           "Mises à jour des connecteurs et des modèles d'IA",
+          "Ajustement des règles et des consignes",
+          "Bilan trimestriel des gains",
           "Prise en charge le jour ouvré suivant",
         ],
       },
       {
-        name: "Standard",
-        amount: 350,
-        tagline: "Pour l'ajuster et suivre les gains.",
-        items: [
-          "Tout le palier Essentiel",
-          "Ajustement des règles et des consignes",
-          "Point trimestriel avec bilan des gains",
-        ],
-      },
-      {
         name: "Premium",
-        amount: 750,
-        tagline: "Pour un processus clé, qui suit les progrès de l'IA.",
+        amount: 590,
+        tagline: "Pour un workflow qui suit les progrès de l'IA.",
         items: [
           "Tout le palier Standard",
           "Prise en charge prioritaire des incidents",
-          "Rapport mensuel des gains",
-          "Revue technique trimestrielle : nouveaux modèles testés sur vos données",
+          "Revue d'innovation tous les six mois : les avancées de l'IA testées sur votre workflow",
+          "Mise en place des améliorations utiles, jusqu'à deux jours de travail par semestre",
         ],
       },
     ],
@@ -415,19 +409,19 @@ const offerSources: OfferSource[] = [
       },
       {
         title: "Suivi des gains",
-        text: "Avec le palier Standard, un point trimestriel fait le bilan des gains et décide des ajustements. Avec le palier Premium, un rapport mensuel compare les indicateurs à ceux d'avant l'automatisation.",
+        text: "Chaque trimestre, un point fait le bilan des gains, comparés aux indicateurs d'avant l'automatisation, et décide des ajustements.",
       },
       {
-        title: "Revue technique",
-        text: "Avec le palier Premium, chaque trimestre, nous testons les nouveaux modèles d'IA sur vos données et vous recommandons, chiffres à l'appui, ce qui améliorerait la qualité ou réduirait les coûts.",
+        title: "Maintien en condition d'innovation",
+        text: "Avec le palier Premium, tous les six mois, nous testons les avancées de l'IA sur votre workflow : nouveaux modèles, nouvelles fonctions. Celles qui améliorent la qualité ou réduisent les coûts sont mises en place, jusqu'à deux jours de travail par semestre.",
       },
     ],
     deliverables: [
       "Supervision et alertes de chaque workflow",
       "Correctifs et mises à jour",
       "Journal des interventions",
-      "Bilan trimestriel des gains (palier Standard)",
-      "Rapport mensuel des gains et revue technique trimestrielle (palier Premium)",
+      "Bilan trimestriel des gains",
+      "Revue d'innovation semestrielle et améliorations mises en place (palier Premium)",
     ],
     showCases: false,
     faq: [
@@ -440,12 +434,12 @@ const offerSources: OfferSource[] = [
         a: "Par workflow en production et par mois, selon le palier choisi. L'hébergement et la consommation des modèles d'IA dépendent de vos volumes : ils sont chiffrés à part, dans la proposition.",
       },
       {
-        q: "Que contient la revue technique trimestrielle ?",
-        a: "Les modèles d'IA progressent vite. Chaque trimestre, nous testons les nouvelles versions pertinentes sur un échantillon de vos documents et vous présentons le résultat : qualité, coût, délai de traitement. Si un changement en vaut la peine, nous le planifions avec vous.",
+        q: "Qu'est-ce que le maintien en condition d'innovation ?",
+        a: "L'IA évolue en quelques mois : nouveaux modèles, nouvelles fonctions, baisses de prix. Avec le palier Premium, tous les six mois, nous testons ces avancées sur un échantillon de vos documents et vous présentons le résultat : qualité, coût, délai de traitement. Celles qui en valent la peine sont mises en place sans nouveau projet à budgéter, dans la limite de deux jours de travail par semestre.",
       },
       {
         q: "Les évolutions sont-elles incluses ?",
-        a: "Les ajustements de règles et de consignes sont inclus à partir du palier Standard. Une nouvelle fonctionnalité ou un nouveau processus fait l'objet d'un devis, comme un [sprint d'intégration](/offres/sprint-integration-ia).",
+        a: "Les ajustements de règles et de consignes sont inclus dans les deux paliers. Avec le palier Premium, les améliorations issues de la revue d'innovation le sont aussi, jusqu'à deux jours par semestre. Une nouvelle fonctionnalité ou un nouveau processus fait l'objet d'un devis, comme un [sprint d'intégration](/offres/sprint-integration-ia).",
       },
     ],
   },

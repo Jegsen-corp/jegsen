@@ -9,23 +9,23 @@ import { cn } from "@/lib/utils"
 
 /*
  * Déroulé de la maintenance : une année d'abonnement. Chaque étape est une ligne, son rythme est
- * dessiné sur douze mois (en continu, au besoin, chaque trimestre, chaque mois) et le palier qui
+ * dessiné sur douze mois (en continu, au besoin, chaque trimestre, chaque semestre) et le palier qui
  * l'inclut est indiqué. Les textes des étapes restent ceux de la fiche de l'offre.
  */
 
 const MONTHS = Array.from({ length: 12 }, (_, i) => i + 1)
 const QUARTERS = [3, 6, 9, 12]
+const HALVES = [6, 12]
 
-export type Tier = "all" | "standard" | "premium"
+export type Tier = "all" | "premium"
 
 export function TierChip({ tier, className }: { tier: Tier; className?: string }) {
-  const label = tier === "all" ? "Tous les paliers" : tier === "standard" ? "Standard et Premium" : "Premium"
+  const label = tier === "all" ? "Standard et Premium" : "Premium"
   return (
     <span
       className={cn(
         "inline-flex items-center rounded-full px-2.5 py-[3px] text-[12px] font-semibold whitespace-nowrap",
         tier === "all" && "border border-line-strong text-ink-2",
-        tier === "standard" && "bg-brand-soft text-brand",
         tier === "premium" && "bg-brand text-white",
         className
       )}
@@ -47,15 +47,8 @@ const LANES: { tier: Tier; rhythms: Rhythm[]; note: string }[] = [
   { tier: "all", rhythms: [{ kind: "start" }], note: "Au démarrage" },
   { tier: "all", rhythms: [{ kind: "continuous" }], note: "En continu" },
   { tier: "all", rhythms: [{ kind: "onDemand" }], note: "Au besoin" },
-  {
-    tier: "standard",
-    rhythms: [
-      { kind: "marks", months: QUARTERS, shape: "bar", label: "Bilan", tone: "time" },
-      { kind: "marks", months: MONTHS, shape: "dot", label: "Rapport", tone: "time" },
-    ],
-    note: "Bilan chaque trimestre (Standard et Premium), rapport chaque mois (Premium)",
-  },
-  { tier: "premium", rhythms: [{ kind: "marks", months: QUARTERS, shape: "diamond", tone: "brand" }], note: "Chaque trimestre" },
+  { tier: "all", rhythms: [{ kind: "marks", months: QUARTERS, shape: "bar", label: "Bilan", tone: "time" }], note: "Chaque trimestre" },
+  { tier: "premium", rhythms: [{ kind: "marks", months: HALVES, shape: "diamond", tone: "brand" }], note: "Tous les six mois" },
 ]
 
 export type { Rhythm }

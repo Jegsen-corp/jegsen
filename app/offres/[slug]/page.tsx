@@ -119,7 +119,7 @@ async function OfferContent({ params }: { params: PageProps<"/offres/[slug]">["p
           <div className="container-site">
             <SectionHead
               eyebrow="Paliers"
-              title={offer.tiers.length === 3 ? "Trois niveaux de service." : "Nos niveaux de service."}
+              title={offer.tiers.length === 2 ? "Deux niveaux de service." : offer.tiers.length === 3 ? "Trois niveaux de service." : "Nos niveaux de service."}
               lead={offer.deliverablesLead}
             />
             <TierCards tiers={offer.tiers} unit={tierUnit} />

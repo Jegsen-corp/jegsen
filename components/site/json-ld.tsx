@@ -6,16 +6,23 @@ import { founders, site } from "@/lib/site"
 export function priceSpecification(p: OfferPricing, exact = false) {
   const base = { priceCurrency: "EUR", valueAddedTaxIncluded: false }
   if (p.kind === "from") return { "@type": "PriceSpecification", minPrice: p.amount, ...base }
-  if (p.kind === "perPerson")
-    return {
-      "@type": "UnitPriceSpecification",
-      price: p.amount,
-      unitText: "par participant et par journée",
-      eligibleQuantity: { "@type": "QuantitativeValue", minValue: p.minPeople, maxValue: p.groupMax, unitText: "participants" },
-      // Plafond de la journée, quel que soit le nombre de participants.
-      maxPrice: p.dayCap,
-      ...base,
-    }
+  if (p.kind === "training")
+    // Deux formules : par participant en session ouverte, ou prix fixe pour une équipe dans ses locaux.
+    return [
+      {
+        "@type": "UnitPriceSpecification",
+        price: p.amount,
+        unitText: `par participant, formation de ${p.days} jours`,
+        ...base,
+      },
+      {
+        "@type": "PriceSpecification",
+        price: p.teamPrice,
+        description: `Formation de ${p.days} jours pour une équipe, dans vos locaux`,
+        eligibleQuantity: { "@type": "QuantitativeValue", minValue: p.teamMin, maxValue: p.teamMax, unitText: "participants" },
+        ...base,
+      },
+    ]
   if (p.kind === "perMonth")
     return {
       "@type": "UnitPriceSpecification",

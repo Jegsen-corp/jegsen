@@ -7,30 +7,29 @@ import { Strip, type Rhythm } from "./year-track"
 
 /*
  * Paliers de l'abonnement : prix, promesse, contenu, et le rythme de l'année que chaque palier
- * apporte (supervision en continu, bilan trimestriel, rapport mensuel, revue technique), dessiné
+ * apporte (supervision en continu, bilan trimestriel, revue d'innovation semestrielle), dessiné
  * avec les mêmes pistes que le déroulé pour comparer d'un coup d'œil.
  */
 
 const QUARTERS = [3, 6, 9, 12]
-const ALL = Array.from({ length: 12 }, (_, i) => i + 1)
+const HALVES = [6, 12]
 
-/** Rythmes ajoutés palier après palier (Essentiel, Standard, Premium). */
+/** Rythmes ajoutés palier après palier (Standard, Premium). */
 const RHYTHMS: { from: number; label: string; rhythm: Rhythm }[] = [
   { from: 0, label: "Supervision", rhythm: { kind: "continuous" } },
-  { from: 1, label: "Bilan des gains", rhythm: { kind: "marks", months: QUARTERS, shape: "bar", tone: "time" } },
-  { from: 2, label: "Rapport mensuel", rhythm: { kind: "marks", months: ALL, shape: "dot", tone: "time" } },
-  { from: 2, label: "Revue technique", rhythm: { kind: "marks", months: QUARTERS, shape: "diamond", tone: "brand" } },
+  { from: 0, label: "Bilan des gains", rhythm: { kind: "marks", months: QUARTERS, shape: "bar", tone: "time" } },
+  { from: 1, label: "Innovation", rhythm: { kind: "marks", months: HALVES, shape: "diamond", tone: "brand" } },
 ]
 
 export function TierCards({ tiers, unit }: { tiers: OfferTier[]; unit: string }) {
   return (
-    <div className="grid gap-[18px] lg:grid-cols-3">
+    <div className={cn("grid gap-[18px]", tiers.length === 2 ? "md:grid-cols-2" : "lg:grid-cols-3")}>
       {tiers.map((t, i) => (
         <Reveal key={t.name} as="article" delay={i * 0.08} className="flex min-h-full flex-col rounded-[24px] border border-line bg-surface p-[clamp(22px,2.6vw,30px)] shadow-[var(--shadow)]">
           <div className="mb-5 flex items-center justify-between gap-3">
             <h3 className="m-0 text-[1.35rem]">{t.name}</h3>
             <span aria-hidden="true" className="flex gap-1">
-              {[0, 1, 2].map((k) => (
+              {tiers.map((_, k) => (
                 <span key={k} className={cn("block h-2 w-5 rounded-full", k <= i ? "bg-brand" : "bg-line")} />
               ))}
             </span>
