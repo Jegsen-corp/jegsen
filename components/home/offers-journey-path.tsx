@@ -121,7 +121,7 @@ export function OffersJourneyPath({ labels, children }: { labels: string[]; chil
               viewport={{ once: true, margin: "0px 0px -12% 0px" }}
               transition={{ duration: 0.7, ease: EASE }}
             >
-              {i > 0 ? <span className="sr-only">{labels[i - 1]} : </span> : null}
+              {i > 0 ? <span className="sr-only">{labels[i - 1]} : </span> : null}
               {child}
             </motion.div>
           </li>

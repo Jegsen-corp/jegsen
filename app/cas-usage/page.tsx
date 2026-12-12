@@ -10,9 +10,9 @@ import type { IconShape } from "@/lib/content/types"
 import { pageMeta } from "@/lib/metadata"
 
 export const metadata: Metadata = pageMeta({
-  title: "Cas d'usage de l'IA en entreprise | Jegsen IA",
+  title: "Cas d'usage de l'IA en entreprise | Jegsen",
   description:
-    "Factures, bons de livraison, e-mails, comptes rendus, demandes entrantes, appels d'offres, cerveau d'entreprise, workflows agentiques : les processus et usages techniques que nous mettons en production.",
+    "Factures, bons de livraison, e-mails, comptes rendus, appels d'offres, cerveau d'entreprise, workflows agentiques : les usages de l'IA que nous mettons en production.",
   path: "/cas-usage",
 })
 
@@ -105,7 +105,7 @@ export default function UseCasesPage() {
             </div>
             <div>
               <Eyebrow>Sur mesure</Eyebrow>
-              <h2 className="max-w-[16ch]">Votre processus n'est pas dans la liste ?</h2>
+              <h2 className="max-w-[16ch]">Votre processus n'est pas dans la liste ?</h2>
               <p className="lead">Décrivez la tâche qui mobilise le plus vos équipes. On vous dit si elle se prête à l'automatisation, en un échange de 30 minutes.</p>
               <div className="mt-7">
                 <LinkButton href="/contact" variant="inverse" arrow>
@@ -155,7 +155,7 @@ export default function UseCasesPage() {
       </section>
 
       <CtaBlock
-        title="Un processus vous coûte du temps ?"
+        title="Un processus vous coûte du temps ?"
         lead="Un premier échange de 30 minutes pour estimer le gain sur vos volumes réels, et vous dire si l'automatisation est rentable."
       />
     </>

@@ -3,7 +3,7 @@ import { pageMeta } from "@/lib/metadata"
 import { legal, site } from "@/lib/site"
 
 export const metadata: Metadata = pageMeta({
-  title: "Politique de confidentialité | Jegsen IA",
+  title: "Politique de confidentialité | Jegsen",
   description:
     "Comment Jegsen traite les données personnelles transmises via le site : finalités, base légale, destinataires, durée de conservation, droits.",
   path: "/confidentialite",

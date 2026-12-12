@@ -243,9 +243,9 @@ export function BrainDiagram() {
   return (
     <figure className="relative m-0">
       <figcaption className="sr-only">
-        Schéma du cerveau d&apos;entreprise en trois niveaux. En bas, les données de l&apos;entreprise : documents,
+        Schéma du cerveau d&apos;entreprise en trois niveaux. En bas, les données de l&apos;entreprise : documents,
         e-mails, CRM, ERP et procédures. Au milieu, le cerveau d&apos;entreprise, qui les indexe et cite ses sources. En
-        haut, ce que les équipes en font : des réponses sourcées, des workflows agentiques et des décisions préparées
+        haut, ce que les équipes en font : des réponses sourcées, des workflows agentiques et des décisions préparées
         avec {product.name}.
       </figcaption>
 

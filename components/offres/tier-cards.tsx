@@ -94,7 +94,7 @@ export function TierCards({ tiers, unit, contactHref }: { tiers: OfferTier[]; un
                 ) : null}
 
                 <div className="relative mt-auto pt-8">
-                  <LinkButton href={contactHref} variant={dark ? "inverse" : "line"} size="md" arrow className="w-full">
+                  <LinkButton href={`${contactHref}&palier=${encodeURIComponent(t.name)}`} variant={dark ? "inverse" : "line"} size="md" arrow className="w-full">
                     Choisir {t.name}
                   </LinkButton>
                 </div>

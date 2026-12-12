@@ -6,7 +6,7 @@ export const product = {
   name: "Pew",
   tagline: "L'aide à la décision de votre comité de direction.",
   lead:
-    "Nous développons Pew pour préparer chaque décision de votre CODIR à partir des données de l'entreprise : options comparées, chiffres sourcés, précédents et contre-arguments. Le CODIR tranche. Pew suit ensuite la décision jusqu'au résultat et apprend de chaque revue. Un programme pilote est ouvert à quelques comités de direction.",
+    "Nous développons Pew pour préparer chaque décision de votre CODIR à partir des données de l'entreprise : options comparées, chiffres sourcés, précédents et contre-arguments. Le CODIR tranche. Pew suit ensuite la décision jusqu'au résultat et apprend de chaque revue. Un programme pilote est ouvert à quelques comités de direction.",
   benefits: [
     {
       motif: "facts",
@@ -26,7 +26,7 @@ export const product = {
     {
       motif: "loop",
       title: "Apprendre de chaque décision",
-      text: "Hypothèses surveillées, revue à 90 jours : chaque résultat éclaire la décision suivante.",
+      text: "Hypothèses surveillées, revue à 90 jours : chaque résultat éclaire la décision suivante.",
     },
   ],
   pilotLabel: "Rejoindre le programme pilote",

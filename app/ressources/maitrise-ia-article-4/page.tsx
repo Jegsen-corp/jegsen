@@ -19,16 +19,16 @@ export default function MaitriseIaArticleArticle() {
       <p>Autrement dit : l'obligation de résultat s'efface au profit d'une obligation de moyens, mais l'inaction n'est pas une option.</p>
       <h2>Concrètement, que peut faire une PME ?</h2>
       <ul>
-        <li><strong>Recenser les usages</strong> : quels outils d'IA sont utilisés, par qui, pour quelles tâches et avec quelles données.</li>
-        <li><strong>Fixer des règles</strong> : une charte d'utilisation courte qui précise les outils autorisés, les données à ne pas y saisir et la vérification attendue des résultats.</li>
-        <li><strong>Former selon le contexte</strong> : le texte demande de tenir compte du profil des personnes et du contexte d'utilisation. Une formation par métier y répond mieux qu'un module générique.</li>
-        <li><strong>Garder des traces</strong> : charte, supports, listes de participation. Elles documentent les mesures prises.</li>
+        <li><strong>Recenser les usages</strong> : quels outils d'IA sont utilisés, par qui, pour quelles tâches et avec quelles données.</li>
+        <li><strong>Fixer des règles</strong> : une charte d'utilisation courte qui précise les outils autorisés, les données à ne pas y saisir et la vérification attendue des résultats.</li>
+        <li><strong>Former selon le contexte</strong> : le texte demande de tenir compte du profil des personnes et du contexte d'utilisation. Une formation par métier y répond mieux qu'un module générique.</li>
+        <li><strong>Garder des traces</strong> : charte, supports, listes de participation. Elles documentent les mesures prises.</li>
       </ul>
       <p>C'est précisément l'objet de notre <Link href="/offres/programme-formation-ia">programme IA et adoption</Link>.</p>
       <h2>Sources</h2>
       <ul>
-        <li><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra" target="_blank" rel="noopener noreferrer">Règlement (UE) 2024/1689 sur l'intelligence artificielle, JOUE 12.7.2024</a> : article 4, considérant 13, article 113</li>
-        <li><a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj/fra" target="_blank" rel="noopener noreferrer">Règlement (UE) 2026/1744 « omnibus numérique sur l'IA », JOUE 24.7.2026</a> : entrée en vigueur le 27 juillet 2026</li>
+        <li><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra" target="_blank" rel="noopener noreferrer">Règlement (UE) 2024/1689 sur l'intelligence artificielle, JOUE 12.7.2024</a> : article 4, considérant 13, article 113</li>
+        <li><a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj/fra" target="_blank" rel="noopener noreferrer">Règlement (UE) 2026/1744 « omnibus numérique sur l'IA », JOUE 24.7.2026</a> : entrée en vigueur le 27 juillet 2026</li>
       </ul>
     </ArticleLayout>
   )

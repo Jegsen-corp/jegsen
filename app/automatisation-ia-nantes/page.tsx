@@ -14,9 +14,9 @@ import { pageMeta } from "@/lib/metadata"
 import { site } from "@/lib/site"
 
 const path = "/automatisation-ia-nantes"
-const title = "Automatisation IA à Nantes pour PME et ETI | Jegsen IA"
+const title = "Automatisation IA à Nantes pour PME et ETI | Jegsen"
 const description =
-  "Automatisation des processus par l'IA à Nantes : factures, e-mails, bons de livraison, demandes clients. Branchée sur vos outils, avec validation humaine des exceptions."
+  "Automatisation des processus par l'IA à Nantes : factures, e-mails, bons de livraison, demandes. Branchée sur vos outils, exceptions validées par une personne."
 
 export const metadata: Metadata = pageMeta({ title, description, path })
 

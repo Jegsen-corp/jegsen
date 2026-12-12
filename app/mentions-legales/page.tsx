@@ -4,7 +4,7 @@ import { pageMeta } from "@/lib/metadata"
 import { legal, site } from "@/lib/site"
 
 export const metadata: Metadata = pageMeta({
-  title: "Mentions légales | Jegsen IA",
+  title: "Mentions légales | Jegsen",
   description:
     "Mentions légales du site Jegsen : éditeur, directeur de la publication, hébergeur, propriété intellectuelle.",
   path: "/mentions-legales",
@@ -21,7 +21,7 @@ const missing = [
 ].filter(Boolean)
 if (missing.length) console.warn(`[mentions légales] À renseigner dans lib/site.ts (legal) : ${missing.join(", ")}`)
 
-const updated = "13 octobre 2026"
+const updated = "12 décembre 2026"
 
 export default function LegalNoticePage() {
   const identity = [legal.company, legal.legalForm, legal.capital && `au capital de ${legal.capital}`]
@@ -90,7 +90,7 @@ export default function LegalNoticePage() {
         <h2>Responsabilité</h2>
         <p>
           Les informations publiées sur ce site sont fournies à titre indicatif. Elles ne constituent pas un conseil
-          juridique, fiscal ou comptable. Les prix indiqués sont des prix de départ hors taxes, précisés dans chaque devis.
+          juridique, fiscal ou comptable. Les prix indiqués sont hors taxes. Ceux annoncés « à partir de » sont des prix de départ, précisés dans chaque devis.
         </p>
         <p>
           Les liens vers des sites externes sont proposés pour faciliter la consultation de sources. {legal.company} n'est

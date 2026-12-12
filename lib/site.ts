@@ -45,6 +45,7 @@ export const team: { name: string; role: string; bio: string }[] = []
 export const mainNav = [
   { href: "/offres/diagnostic-rentabilite-ia", label: "Diagnostic" },
   { href: "/offres/sprint-integration-ia", label: "Intégration" },
+  { href: "/offres/maintenance-suivi-ia", label: "Maintenance" },
   { href: "/offres/programme-formation-ia", label: "Formation" },
   { href: "/cas-usage", label: "Cas d'usage" },
   { href: "/ressources", label: "Ressources" },

@@ -6,7 +6,7 @@ import { C, CENTER, ExampleNote, Frame, Legend, Mark, Note, draw, fade, pop, use
 /*
  * Diagnostic : un cadran de mesure. Chaque processus est un arc, qui s'ouvre d'autant plus que l'équipe y
  * passe d'heures (le plus lourd fait trois quarts de tour, comme l'arc du logo). Une aiguille fait le tour
- * du cadran, la mesure, et les trois cas les plus rentables passent au bleu. Leurs gains estimés sortent du
+ * du cadran, la mesure, et les deux cas les plus rentables passent au bleu. Leurs gains estimés sortent du
  * cadran. Chiffres d'exemple.
  */
 
@@ -20,7 +20,7 @@ type Proc = { label: string; hours: number; r: number; pick: boolean; gain?: str
 const PROCS: Proc[] = [
   { label: "Saisie des factures", hours: 64, r: 156, pick: true, gain: "580 h/an" },
   { label: "Tri des e-mails", hours: 42, r: 126, pick: true, gain: "380 h/an" },
-  { label: "Comptes rendus", hours: 36, r: 96, pick: true, gain: "320 h/an" },
+  { label: "Comptes rendus", hours: 36, r: 96, pick: false },
   { label: "Relances clients", hours: 18, r: 66, pick: false },
 ]
 
@@ -42,10 +42,10 @@ export function DiagnosticArt() {
   return (
     <Frame
       viewBox="0 10 640 500"
-      label="Cadran du diagnostic. Quatre processus, chacun représenté par un arc proportionnel aux heures passées chaque mois (exemple : saisie des factures 64 h, tri des e-mails 42 h, comptes rendus 36 h, relances 18 h). Une mesure fait le tour du cadran et retient les trois cas les plus rentables, avec leur gain annuel estimé."
+      label="Cadran du diagnostic. Quatre processus, chacun représenté par un arc proportionnel aux heures passées chaque mois (exemple : saisie des factures 64 h, tri des e-mails 42 h, comptes rendus 36 h, relances 18 h). Une mesure fait le tour du cadran et retient les deux cas les plus rentables, avec leur gain annuel estimé."
       legends={[
         { title: "La mesure", sub: "Vos chiffres, pas des moyennes", tone: "brand" },
-        { title: "Les gains", sub: "Trois cas retenus, chiffrés", tone: "time" },
+        { title: "Les gains", sub: "Deux cas retenus, chiffrés", tone: "time" },
       ]}
     >
       <Scene />
@@ -119,7 +119,7 @@ function Scene() {
 
       {/* Repères */}
       <Legend x={0} y={58} title="La mesure" sub="Vos chiffres, pas des moyennes" tone="brand" />
-      <Legend x={640} y={CY + 180} title="Les gains" sub="Trois cas retenus, chiffrés" tone="time" anchor="end" />
+      <Legend x={640} y={CY + 180} title="Les gains" sub="Deux cas retenus, chiffrés" tone="time" anchor="end" />
       <ExampleNote x={640} y={500} />
     </>
   )

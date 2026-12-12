@@ -23,6 +23,8 @@ const subjects = [
   { value: "autre", label: "Autre demande" },
 ]
 
+const tiers = ["Standard", "Premium"]
+
 const sizes = [
   { value: "1-9", label: "1 à 9 salariés" },
   { value: "10-49", label: "10 à 49 salariés" },
@@ -54,10 +56,11 @@ function Row({ children, className }: { children: ReactNode; className?: string 
 export function ContactFormFields() {
   const params = useSearchParams()
   const initial = params.get("offre")
-  const [subject, setSubject] = useState(
-    subjects.some((s) => s.value === initial) ? (initial as string) : subjects[0].value
-  )
-  const [size, setSize] = useState(sizes[0].value)
+  // Palier choisi sur la page maintenance (« Choisir Standard », « Choisir Premium »), repris dans le sujet.
+  const palier = initial === "maintenance-suivi-ia" ? tiers.find((t) => t === params.get("palier")) : undefined
+  // Pas de valeur par défaut : un sujet ou un effectif pré-rempli serait souvent laissé tel quel, donc faux.
+  const [subject, setSubject] = useState(subjects.some((s) => s.value === initial) ? (initial as string) : "")
+  const [size, setSize] = useState("")
   const [consent, setConsent] = useState(false)
   const [status, setStatus] = useState("")
   const [sending, setSending] = useState(false)
@@ -68,9 +71,15 @@ export function ContactFormFields() {
     const form = e.currentTarget
     const data = new FormData(form)
     if (String(data.get("hp") || "").trim()) return // piège à robots
+    if (!subject || !size) {
+      setStatus(!subject ? "Choisissez le sujet de votre demande." : "Indiquez l'effectif de votre entreprise.")
+      form.querySelector<HTMLElement>(!subject ? "#subject" : "#size")?.focus()
+      return
+    }
     data.set("subject", subject)
     data.set("size", size)
-    const subjectLabel = subjects.find((s) => s.value === subject)?.label ?? "Contact"
+    const baseLabel = subjects.find((s) => s.value === subject)?.label ?? "Contact"
+    const subjectLabel = palier && subject === "maintenance-suivi-ia" ? `${baseLabel}, palier ${palier}` : baseLabel
     const sizeLabel = sizes.find((s) => s.value === size)?.label ?? size
 
     if (!site.formEndpoint) {
@@ -133,8 +142,8 @@ export function ContactFormFields() {
       <Row className="@md:grid-cols-1 @lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <Field id="subject" label="Sujet">
           <Select value={subject} onValueChange={setSubject}>
-            <SelectTrigger id="subject" className={cn(fieldClass, "data-[size=default]:h-auto [&_[data-slot=select-value]]:block! [&_[data-slot=select-value]]:truncate")}>
-              <SelectValue />
+            <SelectTrigger id="subject" aria-required="true" className={cn(fieldClass, "data-[size=default]:h-auto [&_[data-slot=select-value]]:block! [&_[data-slot=select-value]]:truncate data-[placeholder]:text-ink-3")}>
+              <SelectValue placeholder="Choisir…" />
             </SelectTrigger>
             <SelectContent position="popper" className="rounded-[0.875rem]">
               {subjects.map((s) => (
@@ -147,8 +156,8 @@ export function ContactFormFields() {
         </Field>
         <Field id="size" label="Effectif">
           <Select value={size} onValueChange={setSize}>
-            <SelectTrigger id="size" className={cn(fieldClass, "data-[size=default]:h-auto [&_[data-slot=select-value]]:block! [&_[data-slot=select-value]]:truncate")}>
-              <SelectValue />
+            <SelectTrigger id="size" aria-required="true" className={cn(fieldClass, "data-[size=default]:h-auto [&_[data-slot=select-value]]:block! [&_[data-slot=select-value]]:truncate data-[placeholder]:text-ink-3")}>
+              <SelectValue placeholder="Choisir…" />
             </SelectTrigger>
             <SelectContent position="popper" className="rounded-[0.875rem]">
               {sizes.map((s) => (

@@ -30,9 +30,9 @@ export function FormationArt() {
   return (
     <Frame
       viewBox="0 0 640 440"
-      label="Un atelier de formation vu de dessus : huit personnes autour d'une table, la charte d'utilisation de l'IA posée au milieu (données autorisées, outils validés, résultats vérifiés, responsabilités). Pendant l'atelier, chaque personne est formée sur ses propres tâches. Un groupe d'une dizaine de personnes, par métier."
+      label="Un atelier de formation vu de dessus : huit personnes autour d'une table, la charte d'utilisation de l'IA posée au milieu (données autorisées, outils validés, résultats vérifiés, responsabilités). Pendant l'atelier, chaque personne est formée sur ses propres tâches. Un groupe d'une dizaine de personnes, par métier."
       legends={[
-        { title: "L'atelier", sub: "Une équipe, une journée, ses propres tâches", tone: "brand" },
+        { title: "L'atelier", sub: "Une équipe, deux jours, ses propres tâches", tone: "brand" },
         { title: "La charte", sub: "Les règles communes, posées au cadrage" },
       ]}
     >
@@ -92,7 +92,7 @@ function Scene() {
         <Note x={TX} y={TY + TH / 2 + 106} text="Formés sur leurs propres tâches, avec des cas pratiques" tone="time" anchor="middle" size={12} />
       </motion.g>
 
-      <Legend x={0} y={60} title="L'atelier" sub="Une équipe, une journée" tone="brand" />
+      <Legend x={0} y={60} title="L'atelier" sub="Une équipe, deux jours" tone="brand" />
       <Legend x={640} y={60} title="La charte" sub="Les règles communes" anchor="end" />
       <ExampleNote x={640} y={424} />
     </>

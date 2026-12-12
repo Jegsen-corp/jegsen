@@ -12,15 +12,15 @@ export default function RoiProjetIaArticle() {
       <h2>1. Le gain annuel brut</h2>
       <p><strong>Gain brut = volume annuel × temps économisé par unité × coût horaire chargé</strong></p>
       <ul>
-        <li><strong>Volume annuel</strong> : nombre de factures, d'e-mails, de demandes ou de comptes rendus traités par an. Partez de vos chiffres réels, pas d'une estimation de tête.</li>
-        <li><strong>Temps économisé par unité</strong> : temps actuel moins temps résiduel. Le temps résiduel inclut la relecture et le traitement des exceptions : il n'est jamais nul.</li>
-        <li><strong>Coût horaire chargé</strong> : salaire brut, charges patronales et frais de poste, rapportés aux heures réellement travaillées.</li>
+        <li><strong>Volume annuel</strong> : nombre de factures, d'e-mails, de demandes ou de comptes rendus traités par an. Partez de vos chiffres réels, pas d'une estimation de tête.</li>
+        <li><strong>Temps économisé par unité</strong> : temps actuel moins temps résiduel. Le temps résiduel inclut la relecture et le traitement des exceptions : il n'est jamais nul.</li>
+        <li><strong>Coût horaire chargé</strong> : salaire brut, charges patronales et frais de poste, rapportés aux heures réellement travaillées.</li>
       </ul>
       <h2>2. Les coûts</h2>
       <ul>
-        <li><strong>Mise en place</strong> : cadrage, développement, intégration, tests, formation des utilisateurs.</li>
-        <li><strong>Coûts récurrents</strong> : licences, consommation des modèles d'IA, hébergement, maintenance et évolutions.</li>
-        <li><strong>Coûts cachés</strong> : préparation des données, temps des équipes pendant le projet, supervision des exceptions.</li>
+        <li><strong>Mise en place</strong> : cadrage, développement, intégration, tests, formation des utilisateurs.</li>
+        <li><strong>Coûts récurrents</strong> : licences, consommation des modèles d'IA, hébergement, maintenance et évolutions.</li>
+        <li><strong>Coûts cachés</strong> : préparation des données, temps des équipes pendant le projet, supervision des exceptions.</li>
       </ul>
       <h2>3. Le retour sur investissement</h2>
       <p><strong>Gain net mensuel = (gain brut annuel − coûts récurrents annuels) ÷ 12</strong></p>
@@ -78,10 +78,10 @@ export default function RoiProjetIaArticle() {
         <li><strong>Négliger l'adoption.</strong> Un outil peu utilisé ne produit pas le gain prévu. La formation fait partie du coût et de la réussite.</li>
         <li><strong>Ne pas mesurer avant.</strong> Sans indicateur de départ (temps, erreurs, délais), aucun gain ne pourra être démontré après la mise en production.</li>
       </ul>
-      <p>C'est la démarche de notre <Link href="/offres/diagnostic-rentabilite-ia">diagnostic de rentabilité IA</Link> : appliquer ce calcul à vos propres volumes, sur plusieurs cas d'usage, et ne retenir que ceux qui sont rentables.</p>
+      <p>C'est la démarche de notre <Link href="/offres/diagnostic-rentabilite-ia">diagnostic de rentabilité IA</Link> : appliquer ce calcul à vos propres volumes, sur plusieurs cas d'usage, et ne retenir que ceux qui sont rentables.</p>
       <h2>Sources</h2>
       <ul>
-        <li><a href="https://www.insee.fr/fr/statistiques/9025878" target="_blank" rel="noopener noreferrer">Insee Première n° 2120, C. Lefebvre, juillet 2026</a> : motifs d'usage de l'IA par les entreprises en 2025</li>
+        <li><a href="https://www.insee.fr/fr/statistiques/9025878" target="_blank" rel="noopener noreferrer">Insee Première n° 2120, C. Lefebvre, juillet 2026</a> : motifs d'usage de l'IA par les entreprises en 2025</li>
       </ul>
     </ArticleLayout>
   )

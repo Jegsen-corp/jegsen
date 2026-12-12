@@ -9,7 +9,7 @@ import { team } from "@/lib/site"
 import { product } from "@/lib/content/product"
 
 export const metadata: Metadata = pageMeta({
-  title: "À propos : notre mission, rendre l'IA rentable | Jegsen IA",
+  title: "À propos : notre mission, rendre l'IA rentable | Jegsen",
   description:
     "Notre mission : transformer l'IA en levier de rentabilité pour les PME et ETI françaises, par la formation, le conseil et l'automatisation. Basé à Nantes.",
   path: "/a-propos",

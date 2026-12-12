@@ -5,8 +5,8 @@ export const useCases: UseCase[] = [
   {
     slug: "cerveau-entreprise",
     technical: true,
-    metaTitle: "Cerveau d'entreprise : une IA nourrie de vos données | Jegsen IA",
-    metaDescription: "Procédures, contrats, fiches produits, historique : nous rassemblons le savoir de votre entreprise dans un cerveau d'entreprise interrogeable, qui cite ses sources et respecte vos droits d'accès.",
+    metaTitle: "Cerveau d'entreprise : l'IA nourrie de vos données | Jegsen",
+    metaDescription: "Procédures, contrats, fiches produits, historique : un cerveau d'entreprise interrogeable, qui cite ses sources et respecte vos droits d'accès.",
     title: "Construire le cerveau de votre entreprise à partir de vos données",
     shortTitle: "Cerveau d'entreprise",
     lead: "Procédures, contrats, fiches produits, historique des échanges : le savoir de votre entreprise est dispersé. Nous le rassemblons dans un cerveau d'entreprise que vos équipes interrogent en langage courant, et sur lequel s'appuient vos automatisations.",
@@ -117,8 +117,8 @@ export const useCases: UseCase[] = [
   {
     slug: "workflows-agentiques",
     technical: true,
-    metaTitle: "Workflows agentiques (agentic workflows) pour PME | Jegsen IA",
-    metaDescription: "Des agents IA qui enchaînent les étapes d'un processus dans vos outils : lire, décider, agir, avec des règles claires et une validation humaine aux points sensibles.",
+    metaTitle: "Workflows agentiques (agentic workflows) pour PME | Jegsen",
+    metaDescription: "Des agents IA qui enchaînent les étapes d'un processus dans vos outils : lire, décider, agir, avec une validation humaine aux points sensibles.",
     title: "Mettre en place des workflows agentiques dans vos outils",
     shortTitle: "Workflows agentiques",
     lead: "Un workflow agentique (agentic workflow) confie à un agent IA un enchaînement d'étapes : comprendre une demande, chercher l'information, agir dans vos logiciels, puis rendre la main à une personne quand une décision l'exige. Nous les concevons pour des processus précis, avec des règles et des garde-fous.",
@@ -228,12 +228,12 @@ export const useCases: UseCase[] = [
   {
     slug: "reponse-appel-offres",
     technical: false,
-    metaTitle: "Répondre aux appels d'offres avec l'IA | Jegsen IA",
-    metaDescription: "Lecture du dossier de consultation, grille des exigences, mémoire technique préparé à partir de vos réponses passées, contrôle des pièces : l'IA accélère la réponse, vous gardez la décision et le dépôt.",
+    metaTitle: "Répondre aux appels d'offres avec l'IA | Jegsen",
+    metaDescription: "Dossier lu, exigences relevées, mémoire préparé à partir de vos réponses passées, pièces contrôlées : l'IA accélère la réponse, vous gardez la décision.",
     title: "Répondre plus vite aux appels d'offres avec l'IA",
     shortTitle: "Réponse à appel d'offres",
-    lead: "Lire le dossier de consultation, relever chaque exigence, retrouver vos réponses passées et préparer le mémoire technique : nous automatisons la préparation, vos équipes gardent la stratégie, les prix et le dépôt.",
-    summary: "Lire le dossier de consultation, relever chaque exigence, retrouver vos réponses passées et préparer le mémoire technique : nous automatisons la préparation, vos équipes gardent la stratégie, les prix et le dépôt.",
+    lead: "Lire le dossier de consultation, relever chaque exigence, retrouver vos réponses passées et préparer le mémoire technique : nous automatisons la préparation, vos équipes gardent la stratégie, les prix et le dépôt.",
+    summary: "Lire le dossier de consultation, relever chaque exigence, retrouver vos réponses passées et préparer le mémoire technique : nous automatisons la préparation, vos équipes gardent la stratégie, les prix et le dépôt.",
     audiences: [
       "Entreprises du BTP et de services",
       "Bureaux d'études et cabinets",
@@ -243,13 +243,13 @@ export const useCases: UseCase[] = [
     today: [
       "Un dossier de consultation fait souvent plusieurs dizaines de pages réparties entre le règlement, le cahier des charges et les annexes. Avant d'écrire une ligne, quelqu'un doit tout lire, relever les critères et les pièces demandées, puis vérifier la date et le mode de dépôt.",
       "Le mémoire technique se reconstruit à chaque fois, en recopiant des réponses déjà écrites pour d'autres consultations, avec le risque d'oublier une exigence ou de laisser une référence qui ne correspond plus.",
-      "Résultat : des réponses décidées tard, des nuits avant la date limite, et des consultations auxquelles on renonce faute de temps.",
+      "Résultat : des réponses décidées tard, des nuits avant la date limite, et des consultations auxquelles on renonce faute de temps.",
     ],
     howTitle: "Comment l'automatisation fonctionne.",
     steps: [
       {
         title: "Lecture du dossier",
-        text: "Règlement de consultation, cahier des charges et annexes sont lus en entier : objet, lots, critères et leur pondération, pièces à fournir, date et mode de dépôt.",
+        text: "Règlement de consultation, cahier des charges et annexes sont lus en entier : objet, lots, critères et leur pondération, pièces à fournir, date et mode de dépôt.",
       },
       {
         title: "Grille des exigences",
@@ -261,7 +261,7 @@ export const useCases: UseCase[] = [
       },
       {
         title: "Contrôle des pièces",
-        text: "Pièces administratives, attestations et références demandées sont listées et vérifiées : présentes, à jour, au bon format.",
+        text: "Pièces administratives, attestations et références demandées sont listées et vérifiées : présentes, à jour, au bon format.",
       },
       {
         title: "Relecture et dépôt",
@@ -281,7 +281,7 @@ export const useCases: UseCase[] = [
         ],
         items: [
           "Chaque paragraphe proposé cite le document interne dont il vient",
-          "Aucune référence, aucun chiffre inventé : ce qui manque est signalé, pas comblé",
+          "Aucune référence, aucun chiffre inventé : ce qui manque est signalé, pas comblé",
           "Les prix, la stratégie et la décision de répondre restent humains",
           "Le dépôt est fait par vos équipes, jamais par l'automatisation",
         ],
@@ -319,19 +319,19 @@ export const useCases: UseCase[] = [
     ],
     faq: [
       {
-        q: "L'IA rédige-t-elle le mémoire à notre place ?",
+        q: "L'IA rédige-t-elle le mémoire à notre place ?",
         a: "Elle prépare une première version, exigence par exigence, à partir de ce que vous avez déjà écrit. Vos équipes la relisent, la complètent et décident de ce qui est envoyé. Sans relecture, rien ne part.",
       },
       {
-        q: "Cela fonctionne-t-il pour les appels d'offres privés ?",
+        q: "Cela fonctionne-t-il pour les appels d'offres privés ?",
         a: "Oui. La méthode est la même : un dossier à lire, des exigences à relever, des réponses à préparer. Seuls les formats et les pièces demandées changent.",
       },
       {
-        q: "Nos réponses passées sont confidentielles. Où sont-elles traitées ?",
+        q: "Nos réponses passées sont confidentielles. Où sont-elles traitées ?",
         a: "Le choix des modèles et de l'hébergement fait partie du cadrage, selon la sensibilité de vos documents. Vos réponses ne servent qu'à vous : elles ne sont ni partagées, ni utilisées pour entraîner un modèle.",
       },
       {
-        q: "Et si une exigence n'a pas de réponse dans nos documents ?",
+        q: "Et si une exigence n'a pas de réponse dans nos documents ?",
         a: "La grille le signale clairement, avec la ligne du dossier concernée. C'est à vos équipes d'y répondre, l'IA ne comble pas les trous.",
       },
     ],
@@ -339,8 +339,8 @@ export const useCases: UseCase[] = [
   {
     slug: "factures-fournisseurs",
     technical: false,
-    metaTitle: "Automatiser les factures fournisseurs avec l'IA | Jegsen IA",
-    metaDescription: "Lecture des factures, rapprochement avec les commandes et livraisons, imputation comptable et détection d'anomalies par l'IA, avec validation humaine des exceptions.",
+    metaTitle: "Automatiser les factures fournisseurs avec l'IA | Jegsen",
+    metaDescription: "Lecture des factures, rapprochement avec commandes et livraisons, imputation comptable et détection d'anomalies par l'IA, exceptions validées par une personne.",
     title: "Automatiser le traitement des factures fournisseurs avec l'IA",
     shortTitle: "Factures fournisseurs",
     lead: "Lire chaque facture, retrouver la commande, vérifier les montants, imputer, relancer en cas d'écart : nous automatisons ce circuit et ne laissons à vos équipes que les cas qui demandent un jugement.",
@@ -446,7 +446,7 @@ export const useCases: UseCase[] = [
   {
     slug: "bons-de-livraison",
     technical: false,
-    metaTitle: "Extraction des bons de livraison par IA | Jegsen IA",
+    metaTitle: "Extraction des bons de livraison par IA | Jegsen",
     metaDescription: "Bons de livraison, documents de transport, preuves de livraison : extraction automatique des données, contrôle des réserves et mise à jour du TMS ou de l'ERP.",
     title: "Extraire automatiquement les données des bons de livraison et documents de transport",
     shortTitle: "Bons de livraison",
@@ -552,8 +552,8 @@ export const useCases: UseCase[] = [
   {
     slug: "tri-emails",
     technical: false,
-    metaTitle: "Tri automatique des e-mails par IA | Jegsen IA",
-    metaDescription: "Classement, extraction des informations, routage vers la bonne personne et brouillons de réponse : l'IA traite vos boîtes partagées (contact@, commandes@, sav@).",
+    metaTitle: "Tri automatique des e-mails par IA | Jegsen",
+    metaDescription: "Classement, extraction, routage vers la bonne personne et brouillons de réponse : l'IA traite vos boîtes partagées (contact@, commandes@, sav@).",
     title: "Trier et traiter automatiquement les e-mails de vos boîtes partagées",
     shortTitle: "Tri des e-mails",
     lead: "contact@, commandes@, sav@ : chaque matin, quelqu'un lit, classe et transfère. Nous automatisons ce tri, extrayons les informations utiles et préparons les réponses courantes.",
@@ -658,8 +658,8 @@ export const useCases: UseCase[] = [
   {
     slug: "comptes-rendus",
     technical: false,
-    metaTitle: "Comptes rendus de réunion automatiques par IA | Jegsen IA",
-    metaDescription: "Comptes rendus de réunion, de visite ou d'intervention générés à partir de notes ou d'enregistrements, structurés selon vos modèles et enregistrés dans vos outils.",
+    metaTitle: "Comptes rendus de réunion automatiques par IA | Jegsen",
+    metaDescription: "Comptes rendus de réunion, de visite ou d'intervention générés à partir de notes ou d'enregistrements, selon vos modèles, enregistrés dans vos outils.",
     title: "Générer des comptes rendus de réunion et d'intervention avec l'IA",
     shortTitle: "Comptes rendus",
     lead: "À partir de notes rapides, d'un enregistrement ou d'une dictée, l'IA produit un compte rendu structuré selon votre modèle, avec décisions, actions et responsables, prêt à relire.",
@@ -763,7 +763,7 @@ export const useCases: UseCase[] = [
   {
     slug: "qualification-demandes",
     technical: false,
-    metaTitle: "Qualifier et router les demandes entrantes avec l'IA | Jegsen IA",
+    metaTitle: "Qualifier et router les demandes entrantes par IA | Jegsen",
     metaDescription: "Formulaires, e-mails, appels retranscrits : l'IA analyse chaque demande entrante, la qualifie, la priorise et la transmet à la bonne personne dans votre CRM.",
     title: "Qualifier et router automatiquement les demandes entrantes",
     shortTitle: "Qualification des demandes",

@@ -5,7 +5,7 @@ import { ButtonRow, LinkButton } from "@/components/site/links"
 import { LostMascot } from "@/components/site/lost-mascot"
 
 export const metadata: Metadata = {
-  title: { absolute: "Page introuvable | Jegsen IA" },
+  title: { absolute: "Page introuvable | Jegsen" },
   robots: { index: false },
 }
 

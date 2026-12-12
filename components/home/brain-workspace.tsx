@@ -84,8 +84,8 @@ export function BrainWorkspace() {
   return (
     <figure className="relative m-0 mt-14">
       <figcaption className="sr-only">
-        Exemple fictif d&apos;une décision préparée par {product.name} : faut-il ouvrir une agence à Angers en
-        2027 ? À partir des ventes, du prévisionnel et des comptes rendus du CODIR, {product.name} compare trois
+        Exemple fictif d&apos;une décision préparée par {product.name} : faut-il ouvrir une agence à Angers en
+        2027 ? À partir des ventes, du prévisionnel et des comptes rendus du CODIR, {product.name} compare trois
         options et recommande de tester avec un commercial itinérant. Il rappelle qu&apos;une agence ouverte à
         Rennes en 2023 a mis 18 mois à être rentable. La décision revient au CODIR.
       </figcaption>
@@ -119,7 +119,7 @@ export function BrainWorkspace() {
               <motion.div variants={appear(T.question)} className="grid gap-2.5">
                 <span className="text-[0.7812rem] text-ink-3">Décision à prendre</span>
                 <p className="m-0 font-display text-[clamp(1.4rem,2.6vw,2rem)] leading-[1.15] font-semibold tracking-[-0.02em] text-ink">
-                  Faut-il ouvrir une agence à Angers en 2027 ?
+                  Faut-il ouvrir une agence à Angers en 2027 ?
                 </p>
               </motion.div>
 

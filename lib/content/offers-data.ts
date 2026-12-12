@@ -45,15 +45,17 @@ export function priceLabels(pricing: OfferPricing) {
 type OfferSource = Omit<OfferDetail, "facts" | "deliverablesLead"> & {
   /** Puce « Livrable » de l'en-tête. */
   factDeliverable: string
+  /** Puce « Durée » de l'en-tête, quand elle diffère de la durée courte des cartes. */
+  factDuration?: string
 }
 
 function finalize(offer: OfferSource): OfferDetail {
   const price = priceLabels(offer.pricing)
-  const { factDeliverable, ...rest } = offer
+  const { factDeliverable, factDuration, ...rest } = offer
   return {
     ...rest,
     facts: [
-      { label: "Durée", value: offer.duration },
+      { label: "Durée", value: factDuration ?? offer.duration },
       { label: "Prix", value: price.fact },
       { label: "Livrable", value: factDeliverable },
     ],
@@ -64,8 +66,8 @@ function finalize(offer: OfferSource): OfferDetail {
 const offerSources: OfferSource[] = [
   {
     slug: "diagnostic-rentabilite-ia",
-    metaTitle: "Diagnostic IA pour PME et ETI, ROI chiffré | Jegsen IA",
-    metaDescription: "Diagnostic IA en une semaine, forfait de 1 500 € HT : 2 cas d'usage chiffrés, hypothèses de ROI, risques et prochaines étapes. PME et ETI, Nantes et toute la France.",
+    metaTitle: "Diagnostic IA pour PME et ETI, ROI chiffré | Jegsen",
+    metaDescription: "Diagnostic IA en une semaine, forfait de 1 500 € HT : 2 cas d'usage chiffrés, hypothèses de ROI, risques et prochaines étapes. PME et ETI, partout en France.",
     kicker: "Pour commencer",
     title: "Diagnostic de rentabilité IA",
     crumb: "Diagnostic IA",
@@ -129,7 +131,7 @@ const offerSources: OfferSource[] = [
   },
   {
     slug: "sprint-integration-ia",
-    metaTitle: "Intégration IA et automatisation des processus | Jegsen IA",
+    metaTitle: "Intégration IA et automatisation des processus | Jegsen",
     metaDescription: "Un processus automatisé par l'IA mis en production en 2 à 6 semaines : documents, e-mails, comptes rendus, demandes. Intégré à votre SI, gains mesurés.",
     kicker: "Automatisez un processus",
     title: "Sprint d'intégration IA",
@@ -262,8 +264,8 @@ const offerSources: OfferSource[] = [
   },
   {
     slug: "programme-formation-ia",
-    metaTitle: "Formation IA en entreprise et adoption | Jegsen IA, Nantes",
-    metaDescription: "Formation IA des équipes en 2 jours : 950 € HT par participant, ou 3 500 € HT pour votre équipe. Charte d'utilisation, ateliers par métier, indicateurs et bilan des gains.",
+    metaTitle: "Formation IA en entreprise et adoption | Jegsen",
+    metaDescription: "Formation IA en 2 jours : 950 € HT par participant, ou 3 500 € HT pour votre équipe. Charte d'utilisation, ateliers par métier, bilan des gains.",
     kicker: "Formez vos équipes",
     title: "Programme IA et adoption",
     crumb: "Formation IA",
@@ -348,13 +350,14 @@ const offerSources: OfferSource[] = [
    */
   {
     slug: "maintenance-suivi-ia",
-    metaTitle: "Maintenance et suivi des automatisations IA (MCO) | Jegsen IA",
-    metaDescription: "Maintenance de vos workflows IA en production : supervision, correctifs, mises à jour, suivi des gains et, en Premium, les progrès de l'IA intégrés tous les six mois. Dès 290 € HT par mois.",
+    metaTitle: "Maintenance et suivi des automatisations IA (MCO) | Jegsen",
+    metaDescription: "Maintenance de vos workflows IA : supervision, correctifs, mises à jour, suivi des gains et, en Premium, les progrès de l'IA tous les six mois. Dès 290 € HT par mois.",
     kicker: "Après la mise en production",
     title: "Maintenance et suivi",
     crumb: "Maintenance IA",
     lead: "Une automatisation doit rester fiable dans la durée. Nous surveillons vos workflows, corrigeons ce qui casse et suivons les gains, mois après mois.",
     duration: "Abonnement mensuel",
+    factDuration: "Abonnement mensuel, engagement 6 ou 12 mois",
     pricing: {
       kind: "perMonth",
       amount: 290,

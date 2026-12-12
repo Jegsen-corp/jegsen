@@ -77,7 +77,7 @@ export function IntegrationArt() {
   return (
     <Frame
       viewBox="0 20 640 440"
-      label="Panneau de câblage de l'intégration. À gauche, vos documents (factures, e-mails, bons de livraison) entrent dans le module du workflow, en production : réception, extraction des données, contrôles de cohérence, mise à jour de vos outils. À droite, le module est branché sur la messagerie, la GED, l'ERP et le CRM. Les cas douteux sortent vers une personne qui décide. Exemple : 2 minutes par document au lieu de 9, 6 % d'exceptions."
+      label="Panneau de câblage de l'intégration. À gauche, vos documents (factures, e-mails, bons de livraison) entrent dans le module du workflow, en production : réception, extraction des données, contrôles de cohérence, mise à jour de vos outils. À droite, le module est branché sur la messagerie, la GED, l'ERP et le CRM. Les cas douteux sortent vers une personne qui décide. Exemple : 2 minutes par document au lieu de 9, 6 % d'exceptions."
       legends={[
         { title: "Vos documents", sub: "Tels qu'ils arrivent" },
         { title: "Le workflow", sub: "Branché, testé, mesuré", tone: "brand" },
