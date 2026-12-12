@@ -55,6 +55,7 @@ export function TierCards({ tiers, unit, contactHref }: { tiers: OfferTier[]; un
                   <span className="font-display text-[1.35rem] font-semibold tracking-[-0.03em] text-ink">€&nbsp;HT</span>
                 </p>
                 <p className="relative mt-2 mb-0 text-sm text-ink-3">par mois et par {unit}</p>
+                {t.commitment ? <p className="relative mt-1 mb-0 text-sm font-medium text-ink-2">{t.commitment}</p> : null}
                 <p className="relative mt-5 mb-0 text-[17px] font-medium text-ink">{t.tagline}</p>
 
                 {/* L'année du palier : cadran et légende */}

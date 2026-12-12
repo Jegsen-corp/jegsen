@@ -45,6 +45,8 @@ export type OfferTier = {
   badge?: string
   /** Contenu du maintien en condition d'innovation, présenté à part sur la carte. */
   innovation?: string[]
+  /** Durée d'engagement, affichée sous le prix. */
+  commitment?: string
 }
 
 export type OfferDetail = {

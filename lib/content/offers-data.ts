@@ -342,6 +342,8 @@ const offerSources: OfferSource[] = [
    * condition d'innovation) par mois et par workflow. Premium promet une prise en charge prioritaire, sans délai chiffré,
    * et une revue d'innovation tous les six mois, avec mise en place plafonnée à deux jours de travail par semestre.
    * Hébergement et consommation des modèles d'IA : sur devis, dans la proposition.
+   * Engagement décidé le 12/12/2026 : Standard 6 mois puis mois par mois (préavis d'un mois), Premium 12 mois puis
+   * reconduction annuelle.
    */
   {
     slug: "maintenance-suivi-ia",
@@ -367,6 +369,7 @@ const offerSources: OfferSource[] = [
         name: "Standard",
         code: "MCO",
         amount: 290,
+        commitment: "Engagement 6 mois, puis résiliable chaque mois",
         tagline: "Pour garder un workflow fiable et suivre ses gains.",
         items: [
           "Supervision et alertes",
@@ -382,6 +385,7 @@ const offerSources: OfferSource[] = [
         code: "MCO + MCI",
         badge: "Le plus complet",
         amount: 590,
+        commitment: "Engagement 12 mois, puis reconduit chaque année",
         tagline: "Pour un workflow qui suit les progrès de l'IA.",
         items: ["Tout le palier Standard", "Prise en charge prioritaire des incidents"],
         innovation: [
@@ -434,6 +438,10 @@ const offerSources: OfferSource[] = [
       {
         q: "Comment le prix est-il calculé ?",
         a: "Par workflow en production et par mois, selon le palier choisi. L'hébergement et la consommation des modèles d'IA dépendent de vos volumes : ils sont chiffrés à part, dans la proposition.",
+      },
+      {
+        q: "Y a-t-il un engagement ?",
+        a: "Oui, pour couvrir la mise sous supervision et, en Premium, au moins deux revues d'innovation. Le palier Standard engage pour 6 mois, puis l'abonnement devient résiliable chaque mois avec un préavis d'un mois. Le palier Premium engage pour 12 mois, puis se reconduit d'année en année.",
       },
       {
         q: "Qu'est-ce que le maintien en condition d'innovation ?",
