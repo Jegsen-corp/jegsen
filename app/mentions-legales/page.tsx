@@ -29,7 +29,7 @@ export default function LegalNoticePage() {
     .join(", ")
   const host = [legal.host.name, legal.host.address, legal.host.phone].filter(Boolean).join(", ")
   return (
-    <section className="pt-[150px] pb-[60px]">
+    <section className="pt-[9.375rem] pb-[3.75rem]">
       <div className="container-site prose-site">
         <h1 className="text-[clamp(2.2rem,4.6vw,3.4rem)]">Mentions légales</h1>
         <p className="text-sm text-ink-3">Dernière mise à jour : {updated}</p>

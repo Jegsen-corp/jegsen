@@ -49,7 +49,7 @@ export function MascotSend() {
   return (
     <motion.div
       aria-hidden
-      className="pointer-events-none relative h-[66px] w-[96px] shrink-0 self-center"
+      className="pointer-events-none relative h-[4.125rem] w-[6rem] shrink-0 self-center"
       initial={reduce ? false : { scale: 0.6, opacity: 0 }}
       animate={
         flying

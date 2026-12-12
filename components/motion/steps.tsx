@@ -17,7 +17,7 @@ export function Steps({ steps }: { steps: Step[] }) {
     <div ref={ref} className="relative pl-11">
       <div
         aria-hidden="true"
-        className="absolute top-2 bottom-2 left-[13px] w-0.5 overflow-hidden rounded-xs bg-line"
+        className="absolute top-2 bottom-2 left-[0.8125rem] w-0.5 overflow-hidden rounded-xs bg-line"
       >
         <motion.i
           className="absolute inset-0 origin-top bg-linear-to-b from-brand via-brand-2 to-time will-change-transform"
@@ -47,7 +47,7 @@ function StepItem({ step, index, last }: { step: Step; index: number; last: bool
         className={cn(
           "absolute top-1 -left-11 grid size-7 place-items-center rounded-full border-[1.5px] text-xs font-bold transition-all duration-400 ease-brand",
           inView
-            ? "border-ink bg-ink text-bg shadow-[0_0_0_6px_var(--brand-soft)]"
+            ? "border-ink bg-ink text-bg shadow-[0_0_0_0.375rem_var(--brand-soft)]"
             : "border-line-strong bg-surface text-ink-3"
         )}
       >

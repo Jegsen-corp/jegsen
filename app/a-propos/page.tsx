@@ -71,11 +71,11 @@ export default function AboutPage() {
           <div className="container-site">
             <Eyebrow>L'équipe</Eyebrow>
             <h2 className="mb-8">Les personnes derrière Jegsen.</h2>
-            <div className="grid-balance grid gap-[18px] sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid-balance grid gap-[1.125rem] sm:grid-cols-2 lg:grid-cols-3">
               {team.map((m, i) => (
                 <SiteCard key={m.name} delay={i * 0.08}>
                   <h3>{m.name}</h3>
-                  <p className="mb-3 text-[13px] font-semibold text-brand">{m.role}</p>
+                  <p className="mb-3 text-[0.8125rem] font-semibold text-brand">{m.role}</p>
                   <p className="m-0">{m.bio}</p>
                 </SiteCard>
               ))}
@@ -85,7 +85,7 @@ export default function AboutPage() {
       )}
 
       <section className="section">
-        <div className="container-site grid-balance grid gap-[18px] sm:grid-cols-2 lg:grid-cols-3">
+        <div className="container-site grid-balance grid gap-[1.125rem] sm:grid-cols-2 lg:grid-cols-3">
           {values.map((v, i) => (
             <SiteCard key={v.title} delay={i * 0.08}>
               <CardIcon>

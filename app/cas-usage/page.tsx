@@ -67,23 +67,23 @@ export default function UseCasesPage() {
               const flip = i % 2 === 1
               return (
                 <li key={c.slug} id={c.slug} className="scroll-mt-24 border-t border-line last:border-b">
-                  <Reveal className={`grid items-center gap-x-[clamp(32px,5vw,80px)] gap-y-6 py-[clamp(28px,4vw,56px)] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] ${flip ? "md:[&>*:first-child]:order-2" : ""}`}>
+                  <Reveal className={`grid items-center gap-x-[clamp(2rem,5vw,5rem)] gap-y-6 py-[clamp(1.75rem,4vw,3.5rem)] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] ${flip ? "md:[&>*:first-child]:order-2" : ""}`}>
                     {/* La scène */}
-                    <div className="relative overflow-hidden rounded-[24px] border border-line bg-[radial-gradient(120%_90%_at_50%_0%,#eef0ff_0%,#ffffff_70%)] px-[clamp(16px,3vw,40px)] py-[clamp(12px,2vw,24px)]">
+                    <div className="relative overflow-hidden rounded-[1.5rem] border border-line bg-[radial-gradient(120%_90%_at_50%_0%,#eef0ff_0%,#ffffff_70%)] px-[clamp(1rem,3vw,2.5rem)] py-[clamp(0.75rem,2vw,1.5rem)]">
                       <span aria-hidden="true" className="absolute top-4 left-5 font-display text-[clamp(2.4rem,4vw,3.6rem)] leading-none font-bold tracking-[-0.05em] text-brand/[0.1]">
                         {pad(i + 1)}
                       </span>
                       <SceneComp />
                     </div>
-                    <div className={flip ? "md:pr-[clamp(0px,3vw,40px)]" : "md:pl-[clamp(0px,3vw,40px)]"}>
-                      <p className="m-0 mb-3 text-[13px] font-semibold tracking-[0.02em] text-brand">{c.audiences[0]}</p>
+                    <div className={flip ? "md:pr-[clamp(0px,3vw,2.5rem)]" : "md:pl-[clamp(0px,3vw,2.5rem)]"}>
+                      <p className="m-0 mb-3 text-[0.8125rem] font-semibold tracking-[0.02em] text-brand">{c.audiences[0]}</p>
                       <h2 className="mb-3 text-[clamp(1.8rem,3.2vw,2.8rem)] leading-[1]">
                         <Link href={caseHref(c.slug)} className="transition-colors hover:text-brand">
                           {c.shortTitle}
                         </Link>
                       </h2>
                       <p className="m-0 max-w-[36ch] text-[clamp(1rem,1.3vw,1.15rem)] leading-relaxed text-ink-2">{o?.what ?? c.summary}</p>
-                      <Link href={caseHref(c.slug)} className="group mt-6 inline-flex items-center gap-2 text-[15px] font-semibold text-ink">
+                      <Link href={caseHref(c.slug)} className="group mt-6 inline-flex items-center gap-2 text-[0.9375rem] font-semibold text-ink">
                         Voir le cas
                         <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
                       </Link>
@@ -99,8 +99,8 @@ export default function UseCasesPage() {
       {/* Votre processus */}
       <section className="section-tight pt-0">
         <div className="container-site">
-          <Reveal className="theme-dark grid items-center gap-x-[clamp(32px,5vw,80px)] gap-y-6 overflow-hidden rounded-[clamp(24px,4vw,44px)] px-[clamp(24px,4vw,56px)] py-[clamp(32px,4vw,56px)] md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]" style={{ background: "#0b0d12" }}>
-            <div className="mx-auto w-full max-w-[400px]">
+          <Reveal className="theme-dark grid items-center gap-x-[clamp(2rem,5vw,5rem)] gap-y-6 overflow-hidden rounded-[clamp(1.5rem,4vw,2.75rem)] px-[clamp(1.5rem,4vw,3.5rem)] py-[clamp(2rem,4vw,3.5rem)] md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]" style={{ background: "#0b0d12" }}>
+            <div className="mx-auto w-full max-w-[25rem]">
               <CustomScene />
             </div>
             <div>
@@ -121,12 +121,12 @@ export default function UseCasesPage() {
       <section className="section">
         <div className="container-site">
           <SectionHead eyebrow="Le socle" title="Vos données, organisées et branchées." lead="Derrière chaque automatisation, la même base." />
-          <div className="grid gap-[18px] md:grid-cols-2">
+          <div className="grid gap-[1.125rem] md:grid-cols-2">
             {[
               { href: "/cas-usage/cerveau-entreprise", title: "Cerveau d'entreprise", what: "Vos documents rassemblés, interrogeables, qui citent leurs sources.", Scene: BrainScene },
               { href: "/cas-usage/workflows-agentiques", title: "Workflows agentiques", what: "Des agents qui agissent dans vos outils, sous contrôle humain.", Scene: AgentsScene },
             ].map((t, i) => (
-              <Reveal key={t.href} delay={i * 0.08} className="group relative overflow-hidden rounded-[24px] border border-line bg-surface transition-[border-color,box-shadow] duration-500 hover:border-line-strong hover:shadow-[var(--shadow)]">
+              <Reveal key={t.href} delay={i * 0.08} className="group relative overflow-hidden rounded-[1.5rem] border border-line bg-surface transition-[border-color,box-shadow] duration-500 hover:border-line-strong hover:shadow-[var(--shadow)]">
                 <div className="bg-[radial-gradient(120%_90%_at_50%_0%,#eef0ff_0%,#ffffff_70%)] px-6 pt-5 pb-1">
                   <t.Scene />
                 </div>
@@ -136,16 +136,16 @@ export default function UseCasesPage() {
                       {t.title}
                     </Link>
                   </h3>
-                  <p className="m-0 text-[15px] text-ink-2">{t.what}</p>
+                  <p className="m-0 text-[0.9375rem] text-ink-2">{t.what}</p>
                 </div>
               </Reveal>
             ))}
           </div>
-          <Reveal as="ul" className="m-0 mt-[18px] grid list-none gap-x-6 gap-y-3 rounded-[24px] border border-line bg-surface p-6 sm:grid-cols-2 lg:grid-cols-3">
+          <Reveal as="ul" className="m-0 mt-[1.125rem] grid list-none gap-x-6 gap-y-3 rounded-[1.5rem] border border-line bg-surface p-6 sm:grid-cols-2 lg:grid-cols-3">
             {TECH.map((t) => (
-              <li key={t.title} className="flex items-center gap-3 text-[15px] font-medium text-ink">
+              <li key={t.title} className="flex items-center gap-3 text-[0.9375rem] font-medium text-ink">
                 <span className="grid size-9 flex-none place-items-center rounded-xl bg-brand-soft text-brand">
-                  <Icon shapes={t.icon} className="size-[18px]" />
+                  <Icon shapes={t.icon} className="size-[1.125rem]" />
                 </span>
                 {t.title}
               </li>

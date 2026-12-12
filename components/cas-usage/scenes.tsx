@@ -407,7 +407,7 @@ export function CustomScene() {
           ))}
           {/* Le point d'interrogation, qui respire */}
           <motion.g animate={still ? undefined : { y: [0, -3, 0] }} transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}>
-            <circle cx={214} cy={148} r={13} fill="#3355ff" style={{ filter: "drop-shadow(0 0 10px #3355ff88)" }} />
+            <circle cx={214} cy={148} r={13} fill="#3355ff" style={{ filter: "drop-shadow(0 0 0.625rem #3355ff88)" }} />
             <text x={214} y={153} textAnchor="middle" fontSize={15} fontWeight={700} fill="#fff">
               ?
             </text>
@@ -440,7 +440,7 @@ export function BrainScene() {
           })}
           {/* Le cœur */}
           <motion.g variants={pop(0.3)} style={CENTER}>
-            <circle cx={166} cy={100} r={22} fill={C.ink} style={{ filter: "drop-shadow(0 0 14px #3355ff66)" }} />
+            <circle cx={166} cy={100} r={22} fill={C.ink} style={{ filter: "drop-shadow(0 0 0.875rem #3355ff66)" }} />
             <g transform="translate(150 84) scale(0.5)">
               <path d="M32 10A22 22 0 1 1 10 32" fill="none" stroke="#f3f4f6" strokeWidth={6.5} strokeLinecap="round" />
               <circle cx={10} cy={32} r={5.5} fill="#7d96ff" />

@@ -609,13 +609,13 @@ function Label({ tone, title, text, className, delay }: { tone: "ai" | "time"; t
     <Float
       delay={delay}
       aria-hidden="true"
-      className={`absolute flex items-center gap-2.5 rounded-[14px] border border-line bg-surface/95 px-3.5 py-2.5 text-[13px] font-medium text-ink-2 shadow-soft ${className}`}
+      className={`absolute flex items-center gap-2.5 rounded-[0.875rem] border border-line bg-surface/95 px-3.5 py-2.5 text-[0.8125rem] font-medium text-ink-2 shadow-soft ${className}`}
     >
       <i
         className={
           tone === "ai"
-            ? "size-2 rounded-full bg-brand shadow-[0_0_12px_var(--brand)]"
-            : "size-2 rounded-full bg-time shadow-[0_0_12px_var(--time)]"
+            ? "size-2 rounded-full bg-brand shadow-[0_0_0.75rem_var(--brand)]"
+            : "size-2 rounded-full bg-time shadow-[0_0_0.75rem_var(--time)]"
         }
       />
       <span>

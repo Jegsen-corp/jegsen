@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <section className="relative isolate flex min-h-[70vh] items-center overflow-hidden pt-[150px] pb-[60px]">
+    <section className="relative isolate flex min-h-[70vh] items-center overflow-hidden pt-[9.375rem] pb-[3.75rem]">
       <HeroBackdrop blobs={[1]} />
       <div className="container-site grid items-center gap-12 md:grid-cols-[1fr_auto]">
         <div>

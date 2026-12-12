@@ -66,7 +66,7 @@ function Scene() {
         <text x={SCR.x + 50} y={SCR.y + 36} fontSize={13} fontWeight={600} fill="#f3f4f6" style={{ fontFamily: "var(--font-display)" }}>
           Supervision
         </text>
-        <circle cx={SCR.x + SCR.w - 24} cy={SCR.y + 31} r={4} fill={C.timeLight} style={{ filter: "drop-shadow(0 0 6px #38d6b8)" }} />
+        <circle cx={SCR.x + SCR.w - 24} cy={SCR.y + 31} r={4} fill={C.timeLight} style={{ filter: "drop-shadow(0 0 0.375rem #38d6b8)" }} />
         <text x={SCR.x + SCR.w - 34} y={SCR.y + 35} textAnchor="end" fontSize={10.5} fill="#aeb8e8">
           3 workflows en production
         </text>
@@ -225,7 +225,7 @@ function Status({ x, y, alert }: { x: number; y: number; alert: boolean }) {
 function Led({ x, y, text, color }: { x: number; y: number; text: string; color: string }) {
   return (
     <g>
-      <circle cx={x} cy={y} r={3.5} fill={color} style={{ filter: `drop-shadow(0 0 5px ${color})` }} />
+      <circle cx={x} cy={y} r={3.5} fill={color} style={{ filter: `drop-shadow(0 0 0.3125rem ${color})` }} />
       <text x={x + 10} y={y + 4} fontSize={10.5} fontWeight={600} fill={color}>
         {text}
       </text>

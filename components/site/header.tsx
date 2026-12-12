@@ -20,7 +20,7 @@ function NavLinks({ pathname }: { pathname?: string }) {
             key={item.href}
             href={item.href}
             aria-current={active ? "page" : undefined}
-            className="rounded-full px-3.5 py-2 text-[15px] font-medium whitespace-nowrap text-ink-2 transition-colors hover:bg-brand-soft hover:text-ink aria-[current=page]:bg-brand-soft aria-[current=page]:text-ink"
+            className="rounded-full px-3.5 py-2 text-[0.9375rem] font-medium whitespace-nowrap text-ink-2 transition-colors hover:bg-brand-soft hover:text-ink aria-[current=page]:bg-brand-soft aria-[current=page]:text-ink"
           >
             {item.label}
           </Link>
@@ -70,11 +70,11 @@ export function Header() {
       data-open={open || undefined}
       className={cn(
         "fixed inset-x-0 top-0 z-[60] border-b border-transparent transition-[background-color,border-color,backdrop-filter] duration-300",
-        scrolled && "border-line bg-bg/80 backdrop-blur-[18px] backdrop-saturate-[1.8]",
+        scrolled && "border-line bg-bg/80 backdrop-blur-[1.125rem] backdrop-saturate-[1.8]",
         open && "bg-bg"
       )}
     >
-      <div className="container-site flex h-[72px] items-center justify-between gap-6">
+      <div className="container-site flex h-[4.5rem] items-center justify-between gap-6">
         <Logo />
         <nav aria-label="Navigation principale" className="hidden items-center gap-1 lg:flex">
           <Suspense fallback={<NavLinks />}>
@@ -97,10 +97,10 @@ export function Header() {
               <span
                 key={i}
                 className={cn(
-                  "mx-auto my-1 block h-[1.5px] w-[18px] bg-current transition-[translate,rotate,opacity] duration-300 ease-brand",
-                  open && i === 0 && "translate-y-[5.5px] rotate-45",
+                  "mx-auto my-1 block h-[1.5px] w-[1.125rem] bg-current transition-[translate,rotate,opacity] duration-300 ease-brand",
+                  open && i === 0 && "translate-y-[0.3438rem] rotate-45",
                   open && i === 1 && "opacity-0",
-                  open && i === 2 && "-translate-y-[5.5px] -rotate-45"
+                  open && i === 2 && "-translate-y-[0.3438rem] -rotate-45"
                 )}
               />
             ))}
@@ -113,7 +113,7 @@ export function Header() {
         aria-hidden="true"
         onClick={() => setOpen(false)}
         className={cn(
-          "fixed inset-x-0 top-[72px] bottom-0 z-[50] bg-ink/25 backdrop-blur-[2px] transition-opacity duration-300 lg:hidden",
+          "fixed inset-x-0 top-[4.5rem] bottom-0 z-[50] bg-ink/25 backdrop-blur-[2px] transition-opacity duration-300 lg:hidden",
           open ? "opacity-100" : "pointer-events-none opacity-0"
         )}
       />
@@ -127,7 +127,7 @@ export function Header() {
             // Le bouton burger gère lui-même l'ouverture et la fermeture.
             if ((e.target as Element | null)?.closest("header")) e.preventDefault()
           }}
-          className="z-[65] max-h-[calc(100dvh-72px)] gap-0 overflow-y-auto overscroll-contain data-[side=top]:top-[72px] rounded-none border-b border-line bg-bg px-(--gutter) pt-3 pb-7 shadow-none lg:hidden"
+          className="z-[65] max-h-[calc(100dvh-4.5rem)] gap-0 overflow-y-auto overscroll-contain data-[side=top]:top-[4.5rem] rounded-none border-b border-line bg-bg px-(--gutter) pt-3 pb-7 shadow-none lg:hidden"
         >
           <SheetTitle className="sr-only">Navigation mobile</SheetTitle>
           <nav
@@ -138,7 +138,7 @@ export function Header() {
             <Suspense fallback={<MobileNavLinks />}>
               <ActiveMobileNavLinks />
             </Suspense>
-            <LinkButton href="/contact" arrow className="mt-[18px] justify-center">
+            <LinkButton href="/contact" arrow className="mt-[1.125rem] justify-center">
               Réserver un échange
             </LinkButton>
           </nav>

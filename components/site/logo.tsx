@@ -23,7 +23,7 @@ export function Logo({ className }: { className?: string }) {
       href="/"
       aria-label="Jegsen, accueil"
       className={cn(
-        "inline-flex items-center gap-2 font-display text-[21px] font-bold tracking-[-0.04em]",
+        "inline-flex items-center gap-2 font-display text-[1.3125rem] font-bold tracking-[-0.04em]",
         className
       )}
     >

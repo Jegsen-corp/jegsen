@@ -81,7 +81,7 @@ async function OfferContent({ params }: { params: PageProps<"/offres/[slug]">["p
       />
 
       <PageHero blobs={[1]} crumbs={[{ label: offer.crumb }]}>
-        <div className="grid items-center gap-x-[clamp(40px,5vw,80px)] gap-y-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+        <div className="grid items-center gap-x-[clamp(2.5rem,5vw,5rem)] gap-y-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
           <div>
             <Reveal>
               <Eyebrow>{offer.kicker}</Eyebrow>
@@ -103,7 +103,7 @@ async function OfferContent({ params }: { params: PageProps<"/offres/[slug]">["p
               </ButtonRow>
             </Reveal>
           </div>
-          <Reveal delay={0.05} className="mx-auto w-full max-w-[640px] lg:-mr-6 lg:max-w-none xl:-mr-14">
+          <Reveal delay={0.05} className="mx-auto w-full max-w-[40rem] lg:-mr-6 lg:max-w-none xl:-mr-14">
             <OfferArt kind={visual} />
           </Reveal>
         </div>
@@ -111,7 +111,7 @@ async function OfferContent({ params }: { params: PageProps<"/offres/[slug]">["p
       </PageHero>
 
       <SplitSection eyebrow="Pour qui" title="Cette offre est faite pour vous si…">
-        <Checklist items={offer.forWho} className="[&_li]:text-[17px]" />
+        <Checklist items={offer.forWho} className="[&_li]:text-[1.0625rem]" />
       </SplitSection>
 
       {offer.tiers && tierUnit && (
@@ -145,8 +145,8 @@ async function OfferContent({ params }: { params: PageProps<"/offres/[slug]">["p
 
       {/* Avec des paliers, la note de prix est déjà affichée au-dessus des paliers. */}
       <section className="section-tight">
-        <div className="container-site grid items-start gap-[clamp(36px,6vw,88px)] md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
-          <Reveal className="md:sticky md:top-[120px]">
+        <div className="container-site grid items-start gap-[clamp(2.25rem,6vw,5.5rem)] md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+          <Reveal className="md:sticky md:top-[7.5rem]">
             <Eyebrow>Livrables</Eyebrow>
             <h2>{keepHyphenated("Ce que vous obtenez.")}</h2>
             {!offer.tiers ? <p className="lead">{offer.deliverablesLead}</p> : null}
@@ -166,7 +166,7 @@ async function OfferContent({ params }: { params: PageProps<"/offres/[slug]">["p
       <section className="section-tight">
         <div className="container-site">
           <SectionHead eyebrow="Aller plus loin" title="Nos autres offres." />
-          <div className="grid-balance grid gap-[18px] sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid-balance grid gap-[1.125rem] sm:grid-cols-2 lg:grid-cols-3">
             {others.map((o) => (
               <OfferCardCompact key={o.slug} offer={o} />
             ))}

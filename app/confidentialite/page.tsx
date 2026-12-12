@@ -14,7 +14,7 @@ const updated = "13 octobre 2026"
 export default function PrivacyPage() {
   const mail = <a href={`mailto:${site.email}`}>{site.email}</a>
   return (
-    <section className="pt-[150px] pb-[60px]">
+    <section className="pt-[9.375rem] pb-[3.75rem]">
       <div className="container-site prose-site">
         <h1 className="text-[clamp(2.2rem,4.6vw,3.4rem)]">Politique de confidentialité</h1>
         <p className="text-sm text-ink-3">Dernière mise à jour : {updated}</p>

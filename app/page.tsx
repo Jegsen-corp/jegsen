@@ -116,16 +116,16 @@ export default function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative isolate flex min-h-[min(100svh,980px)] items-center overflow-hidden pt-[112px] pb-[70px] lg:pt-[140px]">
+      <section className="relative isolate flex min-h-[min(100svh,61.25rem)] items-center overflow-hidden pt-[7rem] pb-[4.375rem] lg:pt-[8.75rem]">
         <HeroBackdrop blobs={[1, 2, 3]} />
         <AboveFold>
-          <div className="container-site grid items-center gap-[clamp(24px,4vw,64px)] lg:grid-cols-[1.12fr_1fr] xl:grid-cols-[1fr_1.08fr]">
+          <div className="container-site grid items-center gap-[clamp(1.5rem,4vw,4rem)] lg:grid-cols-[1.12fr_1fr] xl:grid-cols-[1fr_1.08fr]">
             <div>
-              <Reveal as="p" className="mb-7 flex flex-wrap items-center gap-x-3 gap-y-2.5 text-[13px] text-ink-3 tabular-nums">
+              <Reveal as="p" className="mb-7 flex flex-wrap items-center gap-x-3 gap-y-2.5 text-[0.8125rem] text-ink-3 tabular-nums">
                 <Ping />
                 <Link
                   href="/intelligence-artificielle-nantes"
-                  className="-my-1.5 inline-block border-b border-transparent py-1.5 text-[12.5px] font-bold tracking-[0.16em] text-ink uppercase transition-colors hover:border-current"
+                  className="-my-1.5 inline-block border-b border-transparent py-1.5 text-[0.7812rem] font-bold tracking-[0.16em] text-ink uppercase transition-colors hover:border-current"
                 >
                   Nantes
                 </Link>
@@ -136,7 +136,7 @@ export default function HomePage() {
                 text="L'IA qui fait gagner du temps à vos équipes."
                 className="mb-6 text-[clamp(2.6rem,5.2vw,4.6rem)]"
               />
-              <Reveal as="p" delay={0.35} className="lead mb-[34px]">
+              <Reveal as="p" delay={0.35} className="lead mb-[2.125rem]">
                 Depuis Nantes, nous aidons les PME et ETI à repérer{" "}
                 <Link href="/automatisation-ia-nantes" className="underline decoration-line-strong underline-offset-3 hover:decoration-current">
                   les processus les plus rentables à automatiser
@@ -155,7 +155,7 @@ export default function HomePage() {
                   </LinkButton>
                 </ButtonRow>
               </Reveal>
-              <Reveal delay={0.65} className="mt-[34px] flex flex-wrap gap-x-[18px] gap-y-2 text-sm text-ink-3">
+              <Reveal delay={0.65} className="mt-[2.125rem] flex flex-wrap gap-x-[1.125rem] gap-y-2 text-sm text-ink-3">
                 {["Gains chiffrés avant de construire", "Intégré à vos outils", "Humain dans la boucle"].map((b) => (
                   <span key={b} className="inline-flex items-center gap-2">
                     <Icon shapes={icons.check} className="size-4 text-time" />
@@ -164,7 +164,7 @@ export default function HomePage() {
                 ))}
               </Reveal>
             </div>
-            <Reveal variant="scale" delay={0.2} className="mx-auto mt-2 w-full max-w-[520px] lg:mt-0 lg:max-w-none">
+            <Reveal variant="scale" delay={0.2} className="mx-auto mt-2 w-full max-w-[32.5rem] lg:mt-0 lg:max-w-none">
               <HeroVisual />
             </Reveal>
           </div>
@@ -181,12 +181,12 @@ export default function HomePage() {
             title="L'IA progresse vite. Les PME restent à la traîne."
             lead="L'usage de l'IA a triplé en deux ans dans les entreprises françaises, mais l'écart se creuse selon la taille. Le principal frein n'est pas la technologie : c'est l'expertise pour la mettre en œuvre."
           />
-          <Reveal className="grid overflow-hidden rounded-[22px] border border-line bg-surface sm:grid-cols-2 lg:grid-cols-4">
+          <Reveal className="grid overflow-hidden rounded-[1.375rem] border border-line bg-surface sm:grid-cols-2 lg:grid-cols-4">
             {stats.map((s, i) => (
               <div
                 key={s.value}
                 className={[
-                  "border-line p-[clamp(24px,3vw,36px)]",
+                  "border-line p-[clamp(1.5rem,3vw,2.25rem)]",
                   "border-b last:border-b-0 sm:border-b-0 lg:border-r lg:last:border-r-0",
                   i % 2 === 0 ? "sm:border-r" : "",
                   i < 2 ? "sm:border-b lg:border-b-0" : "",
@@ -196,7 +196,7 @@ export default function HomePage() {
                   <CountUp to={s.value} />
                   <span className="ml-0.5 text-[0.55em] text-ink-3">%</span>
                 </div>
-                <p className="m-0 text-[15px] text-ink-2">{s.text}</p>
+                <p className="m-0 text-[0.9375rem] text-ink-2">{s.text}</p>
               </div>
             ))}
           </Reveal>
@@ -213,7 +213,7 @@ export default function HomePage() {
             lead="Commencez petit, mesurez, puis étendez ce qui fonctionne."
           />
           <OffersJourney offers={offers} />
-          <Reveal className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[14px] text-ink-2">
+          <Reveal className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[0.875rem] text-ink-2">
             <span>Prix de départ publiés</span>
             <span aria-hidden="true" className="hidden text-ink-3 sm:inline">·</span>
             <span>Diagnostic déduit des projets dès 5 000 € HT</span>
@@ -235,7 +235,7 @@ export default function HomePage() {
 
       {/* Cerveau d'entreprise */}
       <section className="section pt-0">
-        <div className="container-site grid items-center gap-[clamp(32px,5vw,72px)] md:grid-cols-[0.85fr_1.15fr]">
+        <div className="container-site grid items-center gap-[clamp(2rem,5vw,4.5rem)] md:grid-cols-[0.85fr_1.15fr]">
           <Reveal>
             <Eyebrow>Cerveau d'entreprise</Eyebrow>
             <h2>Vos données deviennent le cerveau de votre entreprise.</h2>
@@ -256,8 +256,8 @@ export default function HomePage() {
 
       {/* Méthode */}
       <section className="section pt-0">
-        <div className="container-site grid items-start gap-[clamp(32px,6vw,96px)] md:grid-cols-[0.9fr_1.1fr]">
-          <Reveal className="md:sticky md:top-[120px]">
+        <div className="container-site grid items-start gap-[clamp(2rem,6vw,6rem)] md:grid-cols-[0.9fr_1.1fr]">
+          <Reveal className="md:sticky md:top-[7.5rem]">
             <Eyebrow>Notre méthode</Eyebrow>
             <h2>Identifier. Intégrer. Former. Mesurer.</h2>
             <p className="lead">
@@ -277,7 +277,7 @@ export default function HomePage() {
       {/* Produit (section sombre) */}
       <section
         id="produit"
-        className="theme-dark section relative mx-[clamp(8px,1.5vw,20px)] overflow-hidden rounded-[clamp(24px,4vw,44px)] bg-[#06070a] before:pointer-events-none before:absolute before:inset-x-[-10%] before:top-[-40%] before:h-[80%] before:bg-[radial-gradient(closest-side,#6f8bff38,#6f8bff14_55%,#0000)]"
+        className="theme-dark section relative mx-[clamp(0.5rem,1.5vw,1.25rem)] overflow-hidden rounded-[clamp(1.5rem,4vw,2.75rem)] bg-[#06070a] before:pointer-events-none before:absolute before:inset-x-[-10%] before:top-[-40%] before:h-[80%] before:bg-[radial-gradient(closest-side,#6f8bff38,#6f8bff14_55%,#0000)]"
       >
         <div className="container-site relative">
           <SectionHead
@@ -286,7 +286,7 @@ export default function HomePage() {
             lead={product.lead}
           />
           <BrainWorkspace />
-          <ul className="m-0 mt-12 grid list-none gap-px overflow-hidden rounded-[22px] border border-line bg-line p-0 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="m-0 mt-12 grid list-none gap-px overflow-hidden rounded-[1.375rem] border border-line bg-line p-0 sm:grid-cols-2 lg:grid-cols-4">
             {product.benefits.map((b) => (
               <li key={b.title} className="grid content-start gap-4 bg-[#06070a] p-6 lg:p-7">
                 <BrainMotif motif={b.motif} />
@@ -309,7 +309,7 @@ export default function HomePage() {
       <section className="section">
         <div className="container-site">
           <SectionHead center eyebrow="Nos engagements" title="Une IA utile, mesurable et maîtrisée." />
-          <div className="grid gap-[18px] sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-[1.125rem] sm:grid-cols-2 lg:grid-cols-4">
             {commitments.map((c, i) => (
               <SiteCard key={c.title} delay={i * 0.08}>
                 <CardIcon>
@@ -325,7 +325,7 @@ export default function HomePage() {
 
       {/* FAQ */}
       <section className="section pt-0">
-        <div className="container-site grid gap-[clamp(32px,6vw,80px)] md:grid-cols-2">
+        <div className="container-site grid gap-[clamp(2rem,6vw,5rem)] md:grid-cols-2">
           <Reveal>
             <Eyebrow>Questions fréquentes</Eyebrow>
             <h2>Ce que l'on nous demande le plus.</h2>

@@ -7,14 +7,14 @@ import { Logo } from "./logo"
 function Column({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <p className="mb-4 text-[13px] font-semibold tracking-[0.06em] text-ink-3 uppercase">{title}</p>
+      <p className="mb-4 text-[0.8125rem] font-semibold tracking-[0.06em] text-ink-3 uppercase">{title}</p>
       <ul className="grid gap-2.5">{children}</ul>
     </div>
   )
 }
 
 // Marge interne compensée : la zone tactile atteint 33 px sans changer l'espacement visible.
-const linkClass = "-my-1.5 inline-block py-1.5 text-[15px] text-ink-2 transition-colors hover:text-ink"
+const linkClass = "-my-1.5 inline-block py-1.5 text-[0.9375rem] text-ink-2 transition-colors hover:text-ink"
 
 export function Footer() {
   return (
@@ -73,7 +73,7 @@ export function Footer() {
         </div>
         <div className="flex flex-wrap justify-between gap-3 pt-7 text-sm text-ink-3">
           <span>© 2026 Jegsen. Tous droits réservés.</span>
-          <span className="flex flex-wrap gap-x-[18px]">
+          <span className="flex flex-wrap gap-x-[1.125rem]">
             <Link href="/mentions-legales" className={linkClass}>
               Mentions légales
             </Link>

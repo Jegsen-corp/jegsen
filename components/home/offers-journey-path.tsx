@@ -18,8 +18,8 @@ type Geo = { w: number; h: number; segs: Seg[] }
 /** Place de chaque carte en grand écran : quinconce, les cartes de droite remontent le long de celles de gauche. */
 const SLOT = [
   "lg:w-[41%]",
-  "lg:ml-auto lg:w-[41%] lg:-mt-[clamp(104px,9vw,140px)]",
-  "lg:mx-auto lg:w-[41%] lg:mt-[clamp(92px,8vw,124px)]",
+  "lg:ml-auto lg:w-[41%] lg:-mt-[clamp(6.5rem,9vw,8.75rem)]",
+  "lg:mx-auto lg:w-[41%] lg:mt-[clamp(5.75rem,8vw,7.75rem)]",
 ]
 
 /** Rail vertical du mobile : abscisse du tracé, en px depuis le bord gauche. */
@@ -134,7 +134,7 @@ export function OffersJourneyPath({ labels, children }: { labels: string[]; chil
               key={i}
               aria-hidden="true"
               className={cn(
-                "pointer-events-none absolute z-20 rounded-full border border-line bg-surface px-3 py-1 text-[12.5px] font-medium whitespace-nowrap text-ink-2 shadow-[0_1px_2px_#0b0d120a,0_6px_18px_#0b0d120d]",
+                "pointer-events-none absolute z-20 rounded-full border border-line bg-surface px-3 py-1 text-[0.7812rem] font-medium whitespace-nowrap text-ink-2 shadow-[0_1px_2px_#0b0d120a,0_0.375rem_1.125rem_#0b0d120d]",
                 s.wide ? "-translate-x-1/2 -translate-y-1/2" : "-translate-y-1/2",
               )}
               style={{ left: s.label.x, top: s.label.y }}

@@ -72,7 +72,7 @@ export function Frame({ label, viewBox, legends = [], children, className = "" }
           <ol className="m-0 mt-3 grid list-none gap-1.5 p-0 sm:hidden">
             {legends.map((l) => (
               <li key={l.title} className="flex items-baseline gap-2 text-sm">
-                <span aria-hidden="true" className={`block h-0.5 w-4 flex-none translate-y-[-3px] rounded-full ${l.tone === "brand" ? "bg-brand" : l.tone === "time" ? "bg-time" : "bg-line-strong"}`} />
+                <span aria-hidden="true" className={`block h-0.5 w-4 flex-none translate-y-[-0.1875rem] rounded-full ${l.tone === "brand" ? "bg-brand" : l.tone === "time" ? "bg-time" : "bg-line-strong"}`} />
                 <b className="shrink-0 font-semibold whitespace-nowrap text-ink">{l.title}</b>
                 <span className="text-ink-3">{l.sub}</span>
               </li>

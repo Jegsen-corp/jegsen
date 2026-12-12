@@ -12,7 +12,7 @@ export function Icon({ shapes, className }: { shapes: IconShape[]; className?: s
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className={cn("size-[22px]", className)}
+      className={cn("size-[1.375rem]", className)}
     >
       {shapes.map((s, i) => ("d" in s ? <path key={i} d={s.d} /> : <circle key={i} cx={s.cx} cy={s.cy} r={s.r} />))}
     </svg>

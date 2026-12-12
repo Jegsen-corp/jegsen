@@ -104,7 +104,7 @@ function Scene() {
 
       {/* Le centre : le symbole, posé sur le cadran */}
       <motion.g variants={pop(0.3)} style={CENTER}>
-        <circle cx={CX} cy={CY} r={40} fill={C.ink} style={{ filter: "drop-shadow(0 0 22px #3355ff66)" }} />
+        <circle cx={CX} cy={CY} r={40} fill={C.ink} style={{ filter: "drop-shadow(0 0 1.375rem #3355ff66)" }} />
         <circle cx={CX} cy={CY} r={40} fill="none" stroke="#ffffff26" />
       </motion.g>
       <Mark x={CX} y={CY} size={42} delay={0.7} onDark />

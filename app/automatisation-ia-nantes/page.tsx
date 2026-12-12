@@ -89,9 +89,9 @@ export default function AutomatisationNantesPage() {
       />
 
       <PageHero blobs={[2, 3]} crumbs={[{ label: "Automatisation IA à Nantes" }]}>
-        <Reveal as="p" className="mb-7 flex flex-wrap items-center gap-x-3 gap-y-2.5 text-[13px] text-ink-3">
+        <Reveal as="p" className="mb-7 flex flex-wrap items-center gap-x-3 gap-y-2.5 text-[0.8125rem] text-ink-3">
           <Ping />
-          <span className="text-[12.5px] font-bold tracking-[0.16em] text-ink uppercase">Nantes</span>
+          <span className="text-[0.7812rem] font-bold tracking-[0.16em] text-ink uppercase">Nantes</span>
           <span aria-hidden="true" className="h-3.5 w-px flex-none bg-line-strong" />
           <span>Automatisation des processus par l'IA</span>
         </Reveal>
@@ -121,7 +121,7 @@ export default function AutomatisationNantesPage() {
             title="Les processus qui coûtent le plus de temps."
             lead="Des tâches présentes dans la plupart des entreprises, quel que soit le secteur. Chaque fiche détaille le fonctionnement et les contrôles."
           />
-          <div className="grid-balance grid gap-[18px] sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid-balance grid gap-[1.125rem] sm:grid-cols-2 lg:grid-cols-3">
             {processCases.map((c, i) => (
               <SiteCard key={c.slug} as="article" delay={i * 0.06} className="flex min-h-full flex-col">
                 <h3>{c.shortTitle}</h3>
@@ -193,7 +193,7 @@ export default function AutomatisationNantesPage() {
       <section className="section">
         <div className="container-site">
           <SectionHead eyebrow="Démarrer" title="Trois façons de commencer." />
-          <div className="grid-balance grid gap-[18px] sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid-balance grid gap-[1.125rem] sm:grid-cols-2 lg:grid-cols-3">
             {entryOffers.map((o, i) => (
               <OfferCardCompact key={o.slug} offer={o} delay={i * 0.08} />
             ))}

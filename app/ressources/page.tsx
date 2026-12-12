@@ -18,7 +18,7 @@ export default function ResourcesPage() {
         <ResourcesIntro />
       </PageHero>
       <section className="section-tight">
-        <div className="container-site grid gap-[18px] sm:grid-cols-2">
+        <div className="container-site grid gap-[1.125rem] sm:grid-cols-2">
           {articles.map((a) => (
             <ArticleCard key={a.slug} slug={a.slug} />
           ))}

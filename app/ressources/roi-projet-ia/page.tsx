@@ -28,7 +28,7 @@ export default function RoiProjetIaArticle() {
       <h2>Exemple chiffré</h2>
       <p>Exemple fictif, à titre d'illustration : une PME reçoit 1 500 factures fournisseurs par mois. Leur traitement prend 6 minutes par facture. Après automatisation, il reste 1,5 minute en moyenne (relecture et exceptions comprises). Le coût horaire chargé est de 35 €.</p>
       <div className="overflow-x-auto">
-        <table className="mt-2 mb-5 w-full border-collapse text-[15px]">
+        <table className="mt-2 mb-5 w-full border-collapse text-[0.9375rem]">
           <tbody>
             <tr>
               <td className="border-b border-line px-3 py-2">Factures par an</td>

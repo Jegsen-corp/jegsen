@@ -14,20 +14,20 @@ import { DialLegend, YearDial } from "./year-dial"
 
 export function TierCards({ tiers, unit, contactHref }: { tiers: OfferTier[]; unit: string; contactHref: string }) {
   return (
-    <div className={cn("grid items-stretch gap-[clamp(16px,2vw,22px)]", tiers.length === 2 ? "md:grid-cols-2" : "lg:grid-cols-3")}>
+    <div className={cn("grid items-stretch gap-[clamp(1rem,2vw,1.375rem)]", tiers.length === 2 ? "md:grid-cols-2" : "lg:grid-cols-3")}>
       {tiers.map((t, i) => {
         const dark = Boolean(t.innovation)
         return (
           <Reveal key={t.name} delay={i * 0.08} className="flex min-h-full">
             <article
               className={cn(
-                "relative flex w-full flex-col overflow-hidden rounded-[28px]",
+                "relative flex w-full flex-col overflow-hidden rounded-[1.75rem]",
                 dark
-                  ? "theme-dark bg-[#06070a] p-px shadow-[var(--shadow-lg)] before:absolute before:inset-0 before:rounded-[28px] before:bg-[linear-gradient(140deg,#7d96ff_0%,#7a5cff_35%,#ffffff1f_60%,#ffffff12_100%)]"
+                  ? "theme-dark bg-[#06070a] p-px shadow-[var(--shadow-lg)] before:absolute before:inset-0 before:rounded-[1.75rem] before:bg-[linear-gradient(140deg,#7d96ff_0%,#7a5cff_35%,#ffffff1f_60%,#ffffff12_100%)]"
                   : "border border-line bg-surface shadow-[var(--shadow)]"
               )}
             >
-              <div className={cn("relative flex h-full flex-col p-[clamp(24px,3vw,36px)]", dark && "rounded-[27px] bg-[#06070a]")}>
+              <div className={cn("relative flex h-full flex-col p-[clamp(1.5rem,3vw,2.25rem)]", dark && "rounded-[1.6875rem] bg-[#06070a]")}>
                 {/* Halo du palier Premium, en haut à droite */}
                 {dark ? (
                   <span
@@ -40,11 +40,11 @@ export function TierCards({ tiers, unit, contactHref }: { tiers: OfferTier[]; un
                   <div className="flex items-center gap-2.5">
                     <h3 className="m-0 text-[1.45rem] text-ink">{t.name}</h3>
                     {t.code ? (
-                      <span className="rounded-full border border-line-strong px-2.5 py-[3px] text-[12px] font-semibold tracking-[0.02em] text-ink-2">{t.code}</span>
+                      <span className="rounded-full border border-line-strong px-2.5 py-[0.1875rem] text-[0.75rem] font-semibold tracking-[0.02em] text-ink-2">{t.code}</span>
                     ) : null}
                   </div>
                   {t.badge ? (
-                    <span className="rounded-full bg-gradient-to-r from-brand to-brand-2 px-3 py-1 text-[12px] font-semibold text-white">{t.badge}</span>
+                    <span className="rounded-full bg-gradient-to-r from-brand to-brand-2 px-3 py-1 text-[0.75rem] font-semibold text-white">{t.badge}</span>
                   ) : null}
                 </header>
 
@@ -56,12 +56,12 @@ export function TierCards({ tiers, unit, contactHref }: { tiers: OfferTier[]; un
                 </p>
                 <p className="relative mt-2 mb-0 text-sm text-ink-3">par mois et par {unit}</p>
                 {t.commitment ? <p className="relative mt-1 mb-0 text-sm font-medium text-ink-2">{t.commitment}</p> : null}
-                <p className="relative mt-5 mb-0 text-[17px] font-medium text-ink">{t.tagline}</p>
+                <p className="relative mt-5 mb-0 text-[1.0625rem] font-medium text-ink">{t.tagline}</p>
 
                 {/* L'année du palier : cadran et légende */}
                 <div
                   className={cn(
-                    "relative mt-7 grid grid-cols-[minmax(0,120px)_minmax(0,1fr)] items-center gap-5 rounded-[20px] border p-4 sm:grid-cols-[132px_minmax(0,1fr)]",
+                    "relative mt-7 grid grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)] items-center gap-5 rounded-[1.25rem] border p-4 sm:grid-cols-[8.25rem_minmax(0,1fr)]",
                     dark ? "border-line bg-white/[0.03]" : "border-line bg-bg"
                   )}
                 >
@@ -78,9 +78,9 @@ export function TierCards({ tiers, unit, contactHref }: { tiers: OfferTier[]; un
                 </ul>
 
                 {t.innovation ? (
-                  <div className="relative mt-6 rounded-[20px] border border-brand/30 bg-[linear-gradient(160deg,#3355ff26,#7a5cff14_60%,transparent)] p-5">
-                    <p className="mt-0 mb-3 flex items-center gap-2.5 text-[13px] font-semibold tracking-[0.04em] text-brand uppercase">
-                      <span aria-hidden="true" className="block size-2.5 rotate-45 rounded-[2px] bg-brand shadow-[0_0_10px_var(--brand)]" />
+                  <div className="relative mt-6 rounded-[1.25rem] border border-brand/30 bg-[linear-gradient(160deg,#3355ff26,#7a5cff14_60%,transparent)] p-5">
+                    <p className="mt-0 mb-3 flex items-center gap-2.5 text-[0.8125rem] font-semibold tracking-[0.04em] text-brand uppercase">
+                      <span aria-hidden="true" className="block size-2.5 rotate-45 rounded-[2px] bg-brand shadow-[0_0_0.625rem_var(--brand)]" />
                       Maintien en condition d&apos;innovation
                     </p>
                     <ul className="m-0 grid list-none gap-3 p-0">
@@ -109,10 +109,10 @@ export function TierCards({ tiers, unit, contactHref }: { tiers: OfferTier[]; un
 
 function TierItem({ children, strong, accent }: { children: React.ReactNode; strong?: boolean; accent?: boolean }) {
   return (
-    <li className="grid grid-cols-[22px_minmax(0,1fr)] items-start gap-x-3 text-[15.5px] leading-snug">
+    <li className="grid grid-cols-[1.375rem_minmax(0,1fr)] items-start gap-x-3 text-[0.9688rem] leading-snug">
       <span
         aria-hidden="true"
-        className={cn("mt-[1px] grid size-[22px] place-items-center rounded-full", accent ? "bg-brand text-white" : "bg-brand-soft text-brand")}
+        className={cn("mt-[1px] grid size-[1.375rem] place-items-center rounded-full", accent ? "bg-brand text-white" : "bg-brand-soft text-brand")}
       >
         <svg viewBox="0 0 16 16" className="size-3" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M3.5 8.5l3 3 6-6.5" />

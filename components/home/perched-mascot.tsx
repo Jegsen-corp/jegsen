@@ -79,7 +79,7 @@ export function PerchedMascot({ className = "" }: { className?: string }) {
   return (
     <motion.div
       aria-hidden
-      className={"pointer-events-none absolute [--u:3px] sm:[--u:4px] " + className}
+      className={"pointer-events-none absolute [--u:0.1875rem] sm:[--u:0.25rem] " + className}
       style={{ width: px(SW), height: px(SH) }}
       initial={reduce ? false : "away"}
       whileInView="perched"
@@ -88,7 +88,7 @@ export function PerchedMascot({ className = "" }: { className?: string }) {
     >
       <motion.div
         className="absolute inset-0"
-        style={{ filter: "drop-shadow(0 0 12px #3355ff66)" }}
+        style={{ filter: "drop-shadow(0 0 0.75rem #3355ff66)" }}
         onAnimationComplete={(def) => def === "perched" && setPhase("perched")}
         variants={{
           away: { x: 360, y: -260, opacity: 0 },

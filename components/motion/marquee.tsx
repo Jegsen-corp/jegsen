@@ -25,7 +25,7 @@ export function Marquee({ items, label }: { items: string[]; label: string }) {
   return (
     <div
       aria-label={label}
-      className="marquee-mask overflow-hidden border-y border-line py-[22px]"
+      className="marquee-mask overflow-hidden border-y border-line py-[1.375rem]"
       onMouseEnter={() => (paused.current = true)}
       onMouseLeave={() => (paused.current = false)}
     >
@@ -34,7 +34,7 @@ export function Marquee({ items, label }: { items: string[]; label: string }) {
           <span
             key={i}
             aria-hidden={i >= items.length}
-            className="inline-flex items-center gap-3 font-display text-xl font-medium tracking-[-0.02em] whitespace-nowrap text-ink-2 before:size-[7px] before:rotate-45 before:rounded-[2px] before:bg-linear-135 before:from-brand before:to-brand-2 before:content-['']"
+            className="inline-flex items-center gap-3 font-display text-xl font-medium tracking-[-0.02em] whitespace-nowrap text-ink-2 before:size-[0.4375rem] before:rotate-45 before:rounded-[2px] before:bg-linear-135 before:from-brand before:to-brand-2 before:content-['']"
           >
             {item}
           </span>

@@ -19,7 +19,7 @@ const buttonVariants = cva(
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
         // Charte Jegsen : encre, dégradé de marque au survol
-        ink: "relative isolate overflow-hidden rounded-full bg-ink font-semibold tracking-[-0.01em] text-bg shadow-[0_6px_24px_#0b0d122e] transition-[transform,box-shadow,color] duration-300 ease-brand after:absolute after:inset-0 after:-z-10 after:bg-linear-[110deg] after:from-brand after:to-brand-2 after:opacity-0 after:transition-opacity after:duration-350 hover:text-white hover:shadow-[0_10px_34px_var(--glow)] hover:after:opacity-100 active:scale-[0.98]",
+        ink: "relative isolate overflow-hidden rounded-full bg-ink font-semibold tracking-[-0.01em] text-bg shadow-[0_0.375rem_1.5rem_#0b0d122e] transition-[transform,box-shadow,color] duration-300 ease-brand after:absolute after:inset-0 after:-z-10 after:bg-linear-[110deg] after:from-brand after:to-brand-2 after:opacity-0 after:transition-opacity after:duration-350 hover:text-white hover:shadow-[0_0.625rem_2.125rem_var(--glow)] hover:after:opacity-100 active:scale-[0.98]",
         line: "rounded-full border-line-strong bg-transparent font-semibold tracking-[-0.01em] text-ink transition-[transform,background-color,border-color] duration-300 ease-brand hover:border-ink hover:bg-surface active:scale-[0.98]",
         inverse:
           "rounded-full bg-white font-semibold tracking-[-0.01em] text-[#06070a] transition-transform duration-300 ease-brand hover:bg-white/90 active:scale-[0.98]",
@@ -27,16 +27,16 @@ const buttonVariants = cva(
       size: {
         default:
           "h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
-        xs: "h-6 gap-1 rounded-[min(var(--radius-md),10px)] px-2 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
-        sm: "h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
+        xs: "h-6 gap-1 rounded-[min(var(--radius-md),0.625rem)] px-2 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
+        sm: "h-7 gap-1 rounded-[min(var(--radius-md),0.75rem)] px-2.5 text-[0.8rem] in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
         lg: "h-9 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
         xl: "h-13 gap-2.5 px-6 text-base [&_svg:not([class*='size-'])]:size-4",
-        md: "h-10.5 gap-2.5 px-4.5 text-[15px]",
+        md: "h-10.5 gap-2.5 px-4.5 text-[0.9375rem]",
         icon: "size-8",
         "icon-xs":
-          "size-6 rounded-[min(var(--radius-md),10px)] in-data-[slot=button-group]:rounded-lg [&_svg:not([class*='size-'])]:size-3",
+          "size-6 rounded-[min(var(--radius-md),0.625rem)] in-data-[slot=button-group]:rounded-lg [&_svg:not([class*='size-'])]:size-3",
         "icon-sm":
-          "size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
+          "size-7 rounded-[min(var(--radius-md),0.75rem)] in-data-[slot=button-group]:rounded-lg",
         "icon-lg": "size-9",
       },
     },

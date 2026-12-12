@@ -83,16 +83,16 @@ function Pictogram({ title }: { title: string }) {
 
 export function ExamplesList({ examples }: { examples: Ex[] }) {
   return (
-    <ul className="m-0 grid list-none gap-x-[clamp(32px,5vw,72px)] p-0 md:grid-cols-2">
+    <ul className="m-0 grid list-none gap-x-[clamp(2rem,5vw,4.5rem)] p-0 md:grid-cols-2">
       {examples.map((ex, i) => (
         <li key={ex.title} className="border-t border-line">
-          <Reveal delay={(i % 2) * 0.06} className="grid grid-cols-[52px_minmax(0,1fr)] gap-x-5 py-6">
-            <span className="grid size-[52px] place-items-center rounded-2xl border border-line bg-surface shadow-[var(--shadow)]">
+          <Reveal delay={(i % 2) * 0.06} className="grid grid-cols-[3.25rem_minmax(0,1fr)] gap-x-5 py-6">
+            <span className="grid size-[3.25rem] place-items-center rounded-2xl border border-line bg-surface shadow-[var(--shadow)]">
               <Pictogram title={ex.title} />
             </span>
             <div>
               <h3 className="mt-0.5 mb-1.5 text-[1.15rem]">{ex.title}</h3>
-              <p className="m-0 text-[15px] leading-relaxed text-ink-2">{ex.text}</p>
+              <p className="m-0 text-[0.9375rem] leading-relaxed text-ink-2">{ex.text}</p>
             </div>
           </Reveal>
         </li>

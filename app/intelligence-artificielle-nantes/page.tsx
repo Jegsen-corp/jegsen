@@ -39,9 +39,9 @@ export default function NantesPage() {
   return (
     <>
       <PageHero blobs={[3, 1]} crumbs={[{ label: "IA à Nantes" }]}>
-        <Reveal as="p" className="mb-7 flex flex-wrap items-center gap-x-3 gap-y-2.5 text-[13px] text-ink-3">
+        <Reveal as="p" className="mb-7 flex flex-wrap items-center gap-x-3 gap-y-2.5 text-[0.8125rem] text-ink-3">
           <Ping />
-          <span className="text-[12.5px] font-bold tracking-[0.16em] text-ink uppercase">Nantes</span>
+          <span className="text-[0.7812rem] font-bold tracking-[0.16em] text-ink uppercase">Nantes</span>
           <span aria-hidden="true" className="h-3.5 w-px flex-none bg-line-strong" />
           <span>Loire-Atlantique · Pays de la Loire</span>
         </Reveal>
@@ -86,7 +86,7 @@ export default function NantesPage() {
       <section className="section">
         <div className="container-site">
           <SectionHead eyebrow="Nos offres à Nantes" title="Trois façons de démarrer." />
-          <div className="grid-balance grid gap-[18px] sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid-balance grid gap-[1.125rem] sm:grid-cols-2 lg:grid-cols-3">
             {entryOffers.map((o, i) => (
               <OfferCardCompact key={o.slug} offer={o} delay={i * 0.08} />
             ))}

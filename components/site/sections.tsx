@@ -24,8 +24,8 @@ export function MethodSection({
 }) {
   return (
     <section className={className}>
-      <div className="container-site grid items-start gap-[clamp(32px,6vw,96px)] md:grid-cols-[0.9fr_1.1fr]">
-        <Reveal className="md:sticky md:top-[120px]">
+      <div className="container-site grid items-start gap-[clamp(2rem,6vw,6rem)] md:grid-cols-[0.9fr_1.1fr]">
+        <Reveal className="md:sticky md:top-[7.5rem]">
           <Eyebrow>{eyebrow}</Eyebrow>
           <h2>{keepHyphenated(title)}</h2>
           {lead && <p className="lead">{lead}</p>}

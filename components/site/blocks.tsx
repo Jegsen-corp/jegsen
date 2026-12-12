@@ -35,7 +35,7 @@ export function SectionHead({
   return (
     <Reveal
       className={cn(
-        "mb-[clamp(40px,6vw,72px)] max-w-[760px]",
+        "mb-[clamp(2.5rem,6vw,4.5rem)] max-w-[47.5rem]",
         center && "mx-auto text-center [&_.lead]:mx-auto",
         className
       )}
@@ -54,7 +54,7 @@ export function Crumbs({ items }: { items: Crumb[] }) {
   return (
     <>
       <JsonLd data={breadcrumbLd(all)} />
-      <Breadcrumb aria-label="Fil d'Ariane" className="mb-[26px]">
+      <Breadcrumb aria-label="Fil d'Ariane" className="mb-[1.625rem]">
         <BreadcrumbList className="gap-2 text-sm text-ink-3 sm:gap-2">
           {all.map((c, i) => (
             <Fragment key={c.label}>
@@ -89,7 +89,7 @@ export function PageHero({
   children: ReactNode
 }) {
   return (
-    <section className={cn("relative isolate overflow-hidden pt-[clamp(112px,14vw,150px)] pb-[60px]", className)}>
+    <section className={cn("relative isolate overflow-hidden pt-[clamp(7rem,14vw,9.375rem)] pb-[3.75rem]", className)}>
       {blobs && <HeroBackdrop blobs={blobs} />}
       <div className="container-site">
         {crumbs && <Crumbs items={crumbs} />}
@@ -102,11 +102,11 @@ export function PageHero({
 export function Facts({ facts, delay }: { facts: { label: string; value: string }[]; delay?: number }) {
   return (
     // Téléphone : grille de deux colonnes alignées (la dernière case seule prend la largeur) ; au-delà, pastilles en ligne.
-    <Reveal delay={delay} className="mt-[30px] grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap [&>:last-child:nth-child(odd)]:col-span-2">
+    <Reveal delay={delay} className="mt-[1.875rem] grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap [&>:last-child:nth-child(odd)]:col-span-2">
       {facts.map((f) => (
-        <div key={f.value} className="rounded-2xl border border-line bg-surface px-[18px] py-3.5 sm:min-w-[180px]">
+        <div key={f.value} className="rounded-2xl border border-line bg-surface px-[1.125rem] py-3.5 sm:min-w-[11.25rem]">
           <small className="block text-xs font-semibold tracking-[0.06em] text-ink-3 uppercase">{f.label}</small>
-          <strong className="font-display text-[19px] tracking-[-0.02em]">{f.value}</strong>
+          <strong className="font-display text-[1.1875rem] tracking-[-0.02em]">{f.value}</strong>
         </div>
       ))}
     </Reveal>
@@ -128,7 +128,7 @@ export function Checklist({ items, className }: { items: ReactNode[]; className?
 /** Deux colonnes : titre à gauche, contenu à droite. */
 export function Split({ className, children }: { className?: string; children: ReactNode }) {
   return (
-    <div className={cn("container-site grid gap-[clamp(32px,6vw,80px)] md:grid-cols-2", className)}>{children}</div>
+    <div className={cn("container-site grid gap-[clamp(2rem,6vw,5rem)] md:grid-cols-2", className)}>{children}</div>
   )
 }
 
@@ -144,7 +144,7 @@ export function CtaBlock({
       <div className="container-site">
         <Reveal
           variant="scale"
-          className="relative isolate overflow-hidden rounded-[clamp(24px,4vw,44px)] border border-line bg-surface px-(--gutter) py-[clamp(56px,8vw,110px)] text-center"
+          className="relative isolate overflow-hidden rounded-[clamp(1.5rem,4vw,2.75rem)] border border-line bg-surface px-(--gutter) py-[clamp(3.5rem,8vw,6.875rem)] text-center"
         >
           <SpinGlow />
           <Eyebrow>Premier échange offert</Eyebrow>

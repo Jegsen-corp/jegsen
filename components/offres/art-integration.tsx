@@ -132,7 +132,7 @@ function Scene() {
         <ellipse cx={MOD.x + MOD.w / 2} cy={MOD.y + 48} rx={80} ry={40} fill="url(#art-core)" opacity={0.7} />
         {/* Voyant : en production */}
         <motion.g variants={fade(2.6, 0.4)}>
-          <circle cx={MOD.x + 28} cy={MOD.y + MOD.h - 26} r={4} fill={C.timeLight} style={{ filter: "drop-shadow(0 0 6px #38d6b8)" }} />
+          <circle cx={MOD.x + 28} cy={MOD.y + MOD.h - 26} r={4} fill={C.timeLight} style={{ filter: "drop-shadow(0 0 0.375rem #38d6b8)" }} />
           <text x={MOD.x + 40} y={MOD.y + MOD.h - 22} fontSize={10} fontWeight={600} fill={C.timeLight} letterSpacing="0.04em">
             EN PRODUCTION
           </text>

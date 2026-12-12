@@ -32,11 +32,11 @@ const sizes = [
 ]
 
 const fieldClass =
-  "h-auto min-w-0 w-full rounded-[14px] border-line-strong bg-surface px-[15px] py-[13px] text-base! text-ink shadow-none transition-[border-color,box-shadow] focus-visible:border-brand focus-visible:ring-4 focus-visible:ring-brand-soft"
+  "h-auto min-w-0 w-full rounded-[0.875rem] border-line-strong bg-surface px-[0.9375rem] py-[0.8125rem] text-base! text-ink shadow-none transition-[border-color,box-shadow] focus-visible:border-brand focus-visible:ring-4 focus-visible:ring-brand-soft"
 
 function Field({ id, label, children, className }: { id: string; label: string; children: ReactNode; className?: string }) {
   return (
-    <div className={cn("grid min-w-0 gap-[7px]", className)}>
+    <div className={cn("grid min-w-0 gap-[0.4375rem]", className)}>
       <Label htmlFor={id} className="text-sm font-semibold">
         {label}
       </Label>
@@ -136,7 +136,7 @@ export function ContactFormFields() {
             <SelectTrigger id="subject" className={cn(fieldClass, "data-[size=default]:h-auto [&_[data-slot=select-value]]:block! [&_[data-slot=select-value]]:truncate")}>
               <SelectValue />
             </SelectTrigger>
-            <SelectContent position="popper" className="rounded-[14px]">
+            <SelectContent position="popper" className="rounded-[0.875rem]">
               {subjects.map((s) => (
                 <SelectItem key={s.value} value={s.value}>
                   {s.label}
@@ -150,7 +150,7 @@ export function ContactFormFields() {
             <SelectTrigger id="size" className={cn(fieldClass, "data-[size=default]:h-auto [&_[data-slot=select-value]]:block! [&_[data-slot=select-value]]:truncate")}>
               <SelectValue />
             </SelectTrigger>
-            <SelectContent position="popper" className="rounded-[14px]">
+            <SelectContent position="popper" className="rounded-[0.875rem]">
               {sizes.map((s) => (
                 <SelectItem key={s.value} value={s.value}>
                   {s.label}
@@ -166,7 +166,7 @@ export function ContactFormFields() {
           name="message"
           required
           placeholder="Quel processus vous prend le plus de temps ? Quels outils utilisez-vous ? Quels volumes (documents, e‑mails, demandes) par mois ?"
-          className={cn(fieldClass, "min-h-[150px] resize-y")}
+          className={cn(fieldClass, "min-h-[9.375rem] resize-y")}
         />
       </Field>
       <input
@@ -176,9 +176,9 @@ export function ContactFormFields() {
         autoComplete="off"
         aria-hidden="true"
         defaultValue=""
-        className="pointer-events-none absolute -left-[9999px] size-0 opacity-0"
+        className="pointer-events-none absolute -left-[624.9375rem] size-0 opacity-0"
       />
-      <div className="grid grid-cols-[20px_1fr] gap-2.5 text-sm text-ink-2">
+      <div className="grid grid-cols-[1.25rem_1fr] gap-2.5 text-sm text-ink-2">
         <Checkbox
           id="consent"
           name="consent"
@@ -186,7 +186,7 @@ export function ContactFormFields() {
           checked={consent}
           onCheckedChange={(v) => setConsent(v === true)}
           // 20 px visibles, zone tactile élargie à 40 px par un pseudo-élément.
-          className="mt-0.5 size-5 border-line-strong after:absolute after:-inset-[10px] after:content-[''] data-[state=checked]:border-brand data-[state=checked]:bg-brand"
+          className="mt-0.5 size-5 border-line-strong after:absolute after:-inset-[0.625rem] after:content-[''] data-[state=checked]:border-brand data-[state=checked]:bg-brand"
         />
         <label htmlFor="consent">
           J'accepte que mes données soient utilisées pour répondre à ma demande, conformément à la{" "}
@@ -205,7 +205,7 @@ export function ContactFormFields() {
         </Button>
         {sentAt > 0 && <MascotSend key={sentAt} />}
       </div>
-      <p role="status" className="m-0 min-h-[1.4em] text-[15px] text-ink-2">
+      <p role="status" className="m-0 min-h-[1.4em] text-[0.9375rem] text-ink-2">
         {status}
       </p>
     </form>

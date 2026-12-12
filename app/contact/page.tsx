@@ -18,9 +18,9 @@ export const metadata: Metadata = pageMeta({
 
 export default function ContactPage() {
   return (
-    <section className="relative isolate overflow-hidden pt-[150px] pb-[60px]">
+    <section className="relative isolate overflow-hidden pt-[9.375rem] pb-[3.75rem]">
       <HeroBackdrop blobs={[1, 3]} />
-      <div className="container-site grid gap-[clamp(32px,6vw,80px)] md:grid-cols-2">
+      <div className="container-site grid gap-[clamp(2rem,6vw,5rem)] md:grid-cols-2">
         <div>
           <Crumbs items={[{ label: "Contact" }]} />
           <Reveal>
@@ -45,7 +45,7 @@ export default function ContactPage() {
           <Reveal className="mt-8 grid gap-2.5">
             <a
               href={`mailto:${site.email}`}
-              className="group inline-flex items-center gap-2 text-[15px] font-semibold text-ink hover:[&_svg]:translate-x-1"
+              className="group inline-flex items-center gap-2 text-[0.9375rem] font-semibold text-ink hover:[&_svg]:translate-x-1"
             >
               <ArrowIcon /> {site.email}
             </a>
@@ -53,14 +53,14 @@ export default function ContactPage() {
               href={site.linkedin}
               target="_blank"
               rel="noopener"
-              className="group inline-flex items-center gap-2 text-[15px] font-semibold text-ink hover:[&_svg]:translate-x-1"
+              className="group inline-flex items-center gap-2 text-[0.9375rem] font-semibold text-ink hover:[&_svg]:translate-x-1"
             >
               <ArrowIcon /> Jegsen sur LinkedIn
             </a>
           </Reveal>
         </div>
         <SiteCard still className="self-start">
-          <Suspense fallback={<div className="min-h-[640px]" />}>
+          <Suspense fallback={<div className="min-h-[40rem]" />}>
             <ContactFormFields />
           </Suspense>
         </SiteCard>

@@ -88,7 +88,7 @@ function Debate() {
           hidden: { rotate: 0, opacity: 0 },
           show: { rotate: -tilt, opacity: 1, transition: { delay: 0.4, duration: 1.2, ease: EASE } },
         }}
-        style={{ transformOrigin: "60px 18px" }}
+        style={{ transformOrigin: "3.75rem 1.125rem" }}
       />
       {hang(-1, B, 0.4)}
       {hang(1, W, 0.4)}
@@ -134,17 +134,17 @@ export function BrainMotif({ motif }: { motif: ProductMotif }) {
   const Motif = motifs[motif]
   return (
     <div
-      className="relative grid h-[132px] place-items-center overflow-hidden rounded-[16px] border border-line"
+      className="relative grid h-[8.25rem] place-items-center overflow-hidden rounded-[1rem] border border-line"
       style={{
         backgroundImage:
           "radial-gradient(120% 90% at 50% 0%, #7d96ff1c, #0000 62%), radial-gradient(#ffffff12 1px, transparent 1.2px)",
-        backgroundSize: "auto, 14px 14px",
-        backgroundPosition: "0 0, 7px 7px",
+        backgroundSize: "auto, 0.875rem 0.875rem",
+        backgroundPosition: "0 0, 0.4375rem 0.4375rem",
       }}
     >
       <motion.svg
         viewBox="0 0 120 72"
-        className="h-[92px] w-[154px] overflow-visible"
+        className="h-[5.75rem] w-[9.625rem] overflow-visible"
         aria-hidden
         initial={reduce ? false : "hidden"}
         whileInView="show"

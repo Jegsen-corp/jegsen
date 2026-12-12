@@ -195,7 +195,7 @@ function Pill({ x, y, text, tone = "light" }: { x: number; y: number; text: stri
         rx={11}
         fill="#ffffff"
         stroke={tone === "brand" ? "#3355ff40" : "#0b0d1217"}
-        style={{ filter: "drop-shadow(0 4px 10px #0b0d1212)" }}
+        style={{ filter: "drop-shadow(0 0.25rem 0.625rem #0b0d1212)" }}
       />
       <text x={0} y={4} textAnchor="middle" fontSize={11.5} fontWeight={tone === "brand" ? 600 : 500} fill={tone === "brand" ? "#2a46d6" : "#0b0d12"}>
         {text}
@@ -354,7 +354,7 @@ export function BrainDiagram() {
             animate={still ? undefined : { y: [0, -5, 0] }}
             transition={{ duration: 4.5, ease: "easeInOut", repeat: Infinity }}
           >
-            <circle cx={core[0]} cy={core[1]} r={30} fill="#0b0d12" stroke="#ffffff26" style={{ filter: "drop-shadow(0 0 22px #3355ff88)" }} />
+            <circle cx={core[0]} cy={core[1]} r={30} fill="#0b0d12" stroke="#ffffff26" style={{ filter: "drop-shadow(0 0 1.375rem #3355ff88)" }} />
             <g transform={`translate(${core[0] - 32} ${core[1] - 32})`}>
               <path d="M32 14A18 18 0 1 1 14 32" fill="none" stroke="#f3f4f6" strokeWidth={5.5} strokeLinecap="round" />
               <circle cx="14" cy="32" r="5" fill="#7d96ff" />

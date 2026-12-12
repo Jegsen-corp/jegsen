@@ -32,7 +32,7 @@ export function SiteCard({ className, delay = 0, still, as, children, ...props }
       viewport={{ once: true, amount: 0.12, margin: "0px 0px -8% 0px" }}
       transition={{ duration: 0.9, ease: EASE, delay }}
       className={cn(
-        "group/card spotlight relative isolate block gap-0 rounded-[22px] border border-line bg-surface p-[clamp(24px,3vw,34px)] py-[clamp(24px,3vw,34px)] text-base text-ink ring-0",
+        "group/card spotlight relative isolate block gap-0 rounded-[1.375rem] border border-line bg-surface p-[clamp(1.5rem,3vw,2.125rem)] py-[clamp(1.5rem,3vw,2.125rem)] text-base text-ink ring-0",
         "transition-[translate,box-shadow,border-color] duration-500 ease-brand",
         !still && "hover:-translate-y-1 hover:border-line-strong hover:shadow-lift",
         "[&_h3]:mb-2.5 [&_p]:text-base [&_p]:text-ink-2",
@@ -47,7 +47,7 @@ export function SiteCard({ className, delay = 0, still, as, children, ...props }
 
 export function CardIcon({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mb-[22px] grid size-[46px] place-items-center rounded-[14px] bg-brand-soft text-brand">
+    <div className="mb-[1.375rem] grid size-[2.875rem] place-items-center rounded-[0.875rem] bg-brand-soft text-brand">
       {children}
     </div>
   )

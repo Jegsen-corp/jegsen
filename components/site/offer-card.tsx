@@ -4,12 +4,12 @@ import { ArrowLink } from "./links"
 import { SiteCard } from "./site-card"
 
 export function OfferKicker({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <div className={cn("mb-3.5 text-[13px] font-semibold tracking-[0.02em] text-brand", className)}>{children}</div>
+  return <div className={cn("mb-3.5 text-[0.8125rem] font-semibold tracking-[0.02em] text-brand", className)}>{children}</div>
 }
 
 export function OfferFooter({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={cn("mt-auto flex items-end justify-between gap-3 border-t border-line pt-[22px]", className)}>
+    <div className={cn("mt-auto flex items-end justify-between gap-3 border-t border-line pt-[1.375rem]", className)}>
       {children}
     </div>
   )
@@ -19,7 +19,7 @@ export function Tag({ children, tone = "neutral" }: { children: React.ReactNode;
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-[11px] py-[5px] text-[13px] font-medium whitespace-nowrap [&_svg]:size-3.5 [&_svg]:flex-none",
+        "inline-flex items-center gap-1.5 rounded-full border px-[0.6875rem] py-[0.3125rem] text-[0.8125rem] font-medium whitespace-nowrap [&_svg]:size-3.5 [&_svg]:flex-none",
         tone === "out" ? "border-transparent bg-brand-soft text-brand" : "border-line bg-bg-2 text-ink-2"
       )}
     >
@@ -37,7 +37,7 @@ export function OfferCardCompact({ offer, delay }: { offer: OfferSummary; delay?
       <p>{offer.description}</p>
       <OfferFooter>
         <div>
-          <small className="text-[13px] text-ink-3">{offer.duration}</small>
+          <small className="text-[0.8125rem] text-ink-3">{offer.duration}</small>
           {/* 20 px : « 950 € HT / participant » tient sur une ligne dans une grille de trois cartes. */}
           <strong className="block font-display text-xl tracking-[-0.03em] whitespace-nowrap">{offer.compactPrice}</strong>
         </div>

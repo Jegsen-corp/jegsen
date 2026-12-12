@@ -133,17 +133,17 @@ export function DialLegend({ innovation }: { innovation: boolean }) {
       when: "Chaque trimestre",
     },
     ...(innovation
-      ? [{ mark: <span className="block size-2.5 rotate-45 rounded-[2px] bg-brand shadow-[0_0_10px_var(--brand)]" />, label: "Revue d'innovation", when: "Tous les six mois" }]
+      ? [{ mark: <span className="block size-2.5 rotate-45 rounded-[2px] bg-brand shadow-[0_0_0.625rem_var(--brand)]" />, label: "Revue d'innovation", when: "Tous les six mois" }]
       : []),
   ]
   return (
     <ul className="m-0 grid list-none gap-3 p-0">
       {rows.map((r) => (
-        <li key={r.label} className="grid grid-cols-[20px_minmax(0,1fr)] items-center gap-x-3">
+        <li key={r.label} className="grid grid-cols-[1.25rem_minmax(0,1fr)] items-center gap-x-3">
           <span aria-hidden="true" className="flex justify-center">
             {r.mark}
           </span>
-          <span className="text-[13.5px] leading-tight">
+          <span className="text-[0.8438rem] leading-tight">
             <span className="block font-medium text-ink">{r.label}</span>
             <span className="text-ink-3">{r.when}</span>
           </span>

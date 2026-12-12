@@ -27,7 +27,7 @@ export function ArticleCard({ slug, compact }: { slug: string; compact?: boolean
       <h2 className={compact ? "text-[1.3rem]" : "text-[1.6rem]"}>{a.title}</h2>
       <p>{a.description}</p>
       <OfferFooter>
-        <small className="text-[13px] text-ink-3">
+        <small className="text-[0.8125rem] text-ink-3">
           {compact ? a.readingTime : `Mis à jour le ${formatDate(a.verified)}`}
         </small>
         <ArrowLink href={articleHref(slug)} stretched>
@@ -57,7 +57,7 @@ export function ArticleLayout({ slug, children }: { slug: string; children: Reac
           publisher: { "@id": `${site.url}/#organisation` },
         }}
       />
-      <PageHero blobs={[1]} className="pb-[30px]" crumbs={[{ label: "Ressources", href: "/ressources" }, { label: a.crumb }]}>
+      <PageHero blobs={[1]} className="pb-[1.875rem]" crumbs={[{ label: "Ressources", href: "/ressources" }, { label: a.crumb }]}>
         <Eyebrow>
           {a.category} · {a.readingTime} de lecture
         </Eyebrow>
@@ -80,7 +80,7 @@ export function ArticleLayout({ slug, children }: { slug: string; children: Reac
       <section className="section-tight">
         <div className="container-site">
           <SectionHead eyebrow="À lire aussi" />
-          <div className="grid gap-[18px] sm:grid-cols-2">
+          <div className="grid gap-[1.125rem] sm:grid-cols-2">
             {others.map((o) => (
               <ArticleCard key={o.slug} slug={o.slug} compact />
             ))}

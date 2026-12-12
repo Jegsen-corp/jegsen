@@ -37,7 +37,7 @@ export function LinkButton({ href, children, variant = "ink", size = "xl", arrow
 
 /** Boutons côte à côte ; sous 480 px, empilés sur toute la largeur (cibles tactiles larges, alignement net). */
 export function ButtonRow({ className, ...props }: ComponentProps<"div">) {
-  return <div className={cn("flex flex-wrap gap-3 max-[479px]:[&>a]:w-full", className)} {...props} />
+  return <div className={cn("flex flex-wrap gap-3 max-[29.9375rem]:[&>a]:w-full", className)} {...props} />
 }
 
 /** Lien « Détails → » ; avec `stretched`, toute la carte devient cliquable. */
@@ -52,7 +52,7 @@ export function ArrowLink({
     <Link
       href={href}
       className={cn(
-        "group/link inline-flex min-h-6 items-center gap-2 text-[15px] font-semibold whitespace-nowrap text-ink",
+        "group/link inline-flex min-h-6 items-center gap-2 text-[0.9375rem] font-semibold whitespace-nowrap text-ink",
         "group-hover/card:[&_svg]:translate-x-1 group-hover/link:[&_svg]:translate-x-1",
         stretched && "stretched",
         className

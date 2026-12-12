@@ -21,7 +21,7 @@ const META: Meta[] = [
   { when: "Chaque trimestre", mark: <span className="block size-2.5 rounded-full bg-time" /> },
   {
     when: "Tous les six mois",
-    mark: <span className="block size-3 rotate-45 rounded-[3px] bg-gradient-to-br from-brand to-brand-2 shadow-[0_0_0_5px_#7a5cff1f,0_0_18px_#7a5cff80]" />,
+    mark: <span className="block size-3 rotate-45 rounded-[0.1875rem] bg-gradient-to-br from-brand to-brand-2 shadow-[0_0_0_0.3125rem_#7a5cff1f,0_0_1.125rem_#7a5cff80]" />,
     premium: true,
   },
 ]
@@ -29,11 +29,11 @@ const META: Meta[] = [
 const MCI_FACTS = ["Revue d'innovation chaque semestre", "Améliorations mises en place, sans nouveau projet"]
 
 const GRID =
-  "grid gap-x-[clamp(24px,5vw,80px)] gap-y-3 md:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)]"
+  "grid gap-x-[clamp(1.5rem,5vw,5rem)] gap-y-3 md:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)]"
 
 function Mark({ children }: { children: ReactNode }) {
   return (
-    <span aria-hidden="true" className="grid w-5 shrink-0 place-items-center md:mt-[9px]">
+    <span aria-hidden="true" className="grid w-5 shrink-0 place-items-center md:mt-[0.5625rem]">
       {children}
     </span>
   )
@@ -41,10 +41,10 @@ function Mark({ children }: { children: ReactNode }) {
 
 function PremiumStep({ step, meta, delay }: { step: Step; meta: Meta; delay: number }) {
   return (
-    <li className="pt-[clamp(20px,2.5vw,28px)]">
+    <li className="pt-[clamp(1.25rem,2.5vw,1.75rem)]">
       <Reveal delay={delay}>
-        <div className="relative rounded-[24px] bg-[linear-gradient(135deg,#3355ff66,#7a5cff59_45%,#0b0d1214_100%)] p-px shadow-[0_24px_60px_-30px_#3355ff59] md:-mx-8">
-          <div className="relative overflow-hidden rounded-[23px] bg-[linear-gradient(160deg,#f3f4ff,#ffffff_55%)] px-5 py-[clamp(24px,3vw,36px)] md:px-8">
+        <div className="relative rounded-[1.5rem] bg-[linear-gradient(135deg,#3355ff66,#7a5cff59_45%,#0b0d1214_100%)] p-px shadow-[0_1.5rem_3.75rem_-1.875rem_#3355ff59] md:-mx-8">
+          <div className="relative overflow-hidden rounded-[1.4375rem] bg-[linear-gradient(160deg,#f3f4ff,#ffffff_55%)] px-5 py-[clamp(1.5rem,3vw,2.25rem)] md:px-8">
             <span
               aria-hidden="true"
               className="pointer-events-none absolute -top-28 -right-20 size-80 rounded-full bg-[radial-gradient(closest-side,#7a5cff2e,#3355ff14_55%,transparent)]"
@@ -59,16 +59,16 @@ function PremiumStep({ step, meta, delay }: { step: Step; meta: Meta; delay: num
               <div className="md:max-w-[62ch]">
                 <h3 className="mt-0 mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[clamp(1.15rem,1.6vw,1.35rem)] leading-snug text-ink">
                   {step.title}
-                  <span className="rounded-full bg-gradient-to-r from-brand to-brand-2 px-2.5 py-[2px] font-sans text-[11.5px] font-semibold tracking-normal text-white">
+                  <span className="rounded-full bg-gradient-to-r from-brand to-brand-2 px-2.5 py-[2px] font-sans text-[0.7188rem] font-semibold tracking-normal text-white">
                     Premium
                   </span>
                 </h3>
-                <p className="m-0 text-[16px] leading-relaxed text-ink-2">{step.text}</p>
+                <p className="m-0 text-[1rem] leading-relaxed text-ink-2">{step.text}</p>
                 <ul className="m-0 mt-4 flex list-none flex-wrap gap-2 p-0">
                   {MCI_FACTS.map((f) => (
                     <li
                       key={f}
-                      className="flex items-center gap-2 rounded-full border border-brand/20 bg-white/80 px-3 py-1 text-[13px] font-medium text-ink-2"
+                      className="flex items-center gap-2 rounded-full border border-brand/20 bg-white/80 px-3 py-1 text-[0.8125rem] font-medium text-ink-2"
                     >
                       <span aria-hidden="true" className="block size-1.5 rotate-45 rounded-[1px] bg-brand-2" />
                       {f}
@@ -92,7 +92,7 @@ export function YearTrack({ steps }: { steps: Step[] }) {
         if (m.premium) return <PremiumStep key={s.title} step={s} meta={m} delay={i * 0.05} />
         return (
           <li key={s.title} className="border-b border-line">
-            <Reveal delay={i * 0.05} className={`${GRID} py-[clamp(24px,3vw,36px)]`}>
+            <Reveal delay={i * 0.05} className={`${GRID} py-[clamp(1.5rem,3vw,2.25rem)]`}>
               <div className="flex items-center gap-3 md:items-start md:pt-1.5">
                 <Mark>{m.mark}</Mark>
                 <p className="m-0 font-display text-[clamp(1.15rem,1.8vw,1.45rem)] leading-snug font-medium tracking-[-0.02em] text-ink-3">{m.when}</p>
@@ -101,7 +101,7 @@ export function YearTrack({ steps }: { steps: Step[] }) {
                 <h3 className="mt-0 mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[clamp(1.15rem,1.6vw,1.35rem)] leading-snug text-ink">
                   {s.title}
                 </h3>
-                <p className="m-0 text-[16px] leading-relaxed text-ink-2">{s.text}</p>
+                <p className="m-0 text-[1rem] leading-relaxed text-ink-2">{s.text}</p>
               </div>
             </Reveal>
           </li>

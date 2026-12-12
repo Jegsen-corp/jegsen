@@ -54,7 +54,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <a
           href="#contenu"
-          className="absolute -top-15 left-3 z-[100] rounded-[10px] bg-ink px-4 py-2.5 text-bg focus:top-3"
+          className="absolute -top-15 left-3 z-[100] rounded-[0.625rem] bg-ink px-4 py-2.5 text-bg focus:top-3"
         >
           Aller au contenu
         </a>

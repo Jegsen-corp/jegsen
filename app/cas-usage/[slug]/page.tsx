@@ -95,7 +95,7 @@ async function UseCaseContent({ params }: { params: PageProps<"/cas-usage/[slug]
       />
 
       <section className="section-tight">
-        <div className="container-site grid-balance grid gap-[18px] sm:grid-cols-2 lg:grid-cols-3">
+        <div className="container-site grid-balance grid gap-[1.125rem] sm:grid-cols-2 lg:grid-cols-3">
           {c.cards.map((card, i) => (
             <SiteCard key={card.title} delay={i * 0.08}>
               <CardIcon>
@@ -113,11 +113,11 @@ async function UseCaseContent({ params }: { params: PageProps<"/cas-usage/[slug]
       <section className="section-tight">
         <div className="container-site">
           <SectionHead eyebrow="Autres cas d'usage" title="Ce que nous automatisons aussi." />
-          <div className="grid gap-[18px] sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-[1.125rem] sm:grid-cols-2 lg:grid-cols-4">
             {otherCases(slug).map((o) => (
-              <SiteCard key={o.slug} as="article" className="p-[22px] py-[22px]">
+              <SiteCard key={o.slug} as="article" className="p-[1.375rem] py-[1.375rem]">
                 <h3 className="text-[1.1rem]">{o.shortTitle}</h3>
-                <p className="text-[15px]!">{o.summary}</p>
+                <p className="text-[0.9375rem]!">{o.summary}</p>
                 <ArrowLink href={caseHref(o.slug)} stretched>
                   Voir
                 </ArrowLink>

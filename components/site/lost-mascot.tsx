@@ -82,7 +82,7 @@ export function LostMascot() {
   return (
     <svg
       viewBox={`0 0 ${W} ${H}`}
-      className="h-auto w-[calc(var(--u)*38)] overflow-visible [--u:6px] sm:[--u:8px]"
+      className="h-auto w-[calc(var(--u)*38)] overflow-visible [--u:0.375rem] sm:[--u:0.5rem]"
       role="img"
       aria-label="La mésange de Jegsen, perdue, posée sur le chiffre 404."
     >
