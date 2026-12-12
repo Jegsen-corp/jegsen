@@ -340,7 +340,8 @@ const offerSources: OfferSource[] = [
    * Maintenance et suivi (MCO). Offre de suite, vendue par workflow en production.
    * Prix décidés le 12/12/2026 : deux paliers, Standard 290 € (MCO) et Premium 590 € HT (MCO et MCI, maintien en
    * condition d'innovation) par mois et par workflow. Premium promet une prise en charge prioritaire, sans délai chiffré,
-   * et une revue d'innovation tous les six mois, avec mise en place plafonnée à deux jours de travail par semestre.
+   * et une revue d'innovation tous les six mois, avec mise en place plafonnée à deux jours de travail par semestre
+   * (plafond interne, décidé le 12/12/2026 de ne pas l'afficher sur le site).
    * Hébergement et consommation des modèles d'IA : sur devis, dans la proposition.
    * Engagement décidé le 12/12/2026 : Standard 6 mois puis mois par mois (préavis d'un mois), Premium 12 mois puis
    * reconduction annuelle.
@@ -390,7 +391,7 @@ const offerSources: OfferSource[] = [
         items: ["Tout le palier Standard", "Prise en charge prioritaire des incidents"],
         innovation: [
           "Revue d'innovation tous les six mois : les avancées de l'IA testées sur votre workflow",
-          "Mise en place des améliorations utiles, jusqu'à deux jours de travail par semestre",
+          "Mise en place des améliorations utiles, sans nouveau projet à budgéter",
         ],
       },
     ],
@@ -419,7 +420,7 @@ const offerSources: OfferSource[] = [
       },
       {
         title: "Maintien en condition d'innovation",
-        text: "Avec le palier Premium, tous les six mois, nous testons les avancées de l'IA sur votre workflow : nouveaux modèles, nouvelles fonctions. Celles qui améliorent la qualité ou réduisent les coûts sont mises en place, jusqu'à deux jours de travail par semestre.",
+        text: "Avec le palier Premium, tous les six mois, nous testons les avancées de l'IA sur votre workflow : nouveaux modèles, nouvelles fonctions. Celles qui améliorent la qualité ou réduisent les coûts sont mises en place.",
       },
     ],
     deliverables: [
@@ -445,11 +446,11 @@ const offerSources: OfferSource[] = [
       },
       {
         q: "Qu'est-ce que le maintien en condition d'innovation ?",
-        a: "L'IA évolue en quelques mois : nouveaux modèles, nouvelles fonctions, baisses de prix. Avec le palier Premium, tous les six mois, nous testons ces avancées sur un échantillon de vos documents et vous présentons le résultat : qualité, coût, délai de traitement. Celles qui en valent la peine sont mises en place sans nouveau projet à budgéter, dans la limite de deux jours de travail par semestre.",
+        a: "L'IA évolue en quelques mois : nouveaux modèles, nouvelles fonctions, baisses de prix. Avec le palier Premium, tous les six mois, nous testons ces avancées sur un échantillon de vos documents et vous présentons le résultat : qualité, coût, délai de traitement. Celles qui en valent la peine sont mises en place sans nouveau projet à budgéter.",
       },
       {
         q: "Les évolutions sont-elles incluses ?",
-        a: "Les ajustements de règles et de consignes sont inclus dans les deux paliers. Avec le palier Premium, les améliorations issues de la revue d'innovation le sont aussi, jusqu'à deux jours par semestre. Une nouvelle fonctionnalité ou un nouveau processus fait l'objet d'un devis, comme un [sprint d'intégration](/offres/sprint-integration-ia).",
+        a: "Les ajustements de règles et de consignes sont inclus dans les deux paliers. Avec le palier Premium, les améliorations issues de la revue d'innovation le sont aussi. Une nouvelle fonctionnalité ou un nouveau processus fait l'objet d'un devis, comme un [sprint d'intégration](/offres/sprint-integration-ia).",
       },
     ],
   },

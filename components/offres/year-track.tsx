@@ -9,7 +9,7 @@ import type { Step } from "@/lib/content/types"
  * rythme (dès le premier jour, en continu, au besoin, chaque trimestre, tous les six mois) avec un
  * petit repère, à droite le titre et le texte. Des filets fins, beaucoup d'air, rien à cliquer.
  * La dernière étape, le maintien en condition d'innovation (palier Premium), sort du rang : un
- * panneau teinté au liseré dégradé, un halo discret, le rythme en dégradé et deux repères chiffrés.
+ * panneau teinté au liseré dégradé, un halo discret, le rythme en dégradé et deux repères.
  */
 
 type Meta = { when: string; mark: ReactNode; premium?: boolean }
@@ -26,7 +26,7 @@ const META: Meta[] = [
   },
 ]
 
-const MCI_FACTS = ["Revue d'innovation chaque semestre", "Jusqu'à deux jours de mise en place inclus"]
+const MCI_FACTS = ["Revue d'innovation chaque semestre", "Améliorations mises en place, sans nouveau projet"]
 
 const GRID =
   "grid gap-x-[clamp(24px,5vw,80px)] gap-y-3 md:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)]"
