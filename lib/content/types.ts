@@ -34,7 +34,18 @@ export type OfferPricing =
   | { kind: "perMonth"; amount: number; unit: string; note: string }
 
 /** Palier d'un abonnement (maintenance) : nom, prix mensuel, promesse et contenu. */
-export type OfferTier = { name: string; amount: number; tagline: string; items: string[] }
+export type OfferTier = {
+  name: string
+  amount: number
+  tagline: string
+  items: string[]
+  /** Sigle du service couvert (MCO, MCO + MCI), affiché à côté du nom. */
+  code?: string
+  /** Mention mise en avant sur la carte (par exemple « Le plus complet »). */
+  badge?: string
+  /** Contenu du maintien en condition d'innovation, présenté à part sur la carte. */
+  innovation?: string[]
+}
 
 export type OfferDetail = {
   slug: string

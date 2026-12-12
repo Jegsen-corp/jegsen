@@ -365,6 +365,7 @@ const offerSources: OfferSource[] = [
     tiers: [
       {
         name: "Standard",
+        code: "MCO",
         amount: 290,
         tagline: "Pour garder un workflow fiable et suivre ses gains.",
         items: [
@@ -378,11 +379,12 @@ const offerSources: OfferSource[] = [
       },
       {
         name: "Premium",
+        code: "MCO + MCI",
+        badge: "Le plus complet",
         amount: 590,
         tagline: "Pour un workflow qui suit les progrès de l'IA.",
-        items: [
-          "Tout le palier Standard",
-          "Prise en charge prioritaire des incidents",
+        items: ["Tout le palier Standard", "Prise en charge prioritaire des incidents"],
+        innovation: [
           "Revue d'innovation tous les six mois : les avancées de l'IA testées sur votre workflow",
           "Mise en place des améliorations utiles, jusqu'à deux jours de travail par semestre",
         ],
