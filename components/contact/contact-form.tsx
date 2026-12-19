@@ -104,9 +104,23 @@ export function ContactFormFields() {
     data.set("_template", "table")
     data.set("_captcha", "false")
     try {
-      // Sans réponse du relais au bout de 20 secondes, on abandonne au lieu de laisser le bouton bloqué sur « Envoi… ».
-      const res = await fetch(site.formEndpoint, { method: "POST", body: data, headers: { Accept: "application/json" }, signal: AbortSignal.timeout(20000) })
-      const json = await res.json().catch(() => ({}))
+      // Constaté le 19/12/2026 : l'e-mail est parti alors que la page attendait encore la réponse du relais.
+      // On attend l'en-tête de réponse 20 secondes au plus, puis le corps 3 secondes au plus :
+      // un statut 2xx sans corps lisible vaut succès (l'e-mail est parti).
+      let res: Response
+      try {
+        res = await fetch(site.formEndpoint, { method: "POST", body: data, headers: { Accept: "application/json" }, signal: AbortSignal.timeout(20000) })
+      } catch (err) {
+        if (err instanceof DOMException && err.name === "TimeoutError") {
+          setStatus(`Le service d'envoi ne répond pas. Votre message est peut-être parti : pour en être sûr, écrivez-nous à ${site.email}.`)
+          return
+        }
+        throw err
+      }
+      const json: { success?: boolean | string } = await Promise.race([
+        res.json().catch(() => ({})),
+        new Promise<Record<string, never>>((ok) => setTimeout(() => ok({}), 3000)),
+      ])
       if (!res.ok || json.success === false || json.success === "false") throw new Error(String(res.status))
       form.reset()
       setConsent(false)
