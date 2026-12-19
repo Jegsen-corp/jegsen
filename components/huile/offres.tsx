@@ -278,6 +278,13 @@ function Cycle({ n }: { n: number }) {
   )
 }
 
+/** Le maintien en condition d'innovation, en trois temps. */
+const MCI = [
+  { titre: "Tester.", texte: "Tous les six mois, les avancées de l'IA essayées sur un échantillon de vos documents." },
+  { titre: "Mesurer.", texte: "Qualité, coût et délai de traitement, comparés à votre workflow actuel." },
+  { titre: "Mettre en place.", texte: "Ce qui en vaut la peine, sans nouveau projet à budgéter." },
+]
+
 export function OffreMaintenance({ o }: { o: OfferDetail }) {
   const tiers = o.tiers ?? []
   const n = o.steps.length
@@ -292,13 +299,61 @@ export function OffreMaintenance({ o }: { o: OfferDetail }) {
             <div style={{ marginTop: 36 }}>
               <p className="lead" style={{ color: "var(--texte)", maxWidth: 460, textWrap: "balance" }}>{o.lead}</p>
               <Boutons cta={{ href: contact(o.slug), label: o.ctaLabel ?? "Parler de la maintenance" }} lien={{ href: "#paliers", label: "Voir les paliers" }} style={{ marginTop: 34 }} />
-              <p className="reperes">Dès 290{"\u00a0"}€ HT par mois et par workflow</p>
             </div>
           </div>
           <div style={{ position: "relative", paddingTop: 70 }}>
             <div className="halo" style={{ left: "50%", top: "50%", width: 680, maxWidth: "120%", height: 560, transform: "translate(-50%,-50%)" }} />
             <Cycle n={n} />
           </div>
+        </div>
+      </section>
+
+      <section className="wrap sec palier-sec" id="paliers" style={{ position: "relative" }}>
+        <div className="halo" style={{ left: "50%", top: 120, width: 1200, maxWidth: "100%", height: 600, transform: "translateX(-50%)" }} />
+        <h2 className="h2 centre" style={{ position: "relative" }}>Deux paliers.</h2>
+        <div className="colonnes" style={{ position: "relative", marginTop: 72, ["--n" as string]: tiers.length }}>
+          {tiers.map((tr) => (
+            <div key={tr.name} className={tr.innovation ? "palier palier-mci" : "palier"}>
+              <h3 className="etiquette" style={{ margin: 0, color: tr.innovation ? "var(--bleu-clair)" : undefined }}>
+                {tr.name} <span className="palier-code">{tr.code}</span>
+              </h3>
+              <p className="grand-prix" style={{ margin: "30px 0 0", fontSize: fluide(104, 72) }}>
+                {tr.amount}
+                <sup>€</sup>
+              </p>
+              <p style={{ margin: "16px 0 0", fontSize: 16, color: "var(--texte-fort)" }}>HT par mois et par workflow</p>
+              {tr.commitment ? <p className="corps gris" style={{ marginTop: 6, fontSize: 15 }}>{tr.commitment}</p> : null}
+              {tr.innovation ? (
+                <>
+                  <p className="palier-mci-titre">Maintien en condition d'innovation.</p>
+                  <Puces items={tr.innovation} style={{ marginTop: 16 }} />
+                </>
+              ) : null}
+              <Puces items={tr.items} style={{ marginTop: tr.innovation ? 26 : 32 }} />
+            </div>
+          ))}
+        </div>
+        <p className="gris" style={{ position: "relative", marginTop: 48, fontSize: 15 }}>
+          Hébergement et consommation des modèles d'IA chiffrés à part, selon vos volumes.
+        </p>
+      </section>
+
+      {/* la MCI : l'axe qui distingue l'offre */}
+      <section className="wrap sec" id="mci" style={{ position: "relative" }}>
+        <div className="halo" style={{ left: "50%", top: 40, width: 1000, maxWidth: "100%", height: 520, transform: "translateX(-50%)" }} />
+        <p className="surtitre" style={{ position: "relative", textAlign: "center" }}>Palier Premium</p>
+        <h2 className="h2 centre" style={{ position: "relative", marginTop: 18 }}>Maintien en condition d'innovation.</h2>
+        <p className="lead" style={{ position: "relative", margin: "28px auto 0", maxWidth: 620, textAlign: "center", color: "var(--texte)", textWrap: "balance" }}>
+          L'IA progresse en quelques mois : nouveaux modèles, nouvelles fonctions, baisses de prix. Votre workflow en profite, sans nouveau projet.
+        </p>
+        <div className="apports" style={{ position: "relative" }}>
+          {MCI.map((a, i) => (
+            <div key={a.titre}>
+              <span className="num">{String(i + 1).padStart(2, "0")}</span>
+              <h3>{a.titre}</h3>
+              <p>{a.texte}</p>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -321,37 +376,6 @@ export function OffreMaintenance({ o }: { o: OfferDetail }) {
       </section>
 
       <Manifeste l1="Pour qui." items={o.forWho} />
-
-      <section className="wrap sec" id="paliers" style={{ position: "relative" }}>
-        <div className="halo" style={{ left: "50%", top: 120, width: 1200, maxWidth: "100%", height: 600, transform: "translateX(-50%)" }} />
-        <h2 className="h2 centre" style={{ position: "relative" }}>Deux paliers.</h2>
-        <div className="colonnes" style={{ position: "relative", marginTop: 72, ["--n" as string]: tiers.length }}>
-          {tiers.map((tr, k) => (
-            <div key={tr.name} style={{ paddingRight: 56, paddingLeft: k ? 56 : 0 }}>
-              <h3 className="etiquette" style={{ margin: 0, color: k ? "var(--bleu-clair)" : undefined }}>
-                {tr.name}
-                {tr.badge ? <span className="surtitre" style={{ display: "inline", marginLeft: 18 }}>{tr.badge}</span> : null}
-              </h3>
-              <p className="grand-prix" style={{ margin: "30px 0 0", fontSize: fluide(104, 72) }}>
-                {tr.amount}
-                <sup>€</sup>
-              </p>
-              <p style={{ margin: "16px 0 0", fontSize: 16, color: "var(--texte-fort)" }}>HT par mois et par workflow</p>
-              {tr.commitment ? <p className="corps gris" style={{ marginTop: 6, fontSize: 15 }}>{tr.commitment}</p> : null}
-              <Puces items={tr.items} style={{ marginTop: 32 }} />
-              {tr.innovation ? (
-                <>
-                  <p className="surtitre" style={{ marginTop: 30 }}>Maintien en condition d'innovation</p>
-                  <Puces items={tr.innovation} style={{ marginTop: 16 }} />
-                </>
-              ) : null}
-            </div>
-          ))}
-        </div>
-        <p className="gris" style={{ position: "relative", marginTop: 48, fontSize: 15 }}>
-          Hébergement et consommation des modèles d'IA chiffrés à part, selon vos volumes.
-        </p>
-      </section>
 
       <Faq titre="Avant de vous lancer." items={o.faq} />
       <Appel bouton={o.ctaLabel ?? "Parler de la maintenance"} href={contact(o.slug)} />

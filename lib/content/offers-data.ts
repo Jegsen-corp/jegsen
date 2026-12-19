@@ -355,7 +355,7 @@ const offerSources: OfferSource[] = [
     kicker: "Maintenance des automatisations IA",
     title: "Maintenance et suivi",
     crumb: "Maintenance IA",
-    lead: "Vos workflows surveillés, corrigés, mis à jour. Les gains suivis, mois après mois.",
+    lead: "Vos workflows surveillés, corrigés, et améliorés quand l'IA progresse. Les gains suivis, mois après mois.",
     duration: "Abonnement mensuel",
     factDuration: "Abonnement mensuel, engagement 6 ou 12 mois",
     pricing: {
