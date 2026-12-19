@@ -82,9 +82,9 @@ const offerSources: OfferSource[] = [
     cardDeliverable: "Plan d'action chiffré, avec hypothèses de ROI et risques",
     factDeliverable: "Plan d'action chiffré",
     forWho: [
-      "Vous savez que l'IA peut vous faire gagner du temps, sans savoir par où commencer.",
-      "Vous avez des équipes qui ressaisissent, trient, contrôlent ou reformulent toute la journée.",
-      "Vous voulez un chiffrage avant d'engager un budget de développement.",
+      "Vous ne savez pas par où commencer avec l'IA.",
+      "Vos équipes ressaisissent, trient et contrôlent toute la journée.",
+      "Vous voulez un chiffrage avant d'engager un budget.",
     ],
     stepsLead: "Deux jours de travail répartis sur une semaine : une journée avec vos équipes, puis l'analyse et la restitution.",
     steps: [

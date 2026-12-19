@@ -177,6 +177,7 @@ a {
 .h2,
 .h3 {
   margin: 0;
+  text-wrap: balance;
   font-family: var(--ft);
   font-weight: 500;
 }
@@ -217,6 +218,7 @@ a {
 .titre .l {
   display: block;
   white-space: nowrap;
+  text-wrap: balance;
 }
 .titre .l + .l {
   margin-top: 0.06em;
@@ -227,6 +229,7 @@ a {
 }
 .lead {
   margin: 0;
+  text-wrap: pretty;
   font-size: clamp(18px, 1.46vw, 21px);
   line-height: 1.5;
   color: var(--texte-fort);
@@ -1662,5 +1665,68 @@ a {
   }
   .livrables li {
     padding: 22px 0;
+  }
+}
+
+/* ---------------------------------------------------------------- respiration des pages d'offres (comme l'accueil) */
+
+.respire {
+  padding-top: clamp(120px, 15.3vw, 220px);
+}
+.respire-faq .sec {
+  padding-top: clamp(120px, 15.3vw, 220px);
+}
+.respire-faq + .appel {
+  padding-top: clamp(150px, 15.3vw, 220px);
+}
+
+/* le déroulé posé sur un trait, un point par étape */
+.rail {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 72px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--filet-fort);
+}
+.rail li {
+  position: relative;
+  padding: 44px 40px 0 0;
+}
+.rail .point {
+  position: absolute;
+  left: 0;
+  top: -6px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--creme);
+  box-shadow: 0 0 0 6px var(--fond);
+}
+.rail .point[data-premier] {
+  background: var(--bleu);
+}
+.rail .h3 {
+  margin-top: 14px;
+  font-size: clamp(22px, 1.8vw, 26px);
+}
+.rail .corps {
+  margin-top: 12px;
+  font-size: 16px;
+  max-width: 26ch;
+}
+@media (max-width: 860px) {
+  .rail {
+    grid-template-columns: minmax(0, 1fr);
+    border-top: 0;
+    border-left: 1px solid var(--filet-fort);
+    margin-left: 5px;
+  }
+  .rail li {
+    padding: 0 0 36px 32px;
+  }
+  .rail .point {
+    left: -6px;
+    top: 4px;
   }
 }

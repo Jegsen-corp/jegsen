@@ -97,7 +97,7 @@ export function HerosOffre({ crumb, surtitre, l1, l2, lead, cta, lien, taille = 
           <TitreDecale l1={l1} l2={l2} taille={taille} decal={decal} />
         </div>
         <div className="decale" style={{ marginTop: 40, ["--decal" as string]: `${decal}px` }}>
-          <p className="lead" style={{ fontSize: 19, color: "var(--texte)", maxWidth: 420 }}>{lead}</p>
+          <p className="lead" style={{ fontSize: 19, color: "var(--texte)", maxWidth: 440, textWrap: "balance" }}>{lead}</p>
           <Boutons cta={cta} lien={lien} style={{ marginTop: 34 }} />
         </div>
       </div>

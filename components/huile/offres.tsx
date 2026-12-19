@@ -15,21 +15,51 @@ const a = <span className="a">à</span>
 /* ---------------------------------------------------------------- Diagnostic */
 
 export function OffreDiagnostic({ o }: { o: OfferDetail }) {
+  const cta = { href: contact(o.slug), label: o.ctaLabel ?? "Réserver un diagnostic" }
   return (
     <>
-      <HerosOffre crumb="Diagnostic" surtitre={o.kicker} l1="Diagnostic" l2="de rentabilité IA." lead={o.lead}
-        cta={{ href: contact(o.slug), label: o.ctaLabel ?? "Réserver un diagnostic" }} lien={{ href: "#deroule", label: "Voir le déroulé" }} />
-      <Chiffres
-        cols={[
-          { label: "Prix", valeur: `1${NB}500`, unite: "€", detail: "HT, au forfait." },
-          { label: "Durée", valeur: "1", detail: "semaine." },
-          { label: "Livrable", valeur: "2", detail: "cas d'usage chiffrés." },
-          { label: "Ensuite", dessus: "déduit dès", valeur: `5${NB}000`, unite: "€", detail: "HT d'intégration." },
-        ]}
-      />
-      <Manifeste l1="Pour qui." items={o.forWho} />
-      <Colonnes id="deroule" titre="Le déroulé." steps={o.steps} />
-      <section className="wrap sec">
+      <HerosOffre crumb="Diagnostic" surtitre={o.kicker} l1="Diagnostic" l2="de rentabilité IA." lead={o.lead} cta={cta} lien={{ href: "#deroule", label: "Voir le déroulé" }} />
+
+      {/* le prix, seul, comme les chiffres de l'accueil */}
+      <section className="wrap respire" style={{ position: "relative", textAlign: "center" }}>
+        <div className="halo" style={{ left: "50%", top: "55%", width: 1000, maxWidth: "100%", height: 480, transform: "translate(-50%,-50%)" }} />
+        <p className="etiquette" style={{ position: "relative", display: "inline-block", margin: 0, color: "var(--bleu-clair)" }}>Le prix</p>
+        <p className="chiffre grand-prix" style={{ position: "relative", margin: "40px 0 0" }}>
+          1{NB}500<sup>€</sup>
+        </p>
+        <p className="lead" style={{ position: "relative", margin: "40px auto 0", maxWidth: "40ch", color: "var(--texte)", textWrap: "balance" }}>
+          HT, au forfait, en une semaine. Déduit de l'intégration à partir de 5{NB}000{"\u00a0"}€{"\u00a0"}HT.
+        </p>
+      </section>
+
+      <section className="wrap respire">
+        <div className="g-split large">
+          <h2 className="titre" style={{ fontSize: fluide(68, 40) }}>Pour qui.</h2>
+          <div className="lignes">
+            {o.forWho.map((x) => (
+              <p key={x} style={{ fontSize: 21, lineHeight: 1.35, color: "var(--creme)" }}>
+                {x}
+              </p>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="wrap respire" id="deroule">
+        <h2 className="h2">Une semaine, quatre étapes.</h2>
+        <ol className="rail">
+          {o.steps.map((s, k) => (
+            <li key={s.title}>
+              <span className="point" data-premier={k === 0 || undefined} aria-hidden="true" />
+              <span className="num">{String(k + 1).padStart(2, "0")}</span>
+              <h3 className="h3">{s.title}</h3>
+              <p className="corps">{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="wrap respire">
         <h2 className="h2">Ce que vous recevez.</h2>
         <ol className="livrables">
           {o.deliverables.map((d, k) => (
@@ -40,8 +70,11 @@ export function OffreDiagnostic({ o }: { o: OfferDetail }) {
           ))}
         </ol>
       </section>
-      <Faq titre="Avant de vous lancer." items={o.faq} />
-      <Appel bouton={o.ctaLabel ?? "Réserver un diagnostic"} href={contact(o.slug)} />
+
+      <div className="respire-faq">
+        <Faq titre="Avant de vous lancer." items={o.faq} />
+      </div>
+      <Appel bouton={cta.label} href={cta.href} />
     </>
   )
 }
