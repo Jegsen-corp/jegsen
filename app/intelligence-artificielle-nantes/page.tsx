@@ -38,7 +38,7 @@ const moments = [
 
 const offres = [
   { slug: "diagnostic-rentabilite-ia", nom: "Diagnostic", dessus: "", prix: "1\u202f500", texte: "Où l'IA rapporte chez vous, et où elle ne rapporte pas.", detail: "1 semaine · forfait" },
-  { slug: "sprint-integration-ia", nom: "Intégration", dessus: "dès", prix: "2\u202f900", texte: "Un processus en production, dans vos outils.", detail: "2 à 6 semaines · prix ferme" },
+  { slug: "sprint-integration-ia", nom: "Intégration", dessus: "dès", prix: "2\u202f900", texte: "Un processus en production, dans vos outils.", detail: "2 à 6 semaines · sur devis" },
   { slug: "programme-formation-ia", nom: "Formation", dessus: "", prix: "950", texte: "Vos équipes formées sur leurs propres tâches.", detail: "par personne · 2 jours" },
 ]
 

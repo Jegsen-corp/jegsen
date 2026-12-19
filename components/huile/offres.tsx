@@ -166,7 +166,7 @@ export function OffreIntegration({ o }: { o: OfferDetail }) {
         className="sous-heros"
         note="Au-delà d'un processus simple, le prix dépend des outils, des volumes et des contrôles."
         cols={[
-          { label: "Prix", dessus: "dès", valeur: `2${NB}900`, unite: "€", detail: "HT, prix ferme." },
+          { label: "Prix", dessus: "dès", valeur: `2${NB}900`, unite: "€", detail: "HT, sur devis." },
           { label: "Durée", valeur: <>2{a}6</>, detail: "semaines." },
           { label: "Livrable", valeur: "1", detail: "workflow en production." },
         ]}

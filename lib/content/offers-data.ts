@@ -34,10 +34,10 @@ export function priceLabels(pricing: OfferPricing) {
       }
     case "perMonth":
       return {
-        fact: `À partir de ${amount} par mois et par ${pricing.unit}`,
-        cardLabel: "À partir de",
+        fact: `${amount} par mois et par ${pricing.unit}, forfait`,
+        cardLabel: "Forfait mensuel",
         card: `${amount} / mois`,
-        compact: `dès ${amount} / mois`,
+        compact: `${amount} / mois`,
       }
   }
 }
@@ -258,7 +258,7 @@ const offerSources: OfferSource[] = [
       },
       {
         q: "Et après la mise en production ?",
-        a: "Le workflow vous appartient. Pour qu'il reste fiable quand vos logiciels, vos documents ou les modèles d'IA évoluent, nous proposons une [maintenance et un suivi des gains](/offres/maintenance-suivi-ia), à partir de 290 € HT par mois et par workflow.",
+        a: "Le workflow vous appartient. Pour qu'il reste fiable quand vos logiciels, vos documents ou les modèles d'IA évoluent, nous proposons une [maintenance et un suivi des gains](/offres/maintenance-suivi-ia), au forfait de 290 € HT par mois et par workflow, ou 590 € HT avec la MCI.",
       },
     ],
   },
@@ -351,7 +351,7 @@ const offerSources: OfferSource[] = [
   {
     slug: "maintenance-suivi-ia",
     metaTitle: "Maintenance et suivi des automatisations IA (MCO) | Jegsen",
-    metaDescription: "Maintenance de vos workflows IA : supervision, correctifs, mises à jour, suivi des gains, revue d'innovation en Premium. Dès 290 € HT par mois.",
+    metaDescription: "Maintenance de vos workflows IA : supervision, correctifs, mises à jour, suivi des gains, revue d'innovation en Premium. Forfait de 290 € HT par mois.",
     kicker: "Maintenance des automatisations IA",
     title: "Maintenance et suivi",
     crumb: "Maintenance IA",

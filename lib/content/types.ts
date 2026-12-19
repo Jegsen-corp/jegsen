@@ -30,7 +30,7 @@ export type OfferPricing =
    * inscrits), ou prix fixe pour une équipe de teamMin à teamMax personnes dans les locaux du client.
    */
   | { kind: "training"; amount: number; days: number; minPeople: number; teamPrice: number; teamMin: number; teamMax: number; note: string }
-  /** Abonnement mensuel, prix d'entrée par unité (par exemple par workflow en production). */
+  /** Abonnement mensuel au forfait, prix du premier palier par unité (par exemple par workflow en production). */
   | { kind: "perMonth"; amount: number; unit: string; note: string }
 
 /** Palier d'un abonnement (maintenance) : nom, prix mensuel, promesse et contenu. */

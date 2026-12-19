@@ -11,9 +11,9 @@ export const metadata: Metadata = pageMeta({ title: site.title, description: sit
 
 const OFFRES = [
   { slug: "diagnostic-rentabilite-ia", nom: "Diagnostic", dessus: "", prix: "1\u202f500", texte: "Où l'IA rapporte chez vous, et où elle ne rapporte pas.", detail: "1 semaine · forfait" },
-  { slug: "sprint-integration-ia", nom: "Intégration", dessus: "dès", prix: "2\u202f900", texte: "Un processus en production, dans vos outils.", detail: "2 à 6 semaines · prix ferme" },
+  { slug: "sprint-integration-ia", nom: "Intégration", dessus: "dès", prix: "2\u202f900", texte: "Un processus en production, dans vos outils.", detail: "2 à 6 semaines · sur devis" },
   { slug: "programme-formation-ia", nom: "Formation", dessus: "", prix: "950", texte: "Vos équipes formées sur leurs propres tâches.", detail: "par personne · 2 jours" },
-  { slug: "maintenance-suivi-ia", nom: "Maintenance", dessus: "dès", prix: "290", texte: "Supervisé, mis à jour, gains suivis.", detail: "par mois et par workflow" },
+  { slug: "maintenance-suivi-ia", nom: "Maintenance", dessus: "", prix: "290", texte: "Supervisé, mis à jour, gains suivis.", detail: "par mois et par workflow · forfait" },
 ]
 
 const PRINCIPES = [
