@@ -28,6 +28,9 @@ html {
   scroll-padding-top: 72px;
 }
 
+html {
+  overflow-x: clip;
+}
 body {
   margin: 0;
   background: var(--fond);
@@ -1577,26 +1580,12 @@ a {
   .legal-tete {
     position: static;
   }
-}
-
-/* ---------------------------------------------------------------- pages légales */
-
-.g-split.legal {
-  grid-template-columns: 340px minmax(0, 760px);
-  gap: 96px;
-}
-.legal-tete {
-  position: sticky;
-  top: 96px;
-}
-.legal .prose > h2:first-child {
-  margin-top: 0;
-}
-@media (max-width: 1100px) {
-  .legal-tete {
-    position: static;
+  .g-split.legal {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
   }
 }
+
 
 .schema-mobile {
   display: none;
@@ -1855,4 +1844,8 @@ a {
   .offre .sous-heros .colonnes > * {
     padding: 0 !important;
   }
+}
+
+.prose {
+  overflow-wrap: break-word;
 }
