@@ -104,7 +104,8 @@ export function ContactFormFields() {
     data.set("_template", "table")
     data.set("_captcha", "false")
     try {
-      const res = await fetch(site.formEndpoint, { method: "POST", body: data, headers: { Accept: "application/json" } })
+      // Sans réponse du relais au bout de 20 secondes, on abandonne au lieu de laisser le bouton bloqué sur « Envoi… ».
+      const res = await fetch(site.formEndpoint, { method: "POST", body: data, headers: { Accept: "application/json" }, signal: AbortSignal.timeout(20000) })
       const json = await res.json().catch(() => ({}))
       if (!res.ok || json.success === false || json.success === "false") throw new Error(String(res.status))
       form.reset()

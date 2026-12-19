@@ -29,7 +29,17 @@ export function OffreDiagnostic({ o }: { o: OfferDetail }) {
       />
       <Manifeste l1="Pour qui." items={o.forWho} />
       <Colonnes id="deroule" titre="Le déroulé." steps={o.steps} />
-      <Manifeste l1="Ce que" l2="vous recevez." items={o.deliverables} />
+      <section className="wrap sec">
+        <h2 className="h2">Ce que vous recevez.</h2>
+        <ol className="livrables">
+          {o.deliverables.map((d, k) => (
+            <li key={d}>
+              <span className="num">{String(k + 1).padStart(2, "0")}</span>
+              <p>{d}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
       <Faq titre="Avant de vous lancer." items={o.faq} />
       <Appel bouton={o.ctaLabel ?? "Réserver un diagnostic"} href={contact(o.slug)} />
     </>

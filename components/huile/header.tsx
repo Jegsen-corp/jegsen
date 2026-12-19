@@ -61,7 +61,7 @@ export function Header() {
 
   useEffect(() => {
     if (typeof CSS !== "undefined" && CSS.supports("animation-timeline: scroll()")) return
-    const maj = () => barre.current?.classList.toggle("defile", window.scrollY > 230)
+    const maj = () => barre.current?.classList.toggle("defile", window.scrollY > 100)
     maj()
     addEventListener("scroll", maj, { passive: true })
     return () => removeEventListener("scroll", maj)
