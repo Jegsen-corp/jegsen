@@ -90,7 +90,7 @@ const offerSources: OfferSource[] = [
     steps: [
       {
         title: "Cartographie",
-        text: "Une journée avec vos équipes, sur deux processus.",
+        text: "Une journée avec vos équipes, sur vos processus.",
       },
       {
         title: "Mesure",

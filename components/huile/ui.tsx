@@ -83,9 +83,9 @@ export function TitreDecale({ l1, l2, taille, decal, as: As = "h1", style }: { l
   )
 }
 
-/** En-tête des pages d'offres : surtitre, titre décalé, phrase courte et boutons. */
-export function HerosOffre({ crumb, surtitre, l1, l2, lead, cta, lien, taille = 112, decal = 200 }: {
-  crumb: string; surtitre: string; l1: string; l2: string; lead: string; cta: Lien; lien: Lien; taille?: number; decal?: number
+/** En-tête des pages d'offres : surtitre, titre en casse normale, phrase courte, boutons, et au besoin une ligne de repères. */
+export function HerosOffre({ crumb, surtitre, titre, lead, cta, lien, reperes }: {
+  crumb: string; surtitre: string; titre: string; lead: string; cta: Lien; lien: Lien; reperes?: ReactNode
 }) {
   return (
     <section className="wrap haut" style={{ position: "relative" }}>
@@ -93,13 +93,10 @@ export function HerosOffre({ crumb, surtitre, l1, l2, lead, cta, lien, taille = 
       <div style={{ position: "relative" }}>
         <Miettes items={[{ label: "Offres" }, { label: crumb }]} />
         <p className="surtitre" style={{ marginTop: 72 }}>{surtitre}</p>
-        <div style={{ marginTop: 26 }}>
-          <TitreDecale l1={l1} l2={l2} taille={taille} decal={decal} />
-        </div>
-        <div className="decale" style={{ marginTop: 40, ["--decal" as string]: `${decal}px` }}>
-          <p className="lead" style={{ fontSize: 19, color: "var(--texte)", maxWidth: 440, textWrap: "balance" }}>{lead}</p>
-          <Boutons cta={cta} lien={lien} style={{ marginTop: 34 }} />
-        </div>
+        <h1 className="h1" style={{ marginTop: 22, fontSize: fluide(96, 42), maxWidth: "13ch" }}>{titre}</h1>
+        <p className="lead" style={{ marginTop: 36, maxWidth: 520, color: "var(--texte)", textWrap: "balance" }}>{lead}</p>
+        <Boutons cta={cta} lien={lien} style={{ marginTop: 40 }} />
+        {reperes ? <p className="reperes">{reperes}</p> : null}
       </div>
     </section>
   )

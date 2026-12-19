@@ -1,11 +1,11 @@
 import type { ReactNode } from "react"
 import type { OfferDetail } from "@/lib/content/types"
 import { crete } from "./crete-donnees"
-import { Appel, Chiffres, Colonnes, Faq, HerosOffre, LienCta, Manifeste, Medaillon, Miettes, Boutons, Puces, TitreDecale, fluide } from "./ui"
+import { Appel, Chiffres, Colonnes, Faq, HerosOffre, LienCta, Manifeste, Medaillon, Miettes, Boutons, Peint, Puces, fluide } from "./ui"
 
 /*
- * Les quatre offres partagent l'en-tête de l'accueil (titre en capitales sur deux lignes décalées),
- * puis chacune a son propre temps fort : bande de chiffres, crête du tableau, grands prix, cycle peint.
+ * Les quatre offres partagent un en-tête sobre (titre en casse normale), puis chacune a son propre
+ * temps fort : déroulé sur un trait, crête du tableau, grands prix, cycle peint.
  */
 
 const NB = "\u202f"
@@ -14,27 +14,44 @@ const a = <span className="a">à</span>
 
 /* ---------------------------------------------------------------- Diagnostic */
 
+/** Ce que le diagnostic apporte, tiré de ses livrables. */
+const APPORTS = [
+  { titre: "Où l'IA rapporte.", texte: "Vos processus cartographiés : ceux où l'IA fait gagner du temps, et ceux où elle n'apporte rien." },
+  { titre: "Combien elle rapporte.", texte: "Deux cas d'usage chiffrés, avec des hypothèses de retour sur investissement explicites et vérifiables." },
+  { titre: "Par où commencer.", texte: "Une feuille de route priorisée, les risques identifiés, une restitution orale à votre direction." },
+]
+
 export function OffreDiagnostic({ o }: { o: OfferDetail }) {
   const cta = { href: contact(o.slug), label: o.ctaLabel ?? "Réserver un diagnostic" }
   return (
     <>
-      <HerosOffre crumb="Diagnostic" surtitre={o.kicker} l1="Diagnostic" l2="de rentabilité IA." lead={o.lead} cta={cta} lien={{ href: "#deroule", label: "Voir le déroulé" }} />
+      <HerosOffre
+        crumb="Diagnostic"
+        surtitre={o.kicker}
+        titre="Diagnostic de rentabilité IA."
+        lead={o.lead}
+        cta={cta}
+        lien={{ href: "#deroule", label: "Voir le déroulé" }}
+        reperes={<>1 semaine · 1{NB}500{"\u00a0"}€ HT, au forfait</>}
+      />
 
-      {/* le prix, seul, comme les chiffres de l'accueil */}
-      <section className="wrap respire" style={{ position: "relative", textAlign: "center" }}>
-        <div className="halo" style={{ left: "50%", top: "55%", width: 1000, maxWidth: "100%", height: 480, transform: "translate(-50%,-50%)" }} />
-        <p className="etiquette" style={{ position: "relative", display: "inline-block", margin: 0, color: "var(--bleu-clair)" }}>Le prix</p>
-        <p className="chiffre grand-prix" style={{ position: "relative", margin: "40px 0 0" }}>
-          1{NB}500<sup>€</sup>
-        </p>
-        <p className="lead" style={{ position: "relative", margin: "40px auto 0", maxWidth: "40ch", color: "var(--texte)", textWrap: "balance" }}>
-          HT, au forfait, en une semaine. Déduit de l'intégration à partir de 5{NB}000{"\u00a0"}€{"\u00a0"}HT.
-        </p>
+      {/* d'abord ce que le diagnostic apporte */}
+      <section className="wrap respire">
+        <h2 className="h2">Ce que vous saurez.</h2>
+        <div className="apports">
+          {APPORTS.map((a, k) => (
+            <div key={a.titre}>
+              <span className="num">{String(k + 1).padStart(2, "0")}</span>
+              <h3>{a.titre}</h3>
+              <p>{a.texte}</p>
+            </div>
+          ))}
+        </div>
       </section>
 
       <section className="wrap respire">
-        <div className="g-split large">
-          <h2 className="titre" style={{ fontSize: fluide(68, 40) }}>Pour qui.</h2>
+        <div className="g-split large centre">
+          <h2 className="h2">Pour qui.</h2>
           <div className="lignes">
             {o.forWho.map((x) => (
               <p key={x} style={{ fontSize: 21, lineHeight: 1.35, color: "var(--creme)" }}>
@@ -59,16 +76,23 @@ export function OffreDiagnostic({ o }: { o: OfferDetail }) {
         </ol>
       </section>
 
-      <section className="wrap respire">
-        <h2 className="h2">Ce que vous recevez.</h2>
-        <ol className="livrables">
-          {o.deliverables.map((d, k) => (
-            <li key={d}>
-              <span className="num">{String(k + 1).padStart(2, "0")}</span>
-              <p>{d}</p>
-            </li>
-          ))}
-        </ol>
+      {/* le prix vient après ce que l'on apporte : visible, sans prendre la page */}
+      <section className="wrap respire" style={{ position: "relative" }}>
+        <div className="halo" style={{ left: "62%", top: "60%", width: 900, maxWidth: "100%", height: 460, transform: "translate(-50%,-50%)" }} />
+        <div className="g-split large centre" style={{ position: "relative" }}>
+          <h2 className="h2">Le prix.</h2>
+          <div>
+            <p className="grand-prix" style={{ margin: 0, fontSize: fluide(104, 72) }}>
+              1{NB}500<sup>€</sup>
+            </p>
+            <p className="corps" style={{ marginTop: 24, fontSize: 18, maxWidth: "46ch" }}>
+              HT, au forfait, en une semaine. Déduit de l'intégration à partir de 5{NB}000{"\u00a0"}€{"\u00a0"}HT.
+            </p>
+            <Peint href={cta.href} className="mt-9">
+              {cta.label}
+            </Peint>
+          </div>
+        </div>
       </section>
 
       <div className="respire-faq">
@@ -139,7 +163,7 @@ export function OffreIntegration({ o }: { o: OfferDetail }) {
   )
   return (
     <>
-      <HerosOffre crumb="Intégration" surtitre={o.kicker} l1="Sprint" l2="d'intégration IA." lead={o.lead}
+      <HerosOffre crumb="Intégration" surtitre={o.kicker} titre="Sprint d'intégration IA." lead={o.lead}
         cta={{ href: contact(o.slug), label: "Parler d'un processus" }} lien={{ href: "#deroule", label: "Voir le déroulé" }} />
       <Chiffres
         cols={[
@@ -203,7 +227,7 @@ export function OffreFormation({ o }: { o: OfferDetail }) {
   const p = o.pricing.kind === "training" ? o.pricing : null
   return (
     <>
-      <HerosOffre crumb="Formation" surtitre={o.kicker} l1="Programme IA" l2="et adoption." lead={o.lead}
+      <HerosOffre crumb="Formation" surtitre={o.kicker} titre="Programme IA et adoption." lead={o.lead}
         cta={{ href: contact(o.slug), label: "Former vos équipes" }} lien={{ href: "#programme", label: "Voir le programme" }} />
       <section className="wrap sec">
         <h2 className="h2">Deux formules, deux jours.</h2>
@@ -267,11 +291,9 @@ export function OffreMaintenance({ o }: { o: OfferDetail }) {
           <div>
             <Miettes items={[{ label: "Offres" }, { label: "Maintenance" }]} />
             <p className="surtitre" style={{ marginTop: 72 }}>{o.kicker}</p>
-            <div style={{ marginTop: 26 }}>
-              <TitreDecale l1="Maintenance" l2="et suivi." taille={96} decal={120} />
-            </div>
-            <div className="decale" style={{ marginTop: 36, ["--decal" as string]: "120px" }}>
-              <p className="lead" style={{ fontSize: 19, color: "var(--texte)", maxWidth: 400 }}>{o.lead}</p>
+            <h1 className="h1" style={{ marginTop: 22, fontSize: fluide(96, 42), maxWidth: "10ch" }}>Maintenance et suivi.</h1>
+            <div style={{ marginTop: 36 }}>
+              <p className="lead" style={{ color: "var(--texte)", maxWidth: 460, textWrap: "balance" }}>{o.lead}</p>
               <Boutons cta={{ href: contact(o.slug), label: o.ctaLabel ?? "Parler de la maintenance" }} lien={{ href: "#paliers", label: "Voir les paliers" }} style={{ marginTop: 34 }} />
             </div>
           </div>
