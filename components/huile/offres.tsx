@@ -161,7 +161,16 @@ export function OffreIntegration({ o }: { o: OfferDetail }) {
     <div className="offre">
       <HerosOffre crumb="Intégration" surtitre={o.kicker} titre="Sprint d'intégration IA." lead={o.lead} centre
         cta={{ href: contact(o.slug), label: "Parler d'un processus" }} lien={{ href: "#deroule", label: "Voir le déroulé" }}
-        reperes={<>2 à 6{"\u00a0"}semaines · dès 2{NB}900{"\u00a0"}€ HT</>} />
+      />
+      <Chiffres
+        className="sous-heros"
+        note="Au-delà d'un processus simple, le prix dépend des outils, des volumes et des contrôles."
+        cols={[
+          { label: "Prix", dessus: "dès", valeur: `2${NB}900`, unite: "€", detail: "HT, prix ferme." },
+          { label: "Durée", valeur: <>2{a}6</>, detail: "semaines." },
+          { label: "Livrable", valeur: "1", detail: "workflow en production." },
+        ]}
+      />
       <Manifeste l1="Ce que nous" l2="automatisons." items={(o.examples ?? []).map((e) => e.title)}>
         <LienCta href="/cas-usage" style={{ marginTop: 30 }}>
           Voir les cas d'usage
@@ -184,14 +193,6 @@ export function OffreIntegration({ o }: { o: OfferDetail }) {
         </div>
       </section>
       <Manifeste l1="Ce que" l2="vous obtenez." items={o.deliverables} />
-      <Chiffres
-        note="Au-delà d'un processus simple, le prix dépend des outils, des volumes et des contrôles."
-        cols={[
-          { label: "Prix", dessus: "dès", valeur: `2${NB}900`, unite: "€", detail: "HT, prix ferme." },
-          { label: "Durée", valeur: <>2{a}6</>, detail: "semaines." },
-          { label: "Livrable", valeur: "1", detail: "workflow en production." },
-        ]}
-      />
       <Faq titre="Avant de vous lancer." items={o.faq} />
       <Appel bouton="Parler d'un processus" href={contact(o.slug)} />
     </div>
@@ -207,7 +208,7 @@ function GrandPrix({ montant, legende, bleu }: { montant: string; legende: React
         className="grand-prix"
         style={{
           margin: 0,
-          fontSize: fluide(132, 84),
+          fontSize: fluide(190, 96),
           ...(bleu ? { background: "linear-gradient(180deg,#c9d3ff 20%,#7f95ff 100%)", WebkitBackgroundClip: "text", backgroundClip: "text" } : {}),
         }}
       >
@@ -225,17 +226,17 @@ export function OffreFormation({ o }: { o: OfferDetail }) {
     <div className="offre">
       <HerosOffre crumb="Formation" surtitre={o.kicker} titre="Programme IA et adoption." lead={o.lead} centre
         cta={{ href: contact(o.slug), label: "Former vos équipes" }} lien={{ href: "#programme", label: "Voir le programme" }}
-        reperes={<>2 jours · dès 950{"\u00a0"}€ HT par participant</>} />
-      <Manifeste l1="Ce qui" l2="reste après." items={o.deliverables} />
-      <Manifeste l1="Pour qui." items={o.forWho} />
-      <Colonnes id="programme" titre="Le programme." steps={o.steps} centre />
-      <section className="wrap sec">
+      />
+      <section className="wrap sec sous-heros">
         <h2 className="h2 centre">Deux formules, deux jours.</h2>
         <div className="g-2 formules" style={{ marginTop: 72 }}>
           <GrandPrix montant="950" legende={<>HT par participant, en session ouverte. Maintenue dès {p?.minPeople ?? 4}{"\u00a0"}inscrits.</>} />
           <GrandPrix montant={`3${NB}500`} bleu legende={<>HT pour votre équipe, dans vos locaux. De {p?.teamMin ?? 3} à {p?.teamMax ?? 10}{"\u00a0"}personnes.</>} />
         </div>
       </section>
+      <Manifeste l1="Ce qui" l2="reste après." items={o.deliverables} />
+      <Manifeste l1="Pour qui." items={o.forWho} />
+      <Colonnes id="programme" titre="Le programme." steps={o.steps} centre />
       <Faq titre="Avant de vous lancer." items={o.faq} />
       <Appel bouton="Former vos équipes" href={contact(o.slug)} />
     </div>

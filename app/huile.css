@@ -1828,3 +1828,31 @@ a {
     text-align: left;
   }
 }
+
+/* le prix juste sous l'en-tête, sans grand vide */
+.offre .sec.sous-heros {
+  padding-top: clamp(72px, 8.3vw, 120px);
+}
+/* sous un en-tête centré, la bande de chiffres se centre aussi */
+.offre .sous-heros .colonnes > * {
+  padding: 0 28px;
+  text-align: center;
+}
+.offre .sous-heros .etiquette::before {
+  left: 50%;
+  transform: translateX(-50%);
+}
+.offre .sous-heros .colonnes p {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+.offre .sous-heros > p.gris {
+  margin-left: auto !important;
+  margin-right: auto !important;
+  text-align: center;
+}
+@media (max-width: 600px) {
+  .offre .sous-heros .colonnes > * {
+    padding: 0 !important;
+  }
+}

@@ -107,9 +107,9 @@ export function HerosOffre({ crumb, surtitre, titre, lead, cta, lien, reperes, c
 export type Chiffre = { label: string; dessus?: string; valeur: ReactNode; unite?: string; detail: string }
 
 /** Bande de chiffres à la manière des offres de l'accueil : filet bleu, libellé, grand chiffre, précision. */
-export function Chiffres({ cols, note = "Prix publics, hors taxes." }: { cols: Chiffre[]; note?: string }) {
+export function Chiffres({ cols, note = "Prix publics, hors taxes.", className = "" }: { cols: Chiffre[]; note?: string; className?: string }) {
   return (
-    <section className="wrap sec" style={{ position: "relative" }}>
+    <section className={`wrap sec ${className}`} style={{ position: "relative" }}>
       <div className="halo" style={{ left: "50%", top: 60, width: 1200, maxWidth: "100%", height: 520, transform: "translateX(-50%)" }} />
       <div className="colonnes" style={{ position: "relative", ["--n" as string]: cols.length }}>
         {cols.map((c, k) => (
