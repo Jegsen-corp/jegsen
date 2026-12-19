@@ -1,5 +1,6 @@
 import Link from "next/link"
 import type { Metadata } from "next"
+import { Miettes } from "@/components/huile/ui"
 import { pageMeta } from "@/lib/metadata"
 import { legal, site } from "@/lib/site"
 
@@ -29,10 +30,14 @@ export default function LegalNoticePage() {
     .join(", ")
   const host = [legal.host.name, legal.host.address, legal.host.phone].filter(Boolean).join(", ")
   return (
-    <section className="pt-[9.375rem] pb-[3.75rem]">
-      <div className="container-site prose-site">
-        <h1 className="text-[clamp(2.2rem,4.6vw,3.4rem)]">Mentions légales</h1>
-        <p className="text-sm text-ink-3">Dernière mise à jour : {updated}</p>
+    <section className="wrap haut" style={{ paddingBottom: 120 }}>
+      <Miettes items={[{ label: "Mentions légales" }]} />
+      <div className="g-split legal" style={{ marginTop: 64 }}>
+        <div className="legal-tete">
+          <h1 className="h1" style={{ fontSize: "clamp(36px,3.6vw,52px)", lineHeight: 1.05 }}>Mentions légales.</h1>
+          <p className="corps gris" style={{ marginTop: 20, fontSize: 15 }}>Dernière mise à jour : {updated}</p>
+        </div>
+        <div className="prose">
 
         <h2>Éditeur du site</h2>
         <p>
@@ -102,6 +107,7 @@ export default function LegalNoticePage() {
           Le traitement des données transmises par le formulaire de contact est décrit dans notre{" "}
           <Link href="/confidentialite">politique de confidentialité</Link>.
         </p>
+        </div>
       </div>
     </section>
   )

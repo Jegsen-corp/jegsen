@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { Miettes } from "@/components/huile/ui"
 import { pageMeta } from "@/lib/metadata"
 import { legal, site } from "@/lib/site"
 
@@ -14,10 +15,14 @@ const updated = "13 octobre 2026"
 export default function PrivacyPage() {
   const mail = <a href={`mailto:${site.email}`}>{site.email}</a>
   return (
-    <section className="pt-[9.375rem] pb-[3.75rem]">
-      <div className="container-site prose-site">
-        <h1 className="text-[clamp(2.2rem,4.6vw,3.4rem)]">Politique de confidentialité</h1>
-        <p className="text-sm text-ink-3">Dernière mise à jour : {updated}</p>
+    <section className="wrap haut" style={{ paddingBottom: 120 }}>
+      <Miettes items={[{ label: "Politique de confidentialité" }]} />
+      <div className="g-split legal" style={{ marginTop: 64 }}>
+        <div className="legal-tete">
+          <h1 className="h1" style={{ fontSize: "clamp(36px,3.6vw,52px)", lineHeight: 1.05 }}>Politique de confidentialité.</h1>
+          <p className="corps gris" style={{ marginTop: 20, fontSize: 15 }}>Dernière mise à jour : {updated}</p>
+        </div>
+        <div className="prose">
 
         <h2>Responsable du traitement</h2>
         <p>
@@ -76,6 +81,7 @@ export default function PrivacyPage() {
           portabilité. Pour les exercer, écrivez à {mail}. Nous répondons dans un délai d'un mois. Vous pouvez aussi
           introduire une réclamation auprès de la CNIL (<a href="https://www.cnil.fr">cnil.fr</a>).
         </p>
+        </div>
       </div>
     </section>
   )

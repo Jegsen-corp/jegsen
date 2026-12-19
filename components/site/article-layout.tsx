@@ -1,43 +1,17 @@
+import Link from "next/link"
 import type { ReactNode } from "react"
-import { Reveal } from "@/components/motion/reveal"
+import { Appel, LienCta, Miettes } from "@/components/huile/ui"
 import { articleHref, articles, formatDate, getArticle } from "@/lib/content/articles"
 import { pageMeta } from "@/lib/metadata"
 import { site } from "@/lib/site"
-import { CtaBlock, Eyebrow, PageHero, SectionHead } from "./blocks"
 import { JsonLd } from "./json-ld"
-import { ArrowLink } from "./links"
-import { OfferFooter, OfferKicker } from "./offer-card"
-import { SiteCard } from "./site-card"
 
 export function articleMetadata(slug: string) {
   const a = getArticle(slug)
   return pageMeta({ title: a.metaTitle, description: a.description, path: articleHref(slug) })
 }
 
-/** Carte d'article (liste des ressources et « À lire aussi »). */
-export function ArticleCard({ slug, compact }: { slug: string; compact?: boolean }) {
-  const a = getArticle(slug)
-  return (
-    <SiteCard as="article" className="flex min-h-full flex-col">
-      {!compact && (
-        <OfferKicker>
-          {a.category} · {a.readingTime}
-        </OfferKicker>
-      )}
-      <h2 className={compact ? "text-[1.3rem]" : "text-[1.6rem]"}>{a.title}</h2>
-      <p>{a.description}</p>
-      <OfferFooter>
-        <small className="text-[0.8125rem] text-ink-3">
-          {compact ? a.readingTime : `Mis à jour le ${formatDate(a.verified)}`}
-        </small>
-        <ArrowLink href={articleHref(slug)} stretched>
-          Lire
-        </ArrowLink>
-      </OfferFooter>
-    </SiteCard>
-  )
-}
-
+/** Article : colonne de lecture centrée, « En bref » en tête (le bloc .note du contenu). */
 export function ArticleLayout({ slug, children }: { slug: string; children: ReactNode }) {
   const a = getArticle(slug)
   const others = articles.filter((o) => o.slug !== slug)
@@ -57,53 +31,100 @@ export function ArticleLayout({ slug, children }: { slug: string; children: Reac
           publisher: { "@id": `${site.url}/#organisation` },
         }}
       />
-      <PageHero blobs={[1]} className="pb-[1.875rem]" crumbs={[{ label: "Ressources", href: "/ressources" }, { label: a.crumb }]}>
-        <Eyebrow>
-          {a.category} · {a.readingTime} de lecture
-        </Eyebrow>
-        <h1 className="max-w-[22ch] text-[clamp(2rem,4.4vw,3.4rem)]">{a.title}</h1>
-        <p className="text-sm text-ink-3">
-          Publié le <time dateTime={a.published}>{formatDate(a.published)}</time> · dernière vérification des sources
-          le <time dateTime={a.verified}>{formatDate(a.verified)}</time>
-        </p>
-      </PageHero>
-      <article className="section-tight pt-2.5">
-        <div className="container-site">
-          <div className="prose-site">
-            {children}
-            <p className="text-sm! text-ink-3!">
-              Cet article a une vocation informative et ne constitue pas un conseil juridique, fiscal ou comptable.
-            </p>
-          </div>
+      <div className="wrap haut">
+        <Miettes items={[{ label: "Ressources", href: "/ressources" }, { label: a.crumb }]} />
+      </div>
+      <article>
+        <header style={{ maxWidth: 820, margin: "0 auto", padding: "80px var(--marge) 0", textAlign: "center", boxSizing: "content-box" }}>
+          <p className="surtitre">
+            {a.category} · {a.readingTime} de lecture
+          </p>
+          <h1 className="h1" style={{ marginTop: 22, fontSize: "clamp(34px,4vw,58px)", lineHeight: 1.06 }}>
+            {a.title}
+          </h1>
+          <p className="gris" style={{ margin: "26px 0 0", fontSize: 15 }}>
+            Publié le <time dateTime={a.published}>{formatDate(a.published)}</time> · sources vérifiées le <time dateTime={a.verified}>{formatDate(a.verified)}</time>
+          </p>
+        </header>
+        <div className="prose article" style={{ maxWidth: 760, margin: "0 auto", padding: "64px var(--marge) 0", boxSizing: "content-box" }}>
+          {children}
+          <p style={{ fontSize: 14, color: "var(--gris-fonce)", marginTop: 40 }}>
+            Cet article a une vocation informative et ne constitue pas un conseil juridique, fiscal ou comptable.
+          </p>
         </div>
       </article>
-      <section className="section-tight">
-        <div className="container-site">
-          <SectionHead eyebrow="À lire aussi" />
-          <div className="grid gap-[1.125rem] sm:grid-cols-2">
-            {others.map((o) => (
-              <ArticleCard key={o.slug} slug={o.slug} compact />
-            ))}
-          </div>
+      <section className="wrap sec">
+        <h2 className="h2 petit">À lire aussi.</h2>
+        <div className="g-2" style={{ marginTop: 28, gap: 48 }}>
+          {others.map((o) => (
+            <Link key={o.slug} href={articleHref(o.slug)} className="filet" style={{ display: "block", paddingTop: 24 }}>
+              <span className="surtitre">
+                {o.category} · {o.readingTime}
+              </span>
+              <span style={{ display: "block", marginTop: 10, fontFamily: "var(--ft)", fontSize: 22, fontWeight: 500, letterSpacing: "-0.015em", lineHeight: 1.2 }}>
+                {o.title}
+              </span>
+            </Link>
+          ))}
         </div>
       </section>
-      <CtaBlock />
+      <Appel />
     </>
   )
 }
 
-export function ResourcesIntro() {
+/** Liste des ressources : un article à la une, puis deux colonnes. */
+export function RessourcesListe() {
+  const [une, ...reste] = articles
+  const meta = (x: typeof une) => (
+    <p className="gris" style={{ margin: "18px 0 0", fontSize: 14 }}>
+      {x.readingTime} de lecture · mis à jour le {formatDate(x.verified)}
+    </p>
+  )
   return (
     <>
-      <Reveal>
-        <Eyebrow>Ressources</Eyebrow>
-      </Reveal>
-      <Reveal as="h1" className="max-w-[18ch] text-[clamp(2.4rem,5.4vw,4.4rem)]">
-        Comprendre avant d'automatiser.
-      </Reveal>
-      <Reveal as="p" className="lead">
-        Des articles courts, sourcés et datés sur l'IA en entreprise.
-      </Reveal>
+      <section className="wrap haut">
+        <Miettes items={[{ label: "Ressources" }]} />
+        <div className="g-split inverse-res" style={{ marginTop: 64, alignItems: "end" }}>
+          <h1 className="h1" style={{ maxWidth: "11ch" }}>
+            <span className="surtitre" style={{ display: "block", marginBottom: 22, fontFamily: "var(--fi)" }}>
+              Ressources sur l'IA en entreprise
+            </span>
+            Comprendre avant d'automatiser.
+          </h1>
+          <p className="corps" style={{ paddingBottom: 12, fontSize: 18 }}>Des articles courts, sourcés et datés sur l'IA en entreprise.</p>
+        </div>
+      </section>
+      <section className="wrap" style={{ paddingTop: 96 }}>
+        <div className="g-split inverse-res une" style={{ alignItems: "end", padding: "48px 0 56px", borderTop: "1px solid var(--filet-fort)" }}>
+          <div>
+            <p className="surtitre">À la une · {une.category}</p>
+            <h2 className="h1" style={{ marginTop: 22, fontSize: "clamp(32px,4.2vw,60px)", lineHeight: 1.02, maxWidth: "17ch" }}>
+              <Link href={articleHref(une.slug)}>{une.title}</Link>
+            </h2>
+          </div>
+          <div>
+            <p className="corps" style={{ fontSize: 18 }}>{une.description}</p>
+            {meta(une)}
+            <LienCta href={articleHref(une.slug)} style={{ marginTop: 26 }}>
+              Lire l'article<span className="sr"> : {une.title}</span>
+            </LienCta>
+          </div>
+        </div>
+        <div className="g-2 liste-res" style={{ gap: 0, borderTop: "1px solid var(--filet)", borderBottom: "1px solid var(--filet)" }}>
+          {reste.map((a) => (
+            <div key={a.slug}>
+              <p className="surtitre">{a.category}</p>
+              <h2 style={{ margin: "16px 0 0", fontFamily: "var(--ft)", fontSize: "clamp(24px,2.2vw,32px)", fontWeight: 500, letterSpacing: "-0.025em", lineHeight: 1.12, maxWidth: "20ch" }}>
+                <Link href={articleHref(a.slug)}>{a.title}</Link>
+              </h2>
+              <p className="corps" style={{ marginTop: 16, fontSize: 16.5, maxWidth: "46ch" }}>{a.description}</p>
+              {meta(a)}
+            </div>
+          ))}
+        </div>
+      </section>
+      <Appel />
     </>
   )
 }

@@ -1,11 +1,7 @@
 import type { Metadata } from "next"
 import { Suspense } from "react"
 import { ContactFormFields } from "@/components/contact/contact-form"
-import { Reveal } from "@/components/motion/reveal"
-import { Checklist, Crumbs, Eyebrow } from "@/components/site/blocks"
-import { HeroBackdrop } from "@/components/motion/ambient"
-import { ArrowIcon } from "@/components/site/icon"
-import { SiteCard } from "@/components/site/site-card"
+import { Miettes } from "@/components/huile/ui"
 import { pageMeta } from "@/lib/metadata"
 import { site } from "@/lib/site"
 
@@ -16,54 +12,43 @@ export const metadata: Metadata = pageMeta({
   path: "/contact",
 })
 
+const assurances = ["Réponse sous deux jours ouvrés", "Échange sans engagement", "Basés à Nantes, interventions partout en France"]
+
 export default function ContactPage() {
   return (
-    <section className="relative isolate overflow-hidden pt-[9.375rem] pb-[3.75rem]">
-      <HeroBackdrop blobs={[1, 3]} />
-      <div className="container-site grid gap-[clamp(2rem,6vw,5rem)] md:grid-cols-2">
-        <div>
-          <Crumbs items={[{ label: "Contact" }]} />
-          <Reveal>
-            <Eyebrow>Contact</Eyebrow>
-          </Reveal>
-          <Reveal as="h1" className="max-w-[18ch] text-[clamp(2.4rem,5.4vw,4.4rem)]">
-            Parlons de vos processus.
-          </Reveal>
-          <Reveal as="p" className="lead">
-            Décrivez-nous en quelques lignes la tâche qui mobilise le plus vos équipes. Nous vous proposons un premier
-            échange de 30 minutes pour évaluer si l'automatisation en vaut la peine.
-          </Reveal>
-          <Reveal className="mt-7">
-            <Checklist
-              items={[
-                "Réponse sous deux jours ouvrés",
-                "Échange sans engagement",
-                "Basé à Nantes, interventions partout en France",
-              ]}
-            />
-          </Reveal>
-          <Reveal className="mt-8 grid gap-2.5">
-            <a
-              href={`mailto:${site.email}`}
-              className="group inline-flex items-center gap-2 text-[0.9375rem] font-semibold text-ink hover:[&_svg]:translate-x-1"
-            >
-              <ArrowIcon /> {site.email}
-            </a>
-            <a
-              href={site.linkedin}
-              target="_blank"
-              rel="noopener"
-              className="group inline-flex items-center gap-2 text-[0.9375rem] font-semibold text-ink hover:[&_svg]:translate-x-1"
-            >
-              <ArrowIcon /> Jegsen sur LinkedIn
-            </a>
-          </Reveal>
+    <section className="haut contact" style={{ position: "relative", paddingBottom: 150 }}>
+      <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "url(/huile/ciel.webp) 60% 20% / cover no-repeat" }} />
+      <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,rgba(11,13,18,.12) 0%,rgba(11,13,18,.5) 50%,#0b0d12 100%)" }} />
+      <div className="wrap" style={{ position: "relative" }}>
+        <Miettes items={[{ label: "Contact" }]} />
+        <div className="g-split heros-contact" style={{ marginTop: 56 }}>
+          <div>
+            <h1 className="h1" style={{ fontSize: "clamp(44px,6.4vw,92px)", maxWidth: "9ch" }}>
+              Parlons de vos processus.
+            </h1>
+            <p className="lead" style={{ marginTop: 32, maxWidth: "30ch" }}>
+              Décrivez-nous en quelques lignes la tâche qui mobilise le plus vos équipes. Nous vous proposons un premier échange de 30 minutes pour évaluer si l'automatisation en vaut la peine.
+            </p>
+            <div className="lignes" style={{ marginTop: 44 }}>
+              {assurances.map((a) => (
+                <p key={a} style={{ padding: "15px 0", fontSize: 17 }}>
+                  {a}
+                </p>
+              ))}
+            </div>
+            <p style={{ margin: "30px 0 0", display: "grid", gap: 10, fontSize: 17, fontWeight: 600 }}>
+              <a href={`mailto:${site.email}`}>→ {site.email}</a>
+              <a href={site.linkedin} target="_blank" rel="noopener">
+                → Jegsen sur LinkedIn
+              </a>
+            </p>
+          </div>
+          <div className="formulaire">
+            <Suspense fallback={<div style={{ minHeight: 640 }} />}>
+              <ContactFormFields />
+            </Suspense>
+          </div>
         </div>
-        <SiteCard still className="self-start">
-          <Suspense fallback={<div className="min-h-[40rem]" />}>
-            <ContactFormFields />
-          </Suspense>
-        </SiteCard>
       </div>
     </section>
   )

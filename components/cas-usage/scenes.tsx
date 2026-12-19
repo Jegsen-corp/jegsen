@@ -11,7 +11,8 @@ import { EASE } from "@/components/motion/reveal"
  * Les scènes bouclent doucement. Avec « réduire les animations », elles sont fixes.
  */
 
-const C = { ink: "#0b0d12", ink2: "#464c58", ink3: "#686e7a", line: "#0b0d1c1f", lineSoft: "#0b0d1210", surface: "#ffffff", bg2: "#f1f1ee", brand: "#3355ff", brandLight: "#9fb1ff", brandSoft: "#e8ecff", time: "#0fa58c", timeSoft: "#e2f5f1", amber: "#f59f0b" }
+// Palette sombre (direction « Huile ») : surfaces bleu nuit, traits clairs, bleu et vert de la charte.
+const C = { ink: "#232a40", text: "#efeef8", heading: "#c9cbe0", ink2: "#c9cbe0", ink3: "#9a9eb2", line: "#efeef826", lineSoft: "#efeef80f", surface: "#171b27", bg2: "#1e2331", brand: "#3355ff", brandText: "#9db0ff", brandLight: "#9db0ff", brandSoft: "#1c2550", time: "#38d6b8", timeSoft: "#0f2d28", amber: "#f5b54a" }
 const FONT = "var(--font-sans)"
 
 type SceneProps = { still: boolean }
@@ -33,8 +34,8 @@ function Scene({ label, children, dark = false }: { label: string; children: (p:
       <defs>
         {/* Zone du filtre en unités du dessin : en pourcentage de chaque forme, l'ombre des petites formes était coupée net. */}
         <filter id="cs-shadow" filterUnits="userSpaceOnUse" x="-60" y="-60" width="440" height="320" colorInterpolationFilters="sRGB">
-          <feDropShadow dx="0" dy="1" stdDeviation="0.6" floodColor="#0b0d12" floodOpacity="0.07" />
-          <feDropShadow dx="0" dy="10" stdDeviation="10" floodColor="#1d2a66" floodOpacity={dark ? 0.3 : 0.09} />
+          <feDropShadow dx="0" dy="1" stdDeviation="0.6" floodColor="#000000" floodOpacity="0.3" />
+          <feDropShadow dx="0" dy="10" stdDeviation="10" floodColor="#000000" floodOpacity={dark ? 0.45 : 0.4} />
         </filter>
       </defs>
       {children({ still })}
@@ -124,7 +125,7 @@ export function InvoicesScene() {
             <Sheet x={30} y={60} rotate={-8} tone="soft" lines={[0.7, 0.5, 0.6]} />
             <Sheet x={44} y={56} rotate={-3} tone="soft" lines={[0.6, 0.7, 0.5]} />
             <Sheet x={58} y={52} lines={[0.75, 0.55, 0.65, 0.4]} />
-            <text x={90} y={122} fontSize={13} fontWeight={700} fill={C.brand}>
+            <text x={90} y={122} fontSize={13} fontWeight={700} fill={C.brandText}>
               €
             </text>
           </motion.g>
@@ -148,7 +149,7 @@ export function DeliveryScene() {
           {/* Le téléphone et sa photo de bon, un peu de travers */}
           <motion.g variants={rise(10, 0)}>
             <rect x={44} y={42} width={72} height={124} rx={14} fill={C.ink} filter="url(#cs-shadow)" />
-            <rect x={49} y={50} width={62} height={108} rx={9} fill="#2a2f3d" />
+            <rect x={49} y={50} width={62} height={108} rx={9} fill="#c9cbe0" />
             <g transform="rotate(-6 80 100)">
               <rect x={56} y={62} width={48} height={66} rx={3} fill={C.surface} />
               {[0, 1, 2, 3].map((i) => (
@@ -243,11 +244,11 @@ export function MinutesScene() {
           <Pass x1={132} x2={192} y={100} still={still} />
           <motion.g variants={rise(10, 0.5)}>
             <rect x={196} y={42} width={104} height={120} rx={8} fill={C.surface} stroke={C.line} filter="url(#cs-shadow)" />
-            <rect x={206} y={54} width={60} height={5} rx={2.5} fill={C.ink} opacity={0.8} />
+            <rect x={206} y={54} width={60} height={5} rx={2.5} fill={C.heading} opacity={0.8} />
             <rect x={206} y={64} width={40} height={3.5} rx={1.75} fill={C.lineSoft} />
             {["Décisions", "Actions"].map((t, k) => (
               <motion.g key={t} variants={fade(0.9 + k * 0.4, 0.4)}>
-                <text x={206} y={86 + k * 36} fontSize={8.5} fontWeight={700} fill={C.brand} letterSpacing="0.04em">
+                <text x={206} y={86 + k * 36} fontSize={8.5} fontWeight={700} fill={C.brandText} letterSpacing="0.04em">
                   {t.toUpperCase()}
                 </text>
                 {[0, 1].map((r) => (
@@ -344,7 +345,7 @@ export function TenderScene() {
               <rect x={0} y={0} width={34} height={30} rx={6} fill={C.surface} stroke={C.line} filter="url(#cs-shadow)" />
               <rect x={0} y={0} width={34} height={9} rx={6} fill={C.amber} />
               <rect x={0} y={5} width={34} height={4} fill={C.amber} />
-              <text x={17} y={24} textAnchor="middle" fontSize={11} fontWeight={700} fill={C.ink}>
+              <text x={17} y={24} textAnchor="middle" fontSize={11} fontWeight={700} fill={C.text}>
                 12
               </text>
             </g>
@@ -353,7 +354,7 @@ export function TenderScene() {
           {/* La grille des exigences, puis le mémoire */}
           <motion.g variants={rise(10, 0.5)}>
             <rect x={198} y={44} width={104} height={118} rx={8} fill={C.surface} stroke={C.line} filter="url(#cs-shadow)" />
-            <rect x={208} y={54} width={52} height={5} rx={2.5} fill={C.ink} opacity={0.8} />
+            <rect x={208} y={54} width={52} height={5} rx={2.5} fill={C.heading} opacity={0.8} />
             {rows.map((w, i) => (
               <g key={i}>
                 <rect x={208} y={68 + i * 17} width={9} height={9} rx={2.5} fill="none" stroke={C.brandLight} strokeWidth={1.2} />
@@ -457,7 +458,7 @@ export function BrainScene() {
             {[0, 1].map((k) => (
               <motion.g key={k} variants={fade(1.3 + k * 0.2, 0.3)}>
                 <rect x={224 + k * 30} y={108} width={26} height={8} rx={4} fill={C.brandSoft} />
-                <text x={237 + k * 30} y={114} textAnchor="middle" fontSize={6.5} fontWeight={600} fill={C.brand}>
+                <text x={237 + k * 30} y={114} textAnchor="middle" fontSize={6.5} fontWeight={600} fill={C.brandText}>
                   source {k + 1}
                 </text>
               </motion.g>

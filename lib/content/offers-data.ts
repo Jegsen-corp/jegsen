@@ -68,10 +68,10 @@ const offerSources: OfferSource[] = [
     slug: "diagnostic-rentabilite-ia",
     metaTitle: "Diagnostic IA pour PME et ETI, ROI chiffré | Jegsen",
     metaDescription: "Diagnostic IA en une semaine, forfait de 1 500 € HT : 2 cas d'usage chiffrés, hypothèses de ROI, risques et prochaines étapes. PME et ETI, partout en France.",
-    kicker: "Pour commencer",
+    kicker: "Audit IA pour PME et ETI",
     title: "Diagnostic de rentabilité IA",
     crumb: "Diagnostic IA",
-    lead: "En une semaine, nous identifions où l'IA rapporte vraiment dans votre entreprise, et où elle ne rapporte pas.",
+    lead: "En une semaine, où l'IA rapporte chez vous. Et où elle ne rapporte pas.",
     duration: "1 semaine",
     pricing: {
       kind: "forfait",
@@ -90,19 +90,19 @@ const offerSources: OfferSource[] = [
     steps: [
       {
         title: "Cartographie",
-        text: "Une journée avec les équipes concernées : entretiens, observation de deux processus, outils et flux de documents.",
+        text: "Une journée avec vos équipes, sur deux processus.",
       },
       {
         title: "Mesure",
-        text: "Volumes, temps passés, coûts, taux d'erreur et délais : nous partons de vos chiffres, pas de moyennes de marché.",
+        text: "Vos volumes, vos temps, vos coûts. Pas des moyennes de marché.",
       },
       {
         title: "Sélection",
-        text: "Deux cas d'usage retenus, chacun avec un gain estimé, un coût de mise en œuvre et un niveau de risque.",
+        text: "Deux cas d'usage, chacun avec son gain, son coût et son risque.",
       },
       {
         title: "Feuille de route",
-        text: "Priorisation par rentabilité et faisabilité, hypothèses explicites, prochaines étapes concrètes, présentées en une heure à la direction.",
+        text: "Priorisée par rentabilité, présentée en une heure à la direction.",
       },
     ],
     deliverables: [
@@ -133,10 +133,10 @@ const offerSources: OfferSource[] = [
     slug: "sprint-integration-ia",
     metaTitle: "Intégration IA et automatisation des processus | Jegsen",
     metaDescription: "Un processus automatisé par l'IA mis en production en 2 à 6 semaines : documents, e-mails, comptes rendus, demandes. Intégré à votre SI, gains mesurés.",
-    kicker: "Automatisez un processus",
+    kicker: "Automatisation IA des processus",
     title: "Sprint d'intégration IA",
     crumb: "Intégration IA",
-    lead: "Nous prenons un processus précis et nous le mettons en production, branché sur vos outils, avec des gains mesurés.",
+    lead: "Un processus précis, mis en production dans vos outils. Des gains mesurés.",
     duration: "2 à 6 semaines",
     pricing: {
       kind: "from",
@@ -220,19 +220,19 @@ const offerSources: OfferSource[] = [
     steps: [
       {
         title: "Cadrage",
-        text: "Périmètre, données, indicateurs de référence (temps, erreurs, délais) mesurés avant toute automatisation.",
+        text: "Indicateurs de référence mesurés avant toute automatisation.",
       },
       {
         title: "Construction",
-        text: "Workflow branché sur vos outils existants : messagerie, GED, ERP, CRM, logiciels métiers.",
+        text: "Branché sur vos outils : messagerie, GED, ERP, CRM.",
       },
       {
         title: "Tests & sécurisation",
-        text: "Jeux de tests sur vos vrais documents, gestion des exceptions, droits d'accès et journalisation.",
+        text: "Sur vos vrais documents, exceptions et accès compris.",
       },
       {
         title: "Mise en production & mesure",
-        text: "Déploiement, documentation, transfert aux équipes, puis comparaison des indicateurs avant / après.",
+        text: "Déploiement, transfert aux équipes, gains avant et après.",
       },
     ],
     deliverables: [
@@ -266,10 +266,10 @@ const offerSources: OfferSource[] = [
     slug: "programme-formation-ia",
     metaTitle: "Formation IA en entreprise et adoption | Jegsen",
     metaDescription: "Formation IA en 2 jours : 950 € HT par participant, ou 3 500 € HT pour votre équipe. Charte d'utilisation, ateliers par métier, bilan des gains.",
-    kicker: "Formez vos équipes",
+    kicker: "Formation IA en entreprise",
     title: "Programme IA et adoption",
     crumb: "Formation IA",
-    lead: "Un outil que personne n'utilise ne rapporte rien. Nous formons vos équipes et encadrons les usages pour que les gains se matérialisent.",
+    lead: "Un outil que personne n'utilise ne rapporte rien. Vos équipes, formées sur leurs propres tâches.",
     duration: "2 jours",
     pricing: {
       kind: "training",
@@ -292,19 +292,19 @@ const offerSources: OfferSource[] = [
     steps: [
       {
         title: "État des lieux",
-        text: "Usages actuels, niveaux de maîtrise, outils autorisés ou non, risques identifiés.",
+        text: "Usages, niveaux de maîtrise, risques.",
       },
       {
         title: "Règles d'utilisation",
-        text: "Charte d'usage claire : données autorisées, outils validés, vérification des résultats, responsabilités.",
+        text: "Une charte claire : données, outils, vérification.",
       },
       {
         title: "Ateliers par métier",
-        text: "Comptabilité, commerce, RH, exploitation… chaque équipe travaille sur ses propres tâches.",
+        text: "Chaque équipe travaille sur ses propres tâches.",
       },
       {
         title: "Accompagnement & bilan",
-        text: "Suivi de l'adoption, réponses aux questions, indicateurs d'usage et bilan des gains.",
+        text: "Suivi de l'adoption et bilan des gains.",
       },
     ],
     deliverables: [
@@ -352,10 +352,10 @@ const offerSources: OfferSource[] = [
     slug: "maintenance-suivi-ia",
     metaTitle: "Maintenance et suivi des automatisations IA (MCO) | Jegsen",
     metaDescription: "Maintenance de vos workflows IA : supervision, correctifs, mises à jour, suivi des gains et, en Premium, les progrès de l'IA tous les six mois. Dès 290 € HT par mois.",
-    kicker: "Après la mise en production",
+    kicker: "Maintenance des automatisations IA",
     title: "Maintenance et suivi",
     crumb: "Maintenance IA",
-    lead: "Une automatisation doit rester fiable dans la durée. Nous surveillons vos workflows, corrigeons ce qui casse et suivons les gains, mois après mois.",
+    lead: "Vos workflows surveillés, corrigés, mis à jour. Les gains suivis, mois après mois.",
     duration: "Abonnement mensuel",
     factDuration: "Abonnement mensuel, engagement 6 ou 12 mois",
     pricing: {
@@ -407,23 +407,23 @@ const offerSources: OfferSource[] = [
     steps: [
       {
         title: "Mise sous supervision",
-        text: "Dès la mise en production : indicateurs, alertes et journal des exceptions pour chaque workflow.",
+        text: "Indicateurs, alertes et journal des exceptions.",
       },
       {
         title: "Surveillance",
-        text: "Erreurs, lenteurs et qualité des résultats suivies en continu. Une anomalie déclenche une alerte.",
+        text: "Une anomalie déclenche une alerte.",
       },
       {
         title: "Correction et mises à jour",
-        text: "Anomalies corrigées, connecteurs adaptés quand vos logiciels changent, modèles d'IA mis à jour quand une version évolue. Avec le palier Premium, vos demandes passent en priorité.",
+        text: "Connecteurs et modèles d'IA suivent vos outils.",
       },
       {
         title: "Suivi des gains",
-        text: "Chaque trimestre, un point fait le bilan des gains, comparés aux indicateurs d'avant l'automatisation, et décide des ajustements.",
+        text: "Un bilan chaque trimestre, comparé à l'avant.",
       },
       {
         title: "Maintien en condition d'innovation",
-        text: "Avec le palier Premium, tous les six mois, nous testons les avancées de l'IA sur votre workflow : nouveaux modèles, nouvelles fonctions. Celles qui améliorent la qualité ou réduisent les coûts sont mises en place.",
+        text: "Les avancées de l'IA testées tous les six mois.",
       },
     ],
     deliverables: [

@@ -19,14 +19,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/mentions-legales",
     "/confidentialite",
   ]
-  // Date de dernière modification réelle du contenu de chaque page (et non la date du build).
-  const updated: Record<string, string> = {
-    "/": "2026-10-20",
-    "/automatisation-ia-nantes": "2026-10-20",
-    "/intelligence-artificielle-nantes": "2026-10-20",
-  }
+  // Date de dernière modification réelle du contenu (et non la date du build) : refonte du 19 décembre 2026
+  // pour les pages du site, date de vérification des sources pour les articles.
+  const refonte = "2026-12-19"
+  const modifie = (path: string) => articles.find((a) => articleHref(a.slug) === path)?.verified ?? refonte
   return paths.map((path) => ({
     url: `${site.url}${path === "/" ? "/" : path}`,
-    lastModified: updated[path] ?? "2026-10-13",
+    lastModified: modifie(path),
   }))
 }

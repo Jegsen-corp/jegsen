@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next"
 import localFont from "next/font/local"
 import { MotionProvider } from "@/components/motion/motion-provider"
-import { Header } from "@/components/site/header"
-import { Footer } from "@/components/site/footer"
+import { Header } from "@/components/huile/header"
+import { Footer } from "@/components/huile/footer"
+import { RevelationsRepli } from "@/components/huile/ciel-vivant"
 import { JsonLd, organizationLd } from "@/components/site/json-ld"
 import { site } from "@/lib/site"
 import "./globals.css"
@@ -44,24 +45,22 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#f8f8f6",
-  colorScheme: "light",
+  themeColor: "#0b0d12",
+  colorScheme: "dark",
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="fr" className={`${inter.variable} ${interTight.variable}`}>
       <body>
-        <a
-          href="#contenu"
-          className="absolute -top-15 left-3 z-[100] rounded-[0.625rem] bg-ink px-4 py-2.5 text-bg focus:top-3"
-        >
+        <a href="#contenu" className="lien-evite">
           Aller au contenu
         </a>
         <JsonLd data={organizationLd} />
         <MotionProvider>
           <Header />
           <main id="contenu">{children}</main>
+          <RevelationsRepli />
           <Footer />
         </MotionProvider>
       </body>

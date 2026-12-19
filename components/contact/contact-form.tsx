@@ -3,8 +3,6 @@
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 import { useState, type FormEvent, type ReactNode } from "react"
-import { MascotSend } from "@/components/contact/mascot-send"
-import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -34,7 +32,7 @@ const sizes = [
 ]
 
 const fieldClass =
-  "h-auto min-w-0 w-full rounded-[0.875rem] border-line-strong bg-surface px-[0.9375rem] py-[0.8125rem] text-base! text-ink shadow-none transition-[border-color,box-shadow] focus-visible:border-brand focus-visible:ring-4 focus-visible:ring-brand-soft"
+  "h-auto min-w-0 w-full rounded-none border-line-strong bg-surface px-[0.9375rem] py-[0.8125rem] text-base! text-ink shadow-none transition-[border-color,box-shadow] focus-visible:border-brand focus-visible:ring-4 focus-visible:ring-brand-soft"
 
 function Field({ id, label, children, className }: { id: string; label: string; children: ReactNode; className?: string }) {
   return (
@@ -64,7 +62,7 @@ export function ContactFormFields() {
   const [consent, setConsent] = useState(false)
   const [status, setStatus] = useState("")
   const [sending, setSending] = useState(false)
-  const [sentAt, setSentAt] = useState(0) // dernier envoi réussi : la mésange s'envole avec le message
+  const [sentAt, setSentAt] = useState(0) // dernier envoi réussi
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -145,7 +143,7 @@ export function ContactFormFields() {
             <SelectTrigger id="subject" aria-required="true" className={cn(fieldClass, "data-[size=default]:h-auto [&_[data-slot=select-value]]:block! [&_[data-slot=select-value]]:truncate data-[placeholder]:text-ink-3")}>
               <SelectValue placeholder="Choisir…" />
             </SelectTrigger>
-            <SelectContent position="popper" className="rounded-[0.875rem]">
+            <SelectContent position="popper" className="rounded-none">
               {subjects.map((s) => (
                 <SelectItem key={s.value} value={s.value}>
                   {s.label}
@@ -159,7 +157,7 @@ export function ContactFormFields() {
             <SelectTrigger id="size" aria-required="true" className={cn(fieldClass, "data-[size=default]:h-auto [&_[data-slot=select-value]]:block! [&_[data-slot=select-value]]:truncate data-[placeholder]:text-ink-3")}>
               <SelectValue placeholder="Choisir…" />
             </SelectTrigger>
-            <SelectContent position="popper" className="rounded-[0.875rem]">
+            <SelectContent position="popper" className="rounded-none">
               {sizes.map((s) => (
                 <SelectItem key={s.value} value={s.value}>
                   {s.label}
@@ -206,13 +204,9 @@ export function ContactFormFields() {
         </label>
       </div>
       <div className="flex flex-wrap items-center gap-3">
-        <Button type="submit" variant="ink" size="xl" disabled={sending} className="group">
-          Envoyer
-          <span aria-hidden="true" className="transition-transform duration-350 ease-brand group-hover:translate-x-1">
-            →
-          </span>
-        </Button>
-        {sentAt > 0 && <MascotSend key={sentAt} />}
+        <button type="submit" disabled={sending} className="peint" data-envoye={sentAt > 0 || undefined}>
+          {sending ? "Envoi…" : "Envoyer"} <i aria-hidden="true" />
+        </button>
       </div>
       <p role="status" className="m-0 min-h-[1.4em] text-[0.9375rem] text-ink-2">
         {status}
