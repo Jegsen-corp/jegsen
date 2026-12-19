@@ -1812,3 +1812,19 @@ a {
   text-align: center;
   text-wrap: balance;
 }
+
+/* pages d'offres : le même souffle que l'accueil entre les blocs */
+.offre .sec {
+  padding-top: clamp(120px, 15.3vw, 220px);
+}
+.offre > .appel:last-child {
+  padding-top: clamp(150px, 15.3vw, 220px);
+}
+.offre .formules {
+  text-align: center;
+}
+@media (max-width: 600px) {
+  .h2.centre {
+    text-align: left;
+  }
+}

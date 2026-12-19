@@ -24,7 +24,7 @@ const APPORTS = [
 export function OffreDiagnostic({ o }: { o: OfferDetail }) {
   const cta = { href: contact(o.slug), label: o.ctaLabel ?? "Réserver un diagnostic" }
   return (
-    <>
+    <div className="offre">
       <HerosOffre
         crumb="Diagnostic"
         surtitre={o.kicker}
@@ -100,7 +100,7 @@ export function OffreDiagnostic({ o }: { o: OfferDetail }) {
         <Faq titre="Avant de vous lancer." items={o.faq} />
       </div>
       <Appel bouton={cta.label} href={cta.href} />
-    </>
+    </div>
   )
 }
 
@@ -157,25 +157,19 @@ function Crete({ steps }: { steps: OfferDetail["steps"] }) {
 }
 
 export function OffreIntegration({ o }: { o: OfferDetail }) {
-  const prix = (
-    <p style={{ margin: "28px 0 0", fontSize: 15, color: "var(--gris)" }}>
-      Au-delà d'un processus simple, le prix dépend des outils, des volumes et des contrôles.
-    </p>
-  )
   return (
-    <>
-      <HerosOffre crumb="Intégration" surtitre={o.kicker} titre="Sprint d'intégration IA." lead={o.lead}
-        cta={{ href: contact(o.slug), label: "Parler d'un processus" }} lien={{ href: "#deroule", label: "Voir le déroulé" }} />
-      <Chiffres
-        cols={[
-          { label: "Prix", dessus: "dès", valeur: `2${NB}900`, unite: "€", detail: "HT, prix ferme." },
-          { label: "Durée", valeur: <>2{a}6</>, detail: "semaines." },
-          { label: "Livrable", valeur: "1", detail: "workflow en production." },
-        ]}
-      />
+    <div className="offre">
+      <HerosOffre crumb="Intégration" surtitre={o.kicker} titre="Sprint d'intégration IA." lead={o.lead} centre
+        cta={{ href: contact(o.slug), label: "Parler d'un processus" }} lien={{ href: "#deroule", label: "Voir le déroulé" }}
+        reperes={<>2 à 6{"\u00a0"}semaines · dès 2{NB}900{"\u00a0"}€ HT</>} />
+      <Manifeste l1="Ce que nous" l2="automatisons." items={(o.examples ?? []).map((e) => e.title)}>
+        <LienCta href="/cas-usage" style={{ marginTop: 30 }}>
+          Voir les cas d'usage
+        </LienCta>
+      </Manifeste>
       <section className="sec" id="deroule">
         <div className="wrap">
-          <h2 className="h2">Du cadrage à la mesure.</h2>
+          <h2 className="h2 centre">Du cadrage à la mesure.</h2>
         </div>
         <Crete steps={o.steps} />
         <div className="wrap">
@@ -189,17 +183,18 @@ export function OffreIntegration({ o }: { o: OfferDetail }) {
           </ol>
         </div>
       </section>
-      <Manifeste l1="Ce que nous" l2="automatisons." items={(o.examples ?? []).map((e) => e.title)}>
-        <LienCta href="/cas-usage" style={{ marginTop: 30 }}>
-          Voir les cas d'usage
-        </LienCta>
-      </Manifeste>
-      <Manifeste l1="Ce que" l2="vous obtenez." items={o.deliverables}>
-        {prix}
-      </Manifeste>
+      <Manifeste l1="Ce que" l2="vous obtenez." items={o.deliverables} />
+      <Chiffres
+        note="Prix publics, hors taxes. Au-delà d'un processus simple, le prix dépend des outils, des volumes et des contrôles."
+        cols={[
+          { label: "Prix", dessus: "dès", valeur: `2${NB}900`, unite: "€", detail: "HT, prix ferme." },
+          { label: "Durée", valeur: <>2{a}6</>, detail: "semaines." },
+          { label: "Livrable", valeur: "1", detail: "workflow en production." },
+        ]}
+      />
       <Faq titre="Avant de vous lancer." items={o.faq} />
       <Appel bouton="Parler d'un processus" href={contact(o.slug)} />
-    </>
+    </div>
   )
 }
 
@@ -212,7 +207,7 @@ function GrandPrix({ montant, legende, bleu }: { montant: string; legende: React
         className="grand-prix"
         style={{
           margin: 0,
-          fontSize: fluide(190, 96),
+          fontSize: fluide(132, 84),
           ...(bleu ? { background: "linear-gradient(180deg,#c9d3ff 20%,#7f95ff 100%)", WebkitBackgroundClip: "text", backgroundClip: "text" } : {}),
         }}
       >
@@ -227,23 +222,24 @@ function GrandPrix({ montant, legende, bleu }: { montant: string; legende: React
 export function OffreFormation({ o }: { o: OfferDetail }) {
   const p = o.pricing.kind === "training" ? o.pricing : null
   return (
-    <>
-      <HerosOffre crumb="Formation" surtitre={o.kicker} titre="Programme IA et adoption." lead={o.lead}
-        cta={{ href: contact(o.slug), label: "Former vos équipes" }} lien={{ href: "#programme", label: "Voir le programme" }} />
+    <div className="offre">
+      <HerosOffre crumb="Formation" surtitre={o.kicker} titre="Programme IA et adoption." lead={o.lead} centre
+        cta={{ href: contact(o.slug), label: "Former vos équipes" }} lien={{ href: "#programme", label: "Voir le programme" }}
+        reperes={<>2 jours · dès 950{"\u00a0"}€ HT par participant</>} />
+      <Manifeste l1="Ce qui" l2="reste après." items={o.deliverables} />
+      <Manifeste l1="Pour qui." items={o.forWho} />
+      <Colonnes id="programme" titre="Le programme." steps={o.steps} centre />
       <section className="wrap sec">
-        <h2 className="h2">Deux formules, deux jours.</h2>
-        <div className="g-2" style={{ marginTop: 56 }}>
+        <h2 className="h2 centre">Deux formules, deux jours.</h2>
+        <div className="g-2 formules" style={{ marginTop: 72 }}>
           <GrandPrix montant="950" legende={<>HT par participant, en session ouverte. Maintenue dès {p?.minPeople ?? 4}{"\u00a0"}inscrits.</>} />
           <GrandPrix montant={`3${NB}500`} bleu legende={<>HT pour votre équipe, dans vos locaux. De {p?.teamMin ?? 3} à {p?.teamMax ?? 10}{"\u00a0"}personnes.</>} />
         </div>
-        <p className="gris" style={{ margin: "40px 0 0", fontSize: 14, textAlign: "right" }}>Prix publics, hors taxes.</p>
+        <p className="gris" style={{ margin: "48px 0 0", fontSize: 14, textAlign: "center" }}>Prix publics, hors taxes.</p>
       </section>
-      <Manifeste l1="Pour qui." items={o.forWho} />
-      <Colonnes id="programme" titre="Le programme." steps={o.steps} />
-      <Manifeste l1="Ce qui" l2="reste après." items={o.deliverables} />
       <Faq titre="Avant de vous lancer." items={o.faq} />
       <Appel bouton="Former vos équipes" href={contact(o.slug)} />
-    </>
+    </div>
   )
 }
 
@@ -286,7 +282,7 @@ export function OffreMaintenance({ o }: { o: OfferDetail }) {
   const tiers = o.tiers ?? []
   const n = o.steps.length
   return (
-    <>
+    <div className="offre">
       <section className="wrap haut" style={{ position: "relative" }}>
         <div className="g-split heros-cycle">
           <div>
@@ -296,6 +292,7 @@ export function OffreMaintenance({ o }: { o: OfferDetail }) {
             <div style={{ marginTop: 36 }}>
               <p className="lead" style={{ color: "var(--texte)", maxWidth: 460, textWrap: "balance" }}>{o.lead}</p>
               <Boutons cta={{ href: contact(o.slug), label: o.ctaLabel ?? "Parler de la maintenance" }} lien={{ href: "#paliers", label: "Voir les paliers" }} style={{ marginTop: 34 }} />
+              <p className="reperes">Dès 290{"\u00a0"}€ HT par mois et par workflow</p>
             </div>
           </div>
           <div style={{ position: "relative", paddingTop: 70 }}>
@@ -306,8 +303,8 @@ export function OffreMaintenance({ o }: { o: OfferDetail }) {
       </section>
 
       <section className="wrap sec">
-        <h2 className="h2">En continu.</h2>
-        <ol className="g-2" style={{ marginTop: 40, columnGap: 64, rowGap: 0, padding: 0, listStyle: "none" }}>
+        <h2 className="h2 centre">En continu.</h2>
+        <ol className="g-2" style={{ marginTop: 64, columnGap: 64, rowGap: 0, padding: 0, listStyle: "none" }}>
           {o.steps.map((s, k) => (
             <li key={s.title} className="filet" style={{ padding: "20px 0 22px", display: "grid", gridTemplateColumns: "44px 1fr" }}>
               <span className="num" style={k === n - 1 ? { color: "var(--bleu-clair)" } : undefined}>{String(k + 1).padStart(2, "0")}</span>
@@ -323,20 +320,19 @@ export function OffreMaintenance({ o }: { o: OfferDetail }) {
         </ol>
       </section>
 
+      <Manifeste l1="Pour qui." items={o.forWho} />
+
       <section className="wrap sec" id="paliers" style={{ position: "relative" }}>
         <div className="halo" style={{ left: "50%", top: 120, width: 1200, maxWidth: "100%", height: 600, transform: "translateX(-50%)" }} />
-        <div className="tete" style={{ position: "relative" }}>
-          <h2 className="h2">Deux paliers.</h2>
-          <span className="gris" style={{ fontSize: 14 }}>Prix publics, hors taxes.</span>
-        </div>
-        <div className="colonnes" style={{ position: "relative", marginTop: 56, ["--n" as string]: tiers.length }}>
+        <h2 className="h2 centre" style={{ position: "relative" }}>Deux paliers.</h2>
+        <div className="colonnes" style={{ position: "relative", marginTop: 72, ["--n" as string]: tiers.length }}>
           {tiers.map((tr, k) => (
             <div key={tr.name} style={{ paddingRight: 56, paddingLeft: k ? 56 : 0 }}>
               <h3 className="etiquette" style={{ margin: 0, color: k ? "var(--bleu-clair)" : undefined }}>
                 {tr.name}
                 {tr.badge ? <span className="surtitre" style={{ display: "inline", marginLeft: 18 }}>{tr.badge}</span> : null}
               </h3>
-              <p className="grand-prix" style={{ margin: "30px 0 0", fontSize: fluide(120, 80) }}>
+              <p className="grand-prix" style={{ margin: "30px 0 0", fontSize: fluide(104, 72) }}>
                 {tr.amount}
                 <sup>€</sup>
               </p>
@@ -353,13 +349,12 @@ export function OffreMaintenance({ o }: { o: OfferDetail }) {
           ))}
         </div>
         <p className="gris" style={{ position: "relative", marginTop: 48, fontSize: 15 }}>
-          Hébergement et consommation des modèles d'IA chiffrés à part, selon vos volumes.
+          Prix publics, hors taxes. Hébergement et consommation des modèles d'IA chiffrés à part, selon vos volumes.
         </p>
       </section>
 
-      <Manifeste l1="Pour qui." items={o.forWho} />
       <Faq titre="Avant de vous lancer." items={o.faq} />
       <Appel bouton={o.ctaLabel ?? "Parler de la maintenance"} href={contact(o.slug)} />
-    </>
+    </div>
   )
 }

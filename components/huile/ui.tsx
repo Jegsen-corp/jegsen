@@ -126,7 +126,7 @@ export function Chiffres({ cols, note = "Prix publics, hors taxes." }: { cols: C
           </div>
         ))}
       </div>
-      {note ? <p className="gris" style={{ position: "relative", margin: "36px 0 0", fontSize: 14, textAlign: "right" }}>{note}</p> : null}
+      {note ? <p className="gris" style={{ position: "relative", margin: "48px 0 0", maxWidth: 640, fontSize: 14, lineHeight: 1.5 }}>{note}</p> : null}
     </section>
   )
 }
@@ -136,7 +136,7 @@ export function Manifeste({ l1, l2, items, children, id }: { l1: string; l2?: st
   return (
     <section className="wrap sec" id={id}>
       <div className="g-split large centre">
-        <h2 className="titre" style={{ fontSize: fluide(58, 36) }}>
+        <h2 className="h2">
           {l1}
           {l2 ? (
             <>
@@ -159,10 +159,10 @@ export function Manifeste({ l1, l2, items, children, id }: { l1: string; l2?: st
 }
 
 /** Étapes en colonnes à filet vertical. */
-export function Colonnes({ titre, steps, id }: { titre: string; steps: Step[]; id?: string }) {
+export function Colonnes({ titre, steps, id, centre }: { titre: string; steps: Step[]; id?: string; centre?: boolean }) {
   return (
     <section className="wrap sec" id={id}>
-      <h2 className="h2">{titre}</h2>
+      <h2 className={centre ? "h2 centre" : "h2"}>{titre}</h2>
       <ol className="colonnes" style={{ marginTop: 56, padding: 0, listStyle: "none", ["--n" as string]: steps.length }}>
         {steps.map((s, k) => (
           <li key={s.title}>
