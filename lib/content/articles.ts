@@ -20,7 +20,7 @@ export const articles: ArticleMeta[] = [
     crumb: "Facture électronique",
     metaTitle: "Facture électronique 2026-2027 : calendrier et IA | Jegsen",
     description:
-      "Réception obligatoire depuis le 1er septembre 2026, émission pour les PME au 1er septembre 2027 : le calendrier, ce que la réforme automatise, ce qui reste à faire.",
+      "Réception obligatoire depuis septembre 2026, émission pour les PME en septembre 2027 : le calendrier, ce que la réforme automatise, ce qui reste à faire.",
     published: "2026-10-10",
     verified: "2026-10-10",
   },

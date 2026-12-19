@@ -351,7 +351,7 @@ const offerSources: OfferSource[] = [
   {
     slug: "maintenance-suivi-ia",
     metaTitle: "Maintenance et suivi des automatisations IA (MCO) | Jegsen",
-    metaDescription: "Maintenance de vos workflows IA : supervision, correctifs, mises à jour, suivi des gains et, en Premium, les progrès de l'IA tous les six mois. Dès 290 € HT par mois.",
+    metaDescription: "Maintenance de vos workflows IA : supervision, correctifs, mises à jour, suivi des gains, revue d'innovation en Premium. Dès 290 € HT par mois.",
     kicker: "Maintenance des automatisations IA",
     title: "Maintenance et suivi",
     crumb: "Maintenance IA",

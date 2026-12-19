@@ -87,7 +87,7 @@ export default function Accueil() {
 
       <section className="wrap" style={{ paddingTop: 110, paddingBottom: 120 }}>
         <h2 className="h2" style={{ fontSize: fluide(52, 30), maxWidth: "24ch", margin: "0 auto", textAlign: "center", lineHeight: 1.08, letterSpacing: "-0.025em", textWrap: "balance" }}>
-          Les grandes entreprises utilisent déjà l'IA. Les PME, presque pas.
+          Les grandes entreprises utilisent déjà l'IA. Les petites, beaucoup moins.
         </h2>
         <div className="g-2 chiffres-pme" style={{ marginTop: 88, gap: 0, textAlign: "center" }}>
           <div>

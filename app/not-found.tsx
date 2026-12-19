@@ -3,7 +3,8 @@ import { Boutons } from "@/components/huile/ui"
 
 export const metadata: Metadata = {
   title: { absolute: "Page introuvable | Jegsen" },
-  robots: { index: false },
+  robots: { index: false, follow: true },
+  alternates: { canonical: null },
 }
 
 export default function NotFound() {

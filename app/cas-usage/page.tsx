@@ -5,7 +5,7 @@ import { pageMeta } from "@/lib/metadata"
 export const metadata: Metadata = pageMeta({
   title: "Cas d'usage de l'IA en entreprise | Jegsen",
   description:
-    "Factures, bons de livraison, e-mails, comptes rendus, appels d'offres, cerveau d'entreprise, workflows agentiques : les usages de l'IA que nous mettons en production.",
+    "Factures, bons de livraison, e-mails, comptes rendus, appels d'offres, cerveau d'entreprise, workflows agentiques : l'IA que nous mettons en production.",
   path: "/cas-usage",
 })
 
