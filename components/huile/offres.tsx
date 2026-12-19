@@ -16,9 +16,9 @@ const a = <span className="a">à</span>
 
 /** Ce que le diagnostic apporte, tiré de ses livrables. */
 const APPORTS = [
-  { titre: "Où l'IA rapporte.", texte: "Vos processus cartographiés : ceux où l'IA fait gagner du temps, et ceux où elle n'apporte rien." },
-  { titre: "Combien elle rapporte.", texte: "Deux cas d'usage chiffrés, avec des hypothèses de retour sur investissement explicites et vérifiables." },
-  { titre: "Par où commencer.", texte: "Une feuille de route priorisée, les risques identifiés, une restitution orale à votre direction." },
+  { titre: "Où l'IA rapporte.", texte: "La carte de vos processus, avec ceux où elle n'apporte rien." },
+  { titre: "Combien elle rapporte.", texte: "Gain, coût et délai de retour, calculés sur vos chiffres." },
+  { titre: "Par où commencer.", texte: "Les premiers chantiers, classés, avec leurs risques." },
 ]
 
 export function OffreDiagnostic({ o }: { o: OfferDetail }) {
@@ -87,7 +87,7 @@ export function OffreDiagnostic({ o }: { o: OfferDetail }) {
               1{NB}500<sup>€</sup>
             </p>
             <p className="corps" style={{ marginTop: 24, fontSize: 18, maxWidth: "46ch" }}>
-              HT, au forfait, en une semaine. Déduit de l'intégration à partir de 5{NB}000{"\u00a0"}€{"\u00a0"}HT.
+              HT, au forfait. Déduit d'une intégration de 5{NB}000{"\u00a0"}€{"\u00a0"}HT ou plus.
             </p>
             <Peint href={cta.href} className="mt-9">
               {cta.label}
@@ -185,7 +185,7 @@ export function OffreIntegration({ o }: { o: OfferDetail }) {
       </section>
       <Manifeste l1="Ce que" l2="vous obtenez." items={o.deliverables} />
       <Chiffres
-        note="Prix publics, hors taxes. Au-delà d'un processus simple, le prix dépend des outils, des volumes et des contrôles."
+        note="Au-delà d'un processus simple, le prix dépend des outils, des volumes et des contrôles."
         cols={[
           { label: "Prix", dessus: "dès", valeur: `2${NB}900`, unite: "€", detail: "HT, prix ferme." },
           { label: "Durée", valeur: <>2{a}6</>, detail: "semaines." },
@@ -235,7 +235,6 @@ export function OffreFormation({ o }: { o: OfferDetail }) {
           <GrandPrix montant="950" legende={<>HT par participant, en session ouverte. Maintenue dès {p?.minPeople ?? 4}{"\u00a0"}inscrits.</>} />
           <GrandPrix montant={`3${NB}500`} bleu legende={<>HT pour votre équipe, dans vos locaux. De {p?.teamMin ?? 3} à {p?.teamMax ?? 10}{"\u00a0"}personnes.</>} />
         </div>
-        <p className="gris" style={{ margin: "48px 0 0", fontSize: 14, textAlign: "center" }}>Prix publics, hors taxes.</p>
       </section>
       <Faq titre="Avant de vous lancer." items={o.faq} />
       <Appel bouton="Former vos équipes" href={contact(o.slug)} />
@@ -349,7 +348,7 @@ export function OffreMaintenance({ o }: { o: OfferDetail }) {
           ))}
         </div>
         <p className="gris" style={{ position: "relative", marginTop: 48, fontSize: 15 }}>
-          Prix publics, hors taxes. Hébergement et consommation des modèles d'IA chiffrés à part, selon vos volumes.
+          Hébergement et consommation des modèles d'IA chiffrés à part, selon vos volumes.
         </p>
       </section>
 

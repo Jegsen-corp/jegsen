@@ -117,7 +117,7 @@ const offerSources: OfferSource[] = [
     faq: [
       {
         q: "Que se passe-t-il si aucun cas d'usage n'est rentable ?",
-        a: "Nous vous le disons. Un diagnostic qui conclut qu'il ne faut pas investir maintenant vous évite une dépense inutile. C'est un résultat aussi utile qu'une feuille de route.",
+        a: "Nous vous le disons. Un diagnostic qui conclut qu'il ne faut pas investir maintenant vous évite une dépense inutile.",
       },
       {
         q: "De quelles données avez-vous besoin ?",
@@ -250,7 +250,7 @@ const offerSources: OfferSource[] = [
       },
       {
         q: "Que se passe-t-il quand l'IA se trompe ?",
-        a: "Le workflow est conçu pour cela : contrôles de cohérence automatiques et, en cas de doute, transmission à un humain. Les exceptions sont tracées et mesurées.",
+        a: "Des contrôles de cohérence l'arrêtent, et le cas passe à une personne. Chaque exception est tracée et comptée.",
       },
       {
         q: "Où sont traitées nos données ?",
@@ -285,7 +285,7 @@ const offerSources: OfferSource[] = [
     factDeliverable: "Équipes formées",
     forWho: [
       "Vos salariés utilisent déjà des outils d'IA, sans règles communes.",
-      "Vous avez déployé une solution et voulez qu'elle soit réellement adoptée.",
+      "Vous avez déployé un outil d'IA, et il sert peu.",
       "Vous devez organiser la maîtrise de l'IA de vos équipes (article 4 du règlement européen sur l'IA).",
     ],
     stepsLead: "Deux jours par groupe, en session ouverte ou dans vos locaux, avec un bilan fondé sur vos chiffres.",
@@ -322,7 +322,7 @@ const offerSources: OfferSource[] = [
       },
       {
         q: "Session ouverte ou formation dans vos locaux ?",
-        a: "En session ouverte, chaque participant paie 950 € HT pour les deux jours, aux côtés de personnes d'autres entreprises. La session est maintenue dès quatre inscrits. Dans vos locaux, la formation coûte 3 500 € HT pour toute votre équipe, de trois à dix personnes, et les ateliers portent sur vos propres tâches.",
+        a: "En session ouverte, vous inscrivez quelques personnes aux côtés d'autres entreprises. Dans vos locaux, toute l'équipe se forme ensemble, sur vos propres tâches.",
       },
       {
         q: "Et si nous sommes plus de dix ?",
@@ -334,7 +334,7 @@ const offerSources: OfferSource[] = [
       },
       {
         q: "Est-ce que cela répond à l'obligation de maîtrise de l'IA ?",
-        a: "Le programme constitue une mesure concrète de développement de la maîtrise de l'IA et produit des traces écrites (charte, supports, participation). L'appréciation de votre conformité reste de votre ressort ou de celui de votre conseil juridique.",
+        a: "Le programme est une mesure de développement de la maîtrise de l'IA, et il laisse des traces écrites (charte, supports, participation). Votre conformité s'apprécie avec votre conseil juridique.",
       },
     ],
   },
@@ -399,7 +399,7 @@ const offerSources: OfferSource[] = [
       },
     ],
     forWho: [
-      "Un workflow d'IA tourne en production et vos équipes en dépendent au quotidien.",
+      "Vos équipes dépendent chaque jour d'un workflow d'IA.",
       "Vos logiciels, vos documents et les modèles d'IA évoluent, et le workflow doit suivre.",
       "Vous voulez continuer à mesurer les gains après la mise en production.",
     ],
@@ -407,7 +407,7 @@ const offerSources: OfferSource[] = [
     steps: [
       {
         title: "Mise sous supervision",
-        text: "Indicateurs, alertes et journal des exceptions.",
+        text: "Indicateurs et journal des exceptions, posés au démarrage.",
       },
       {
         title: "Surveillance",

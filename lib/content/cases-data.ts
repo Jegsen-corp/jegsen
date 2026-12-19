@@ -20,7 +20,6 @@ export const useCases: UseCase[] = [
     today: [
       "Le savoir d'une entreprise vit dans des dossiers partagés, des boîtes e-mail, des logiciels métiers et la mémoire de quelques personnes. Retrouver la bonne procédure ou le bon contrat prend du temps, et la réponse dépend souvent de qui est présent.",
       "Quand une personne expérimentée part, une partie de ce savoir part avec elle. Quand une personne arrive, il lui faut des semaines pour savoir où chercher.",
-      "Un assistant d'IA générique ne connaît pas vos données. Pour qu'il réponde juste, il faut lui donner accès à vos documents, de façon organisée, sécurisée et à jour : c'est le rôle du cerveau d'entreprise.",
     ],
     howTitle: "Comment nous le construisons.",
     steps: [
@@ -131,7 +130,7 @@ export const useCases: UseCase[] = [
     ],
     today: [
       "Beaucoup de processus ne se résument pas à une seule tâche. Il faut lire une demande, consulter deux ou trois logiciels, appliquer une règle, puis créer ou mettre à jour un enregistrement. Une automatisation classique bloque dès que la demande sort du format prévu.",
-      "Un agent IA sait interpréter une demande rédigée librement, choisir l'outil à utiliser et enchaîner les actions. Sans cadre, il peut aussi se tromper avec aplomb. Tout l'enjeu est de définir ce qu'il a le droit de faire seul, et ce qui doit être validé.",
+      "Un agent IA sait interpréter une demande rédigée librement, choisir l'outil à utiliser et enchaîner les actions. Sans cadre, il peut aussi se tromper avec aplomb. Il faut donc définir ce qu'il a le droit de faire seul, et ce qui doit être validé.",
     ],
     howTitle: "Comment nous le construisons.",
     steps: [
@@ -253,7 +252,7 @@ export const useCases: UseCase[] = [
       },
       {
         title: "Grille des exigences",
-        text: "Chaque exigence devient une ligne d'une grille de conformité, avec sa source dans le dossier. Vous décidez en connaissance de cause de répondre ou non.",
+        text: "Chaque exigence devient une ligne d'une grille de conformité, avec sa source dans le dossier. Vous décidez alors de répondre ou non.",
       },
       {
         title: "Préparation du mémoire",
@@ -265,7 +264,7 @@ export const useCases: UseCase[] = [
       },
       {
         title: "Relecture et dépôt",
-        text: "Vos équipes relisent, fixent les prix, ajustent la stratégie et déposent. Rien ne part sans une personne.",
+        text: "Vos équipes relisent, fixent les prix, ajustent la stratégie et déposent.",
       },
     ],
     cards: [
@@ -320,7 +319,7 @@ export const useCases: UseCase[] = [
     faq: [
       {
         q: "L'IA rédige-t-elle le mémoire à notre place ?",
-        a: "Elle prépare une première version, exigence par exigence, à partir de ce que vous avez déjà écrit. Vos équipes la relisent, la complètent et décident de ce qui est envoyé. Sans relecture, rien ne part.",
+        a: "Elle prépare une première version, exigence par exigence, à partir de ce que vous avez déjà écrit. Vos équipes la relisent, la complètent et décident de ce qui est envoyé.",
       },
       {
         q: "Cela fonctionne-t-il pour les appels d'offres privés ?",
@@ -332,7 +331,7 @@ export const useCases: UseCase[] = [
       },
       {
         q: "Et si une exigence n'a pas de réponse dans nos documents ?",
-        a: "La grille le signale clairement, avec la ligne du dossier concernée. C'est à vos équipes d'y répondre, l'IA ne comble pas les trous.",
+        a: "La grille le signale, avec la ligne du dossier concernée. C'est à vos équipes d'y répondre, l'IA ne comble pas les trous.",
       },
     ],
   },
@@ -752,7 +751,7 @@ export const useCases: UseCase[] = [
       },
       {
         q: "Le résultat est-il fiable ?",
-        a: "Le compte rendu est un premier jet de bonne qualité, mais il doit être relu : l'IA peut mal attribuer une décision ou mal comprendre un terme technique.",
+        a: "C'est un premier jet, à relire : l'IA peut mal attribuer une décision ou mal comprendre un terme technique.",
       },
       {
         q: "Peut-on l'utiliser pour des rapports d'intervention ?",

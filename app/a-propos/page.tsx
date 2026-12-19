@@ -13,15 +13,15 @@ export const metadata: Metadata = pageMeta({
 })
 
 const vision = [
-  "Notre conviction : chaque entreprise possède déjà, dans ses documents et ses données, la matière d'un véritable cerveau d'entreprise. Notre travail consiste à l'organiser et à le brancher sur les processus qui comptent.",
-  `En parallèle de nos missions, nous développons ${product.name}, l'aide à la décision des comités de direction, à partir de ce que nous voyons chez nos clients. Notre ambition : une entreprise qui allie expertise technique, accompagnement humain et produits évolutifs.`,
+  "Notre conviction : chaque entreprise possède déjà, dans ses documents et ses données, la matière d'un cerveau d'entreprise. Nous l'organisons et le branchons sur les processus qui comptent.",
+  "Notre ambition : une entreprise qui allie expertise technique, accompagnement humain et produits évolutifs.",
   "Nous sommes basés à Nantes et intervenons partout en France.",
 ]
 
 const valeurs = [
   { titre: "Mesurer plutôt que promettre", texte: "Nous relevons vos indicateurs avant d'automatiser, puis après. Les gains annoncés sont ceux que vous constatez." },
   { titre: "Accompagner les personnes", texte: "Une solution n'a de valeur que si les équipes l'adoptent. La formation fait partie du travail, pas d'une option." },
-  { titre: "Construire des produits", texte: `Ce que nous voyons sur le terrain devient du logiciel. Notre premier produit, ${product.name}, aide les comités de direction à préparer leurs décisions.` },
+  { titre: "Construire des produits", texte: "Ce que nous voyons sur le terrain devient du logiciel." },
 ]
 
 export default function AboutPage() {

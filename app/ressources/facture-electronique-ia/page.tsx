@@ -7,7 +7,7 @@ export const metadata: Metadata = articleMetadata("facture-electronique-ia")
 export default function FactureElectroniqueIaArticle() {
   return (
     <ArticleLayout slug="facture-electronique-ia">
-      <div className="note mb-8"><strong>En bref.</strong> Toutes les entreprises doivent pouvoir recevoir des factures électroniques depuis le 1er septembre 2026. Les PME devront en émettre à partir du 1er septembre 2027. Les données arrivent désormais structurées, mais le rapprochement, l'imputation et le contrôle restent à faire : c'est là que l'automatisation garde tout son intérêt.</div>
+      <div className="note mb-8"><strong>En bref.</strong> Toutes les entreprises doivent pouvoir recevoir des factures électroniques depuis le 1er septembre 2026. Les PME devront en émettre à partir du 1er septembre 2027. Les données arrivent désormais structurées, mais le rapprochement, l'imputation et le contrôle restent à faire : c'est là que l'automatisation reste utile.</div>
       <h2>Le calendrier</h2>
       <ul>
         <li><strong>Depuis le 1er septembre 2026</strong> : toutes les entreprises assujetties à la TVA doivent être en mesure de recevoir des factures électroniques. Les grandes entreprises et les ETI doivent aussi les émettre sous ce format.</li>
@@ -27,7 +27,7 @@ export default function FactureElectroniqueIaArticle() {
         <li><strong>le traitement des pièces hors circuit</strong> : factures étrangères, bons de livraison, notes et justificatifs.</li>
         <li><strong>le circuit de validation</strong> interne avant paiement.</li>
       </ul>
-      <p>Ce sont précisément des tâches de vérification et de rapprochement, répétitives et à fort volume, que l'IA et l'automatisation traitent bien, à condition de laisser à une personne les cas qui sortent des règles.</p>
+      <p>Ce sont des tâches de vérification et de rapprochement, répétitives et à fort volume, que l'IA et l'automatisation traitent bien, à condition de laisser à une personne les cas qui sortent des règles.</p>
       <h2>Par où commencer</h2>
       <ol>
         <li>Vérifier avec votre expert-comptable et votre éditeur de logiciel que la réception via une plateforme agréée est opérationnelle.</li>

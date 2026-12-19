@@ -14,11 +14,11 @@ export const metadata: Metadata = pageMeta({
 const faq = [
   {
     q: "Vous déplacez-vous dans nos locaux ?",
-    a: "Oui. À Nantes et dans la région, les entretiens du diagnostic, les ateliers de formation et la mise en production se font de préférence sur site, au plus près des équipes qui font le travail.",
+    a: "Oui. À Nantes et dans la région, le diagnostic, les ateliers et la mise en production se font de préférence sur site.",
   },
   {
     q: "Travaillez-vous avec des entreprises hors de Loire-Atlantique ?",
-    a: "Oui, partout en France. Le travail se fait alors à distance, avec des déplacements aux étapes où la présence compte : lancement, ateliers, mise en production.",
+    a: "Oui, partout en France, à distance, avec des déplacements aux étapes clés.",
   },
   {
     q: "Faut-il un service informatique en interne ?",
@@ -58,7 +58,7 @@ export default function NantesPage() {
           <Peint href="/contact">Prendre rendez-vous</Peint>
         </div>
         <p className="lead" style={{ marginTop: 40, maxWidth: "60ch" }}>
-          Jegsen est basé à Nantes. Nous aidons les PME et ETI de Loire-Atlantique et des Pays de la Loire à identifier les processus rentables à automatiser, à les mettre en production dans leurs outils et à former leurs équipes, avec une présence sur site aux moments qui comptent.
+          Jegsen est basé à Nantes. Nous aidons les PME et ETI de Loire-Atlantique et des Pays de la Loire à identifier les processus rentables à automatiser, à les mettre en production dans leurs outils et à former leurs équipes.
         </p>
       </section>
 
@@ -84,7 +84,7 @@ export default function NantesPage() {
               Un projet d'automatisation réussit quand il part du travail réel : observer comment une facture est traitée, comment une demande est triée, où se perdent les minutes. Ce travail se fait mieux dans vos locaux, avec les personnes concernées.
             </p>
             <p className="corps" style={{ margin: 0, fontSize: 19 }}>
-              Être à Nantes nous permet d'être présents au lancement, pendant les ateliers et lors de la mise en production, sans frais de déplacement disproportionnés pour un projet de PME.
+              Être à Nantes nous permet de venir sans frais de déplacement disproportionnés pour un projet de PME.
             </p>
           </div>
         </div>
@@ -118,7 +118,7 @@ export default function NantesPage() {
         <div className="exemples-nantes filet">
           <p className="surtitre">Exemples</p>
           <p style={{ margin: 0, fontFamily: "var(--ft)", fontSize: "clamp(21px,1.8vw,26px)", fontWeight: 500, letterSpacing: "-0.015em", lineHeight: 1.3, maxWidth: "34ch" }}>
-            Factures, bons de livraison, e-mails, comptes rendus, demandes, appels d'offres : ce que nous automatisons le plus souvent.
+            Factures, bons de livraison, e-mails, comptes rendus, demandes, appels d'offres.
           </p>
           <LienCta href="/automatisation-ia-nantes">Voir l'automatisation à Nantes</LienCta>
         </div>

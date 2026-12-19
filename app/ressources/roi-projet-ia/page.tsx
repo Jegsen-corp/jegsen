@@ -8,7 +8,7 @@ export default function RoiProjetIaArticle() {
   return (
     <ArticleLayout slug="roi-projet-ia">
       <div className="note mb-8"><strong>En bref.</strong> Le gain d'une automatisation se calcule à partir de vos volumes, du temps réellement économisé et du coût horaire chargé. Il faut en retrancher le coût de mise en place, les coûts récurrents et le temps passé sur les exceptions. Un gain de temps ne devient un gain financier que si ce temps est réaffecté.</div>
-      <p>Selon l'Insee, 73 % des entreprises françaises qui utilisent l'IA déclarent le faire pour optimiser leurs coûts : gain de temps, de main-d'œuvre, automatisation de tâches répétitives. Encore faut-il pouvoir chiffrer ce gain avant d'investir. Voici la méthode que nous appliquons.</p>
+      <p>Selon l'Insee, 73 % des entreprises françaises qui utilisent l'IA déclarent le faire pour optimiser leurs coûts : gain de temps, de main-d'œuvre, automatisation de tâches répétitives. Encore faut-il pouvoir chiffrer ce gain avant d'investir. Voici notre méthode.</p>
       <h2>1. Le gain annuel brut</h2>
       <p><strong>Gain brut = volume annuel × temps économisé par unité × coût horaire chargé</strong></p>
       <ul>

@@ -27,7 +27,7 @@ export default function ContactPage() {
               Parlons de vos processus.
             </h1>
             <p className="lead" style={{ marginTop: 32, maxWidth: "30ch" }}>
-              Décrivez-nous en quelques lignes la tâche qui mobilise le plus vos équipes. Nous vous proposons un premier échange de 30 minutes pour évaluer si l'automatisation en vaut la peine.
+              Décrivez en quelques lignes la tâche qui occupe le plus vos équipes. Nous vous proposons 30 minutes pour voir si l'automatisation en vaut la peine.
             </p>
             <div className="lignes" style={{ marginTop: 44 }}>
               {assurances.map((a) => (

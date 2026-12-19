@@ -26,7 +26,7 @@ export const SCENES: Record<string, ComponentType> = {
 export const UNE_LIGNE: Record<string, string> = {
   "factures-fournisseurs": "Lues, rapprochées, imputées. Les écarts remontent à une personne.",
   "bons-de-livraison": "Photographiés, lus, enregistrés dans vos outils, réserves comprises.",
-  "tri-emails": "Classés, routés, réponses courantes préparées. Vous gardez la main.",
+  "tri-emails": "Classés, routés, réponses courantes préparées.",
   "comptes-rendus": "Notes et enregistrements, transformés en décisions et actions.",
   "qualification-demandes": "Analysées, priorisées, remises à la bonne personne.",
   "reponse-appel-offres": "Le dossier lu, les exigences relevées, le mémoire préparé. Vous déposez.",

@@ -40,7 +40,7 @@ const faq = [
   },
   {
     q: "Quelle différence avec une automatisation classique ?",
-    a: "Une automatisation classique suit des règles fixes et bute sur les documents ou les messages qui varient. L'IA sait lire un document non standard ou comprendre une demande formulée librement. Nous combinons les deux : des règles là où elles suffisent, l'IA là où le contenu varie.",
+    a: "Une automatisation classique suit des règles fixes et bute sur les documents ou les messages qui varient. L'IA sait lire un document non standard ou comprendre une demande formulée librement. Nous utilisons l'une ou l'autre selon l'étape.",
   },
   {
     q: "Combien coûte une automatisation par l'IA ?",
