@@ -84,19 +84,21 @@ export function TitreDecale({ l1, l2, taille, decal, as: As = "h1", style }: { l
 }
 
 /** En-tête des pages d'offres : surtitre, titre en casse normale, phrase courte, boutons, et au besoin une ligne de repères. */
-export function HerosOffre({ crumb, surtitre, titre, lead, cta, lien, reperes }: {
-  crumb: string; surtitre: string; titre: string; lead: string; cta: Lien; lien: Lien; reperes?: ReactNode
+export function HerosOffre({ crumb, surtitre, titre, lead, cta, lien, reperes, centre }: {
+  crumb: string; surtitre: string; titre: string; lead: string; cta: Lien; lien: Lien; reperes?: ReactNode; centre?: boolean
 }) {
   return (
     <section className="wrap haut" style={{ position: "relative" }}>
-      <div className="halo" style={{ left: "58%", top: 120, width: 1100, maxWidth: "100%", height: 560, transform: "translateX(-50%)" }} />
-      <div style={{ position: "relative" }}>
+      <div className="halo" style={{ left: centre ? "50%" : "58%", top: 120, width: 1100, maxWidth: "100%", height: 560, transform: "translateX(-50%)" }} />
+      <div className={centre ? "heros-centre" : undefined} style={{ position: "relative" }}>
         <Miettes items={[{ label: "Offres" }, { label: crumb }]} />
-        <p className="surtitre" style={{ marginTop: 72 }}>{surtitre}</p>
-        <h1 className="h1" style={{ marginTop: 22, fontSize: fluide(96, 42), maxWidth: "13ch" }}>{titre}</h1>
-        <p className="lead" style={{ marginTop: 36, maxWidth: 520, color: "var(--texte)", textWrap: "balance" }}>{lead}</p>
-        <Boutons cta={cta} lien={lien} style={{ marginTop: 40 }} />
-        {reperes ? <p className="reperes">{reperes}</p> : null}
+        <div>
+          <p className="surtitre" style={{ marginTop: 72 }}>{surtitre}</p>
+          <h1 className="h1" style={{ marginTop: 22, fontSize: fluide(96, 42), maxWidth: "13ch" }}>{titre}</h1>
+          <p className="lead" style={{ marginTop: 36, maxWidth: 520, color: "var(--texte)", textWrap: "balance" }}>{lead}</p>
+          <Boutons cta={cta} lien={lien} style={{ marginTop: 40 }} />
+          {reperes ? <p className="reperes">{reperes}</p> : null}
+        </div>
       </div>
     </section>
   )
@@ -133,7 +135,7 @@ export function Chiffres({ cols, note = "Prix publics, hors taxes." }: { cols: C
 export function Manifeste({ l1, l2, items, children, id }: { l1: string; l2?: string; items: ReactNode[]; children?: ReactNode; id?: string }) {
   return (
     <section className="wrap sec" id={id}>
-      <div className="g-split large">
+      <div className="g-split large centre">
         <h2 className="titre" style={{ fontSize: fluide(58, 36) }}>
           {l1}
           {l2 ? (

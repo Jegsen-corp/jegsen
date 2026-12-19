@@ -86,10 +86,10 @@ export default function Accueil() {
       </section>
 
       <section className="wrap" style={{ paddingTop: 110, paddingBottom: 120 }}>
-        <h2 className="h2" style={{ fontSize: fluide(40, 28), maxWidth: 620, lineHeight: 1.1, letterSpacing: "-0.02em" }}>
+        <h2 className="h2" style={{ fontSize: fluide(52, 30), maxWidth: "24ch", margin: "0 auto", textAlign: "center", lineHeight: 1.08, letterSpacing: "-0.025em", textWrap: "balance" }}>
           Les grandes entreprises utilisent déjà l'IA. Les PME, presque pas.
         </h2>
-        <div className="g-2 chiffres-pme" style={{ marginTop: 80, gap: 0 }}>
+        <div className="g-2 chiffres-pme" style={{ marginTop: 88, gap: 0, textAlign: "center" }}>
           <div>
             <p className="chiffre" style={{ margin: 0 }}>58 %</p>
             <p style={{ margin: "22px 0 0", fontSize: 16, color: "var(--gris-fonce)" }}>250 salariés et plus</p>
@@ -102,9 +102,9 @@ export default function Accueil() {
       </section>
 
       <section className="wrap" style={{ paddingTop: 120, paddingBottom: 120 }}>
-        <div className="g-split large">
+        <div className="g-split large centre">
           <h2 className="titre" style={{ fontSize: fluide(68, 40) }}>Une personne garde la main.</h2>
-          <div className="lignes" style={{ paddingTop: 8 }}>
+          <div className="lignes">
             {PRINCIPES.map((p) => (
               <p key={p} style={{ fontSize: 21, lineHeight: 1.35, color: "var(--creme)" }}>
                 {p}

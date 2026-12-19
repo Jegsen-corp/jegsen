@@ -33,11 +33,12 @@ export function OffreDiagnostic({ o }: { o: OfferDetail }) {
         cta={cta}
         lien={{ href: "#deroule", label: "Voir le déroulé" }}
         reperes={<>1 semaine · 1{NB}500{"\u00a0"}€ HT, au forfait</>}
+        centre
       />
 
       {/* d'abord ce que le diagnostic apporte */}
       <section className="wrap respire">
-        <h2 className="h2">Ce que vous saurez.</h2>
+        <h2 className="h2 centre">Ce que vous saurez.</h2>
         <div className="apports">
           {APPORTS.map((a, k) => (
             <div key={a.titre}>
@@ -63,7 +64,7 @@ export function OffreDiagnostic({ o }: { o: OfferDetail }) {
       </section>
 
       <section className="wrap respire" id="deroule">
-        <h2 className="h2">Une semaine, quatre étapes.</h2>
+        <h2 className="h2 centre">Une semaine, quatre étapes.</h2>
         <ol className="rail">
           {o.steps.map((s, k) => (
             <li key={s.title}>

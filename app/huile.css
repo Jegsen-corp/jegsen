@@ -1735,7 +1735,7 @@ a {
 .reperes {
   margin: 36px 0 0;
   padding-top: 20px;
-  max-width: 640px;
+  max-width: 520px;
   border-top: 1px solid var(--filet);
   font-size: 15px;
   line-height: 1.5;
@@ -1789,4 +1789,26 @@ a {
     margin-top: 28px;
     border-top: 1px solid var(--filet);
   }
+}
+
+
+/* en-tête d'offre centré, sans illustration */
+.heros-centre {
+  text-align: center;
+}
+.heros-centre .miettes,
+.heros-centre .boutons {
+  justify-content: center;
+}
+.heros-centre .h1,
+.heros-centre .lead,
+.heros-centre .reperes {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* titre de section pleine largeur, centré au-dessus de son bloc */
+.h2.centre {
+  text-align: center;
+  text-wrap: balance;
 }
