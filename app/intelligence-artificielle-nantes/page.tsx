@@ -49,9 +49,10 @@ export default function NantesPage() {
         <Miettes items={[{ label: "IA à Nantes" }]} />
         <p style={{ margin: "72px 0 0", display: "flex", gap: 14, alignItems: "center", fontSize: 13, color: "var(--gris)" }}>
           <span aria-hidden="true" style={{ width: 9, height: 9, borderRadius: "50%", background: "var(--bleu)", boxShadow: "0 0 0 5px rgba(51,85,255,.22)" }} />
-          <span style={{ fontWeight: 700, letterSpacing: ".16em", color: "var(--creme)" }}>NANTES</span>
+          <span style={{ fontWeight: 700, letterSpacing: ".16em", color: "var(--creme)", textTransform: "uppercase" }}>Nantes</span>
+          <span className="sr">, </span>
           <span aria-hidden="true" style={{ width: 1, height: 14, background: "rgba(239,238,248,.3)" }} />
-          Loire-Atlantique · Pays de la Loire
+          <span>Loire-Atlantique, Pays de la Loire</span>
         </p>
         <div className="tete" style={{ marginTop: 30 }}>
           <h1 className="h1 moyen" style={{ maxWidth: "15ch" }}>Intégration et formation à l'IA pour les entreprises nantaises.</h1>

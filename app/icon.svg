@@ -1,6 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <style>.i{stroke:#0b0d12;fill:#0b0d12}.a{fill:#3355ff}@media (prefers-color-scheme:dark){.i{stroke:#f3f4f6;fill:#f3f4f6}.a{fill:#7d96ff}}</style>
-  <path class="i" d="M32 10A22 22 0 1 1 10 32" fill="none" style="fill:none" stroke-width="7" stroke-linecap="round"/>
-  <circle class="a" cx="10" cy="32" r="6"/>
-  <circle class="i" cx="32" cy="32" r="3.6" style="stroke:none"/>
+  <rect width="64" height="64" fill="#0b0d12"/>
+  <g transform="translate(32 32) scale(1.75) translate(-12 -12)">
+    <path d="M3 12A9 9 0 1 0 12 3" fill="none" stroke="#f3f4f6" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="3" cy="12" r="2.3" fill="#3355ff"/>
+    <circle cx="12" cy="12" r="1.9" fill="#f3f4f6"/>
+  </g>
 </svg>

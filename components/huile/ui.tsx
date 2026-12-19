@@ -50,7 +50,6 @@ export function Miettes({ items }: { items: { label: string; href?: string }[] }
         <ol>
           {tous.map((c, i) => (
             <li key={c.label}>
-              {i > 0 ? <span aria-hidden="true">/</span> : null}
               {c.href && i < tous.length - 1 ? <Link href={c.href}>{c.label}</Link> : <span aria-current={i === tous.length - 1 ? "page" : undefined}>{c.label}</span>}
             </li>
           ))}

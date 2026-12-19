@@ -538,6 +538,10 @@ a {
   display: inline-flex;
   gap: 10px;
 }
+/* séparateur dessiné en CSS : les moteurs ne le lisent pas comme du texte */
+.miettes li + li::before {
+  content: "/" / "";
+}
 .miettes a:hover {
   color: var(--creme);
 }
