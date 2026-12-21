@@ -182,9 +182,10 @@ export function OffreIntegration({ o }: { o: OfferDetail }) {
         </div>
         <Crete steps={o.steps} />
         <div className="wrap">
-          <ol className="g-4" style={{ gap: 0, padding: 0, listStyle: "none" }}>
-            {o.steps.map((s) => (
+          <ol className="g-4 etapes-crete" style={{ columnGap: 0, padding: 0, listStyle: "none" }}>
+            {o.steps.map((s, k) => (
               <li key={s.title} style={{ textAlign: "center", padding: "0 20px" }}>
+                <span className="num" aria-hidden="true">{String(k + 1).padStart(2, "0")}</span>
                 <h3 className="h3" style={{ fontSize: 22 }}>{s.title}</h3>
                 <p className="corps" style={{ marginTop: 10, fontSize: 15.5 }}>{s.text}</p>
               </li>

@@ -96,7 +96,7 @@ export default function NantesPage() {
           <h2 className="h2">Trois façons de commencer.</h2>
           <span className="gris" style={{ fontSize: 15 }}>Prix publics, hors taxes.</span>
         </div>
-        <div className="g-3" style={{ marginTop: 56, gap: 0 }}>
+        <div className="g-3" style={{ marginTop: 56, columnGap: 0 }}>
           {offres.map((o, k) => (
             <Link key={o.slug} href={offerHref(o.slug)} className="maj">
               <h3 className="nom" style={{ margin: 0, color: k === 0 ? "var(--bleu-clair)" : undefined }}>{o.nom}</h3>

@@ -41,12 +41,12 @@ export default function Accueil() {
         </div>
       </section>
 
-      <section className="wrap offres-v" style={{ paddingTop: 60, paddingBottom: 140 }}>
-        <div className="tete" style={{ alignItems: "baseline", marginBottom: 70 }}>
+      <section className="wrap offres-v" style={{ paddingTop: 60, paddingBottom: fluide(140, 88) }}>
+        <div className="tete" style={{ alignItems: "baseline", marginBottom: fluide(70, 40) }}>
           <h2 className="h2">Nos offres.</h2>
           <span style={{ fontSize: 15, color: "var(--gris)" }}>Prix publics, hors taxes.</span>
         </div>
-        <div className="g-4" style={{ gap: 0 }}>
+        <div className="g-4" style={{ columnGap: 0 }}>
           {OFFRES.map((o, k) => (
             <Link key={o.slug} href={offerHref(o.slug)} className="maj">
               <h3 className="nom" style={{ margin: 0, color: k === 0 ? "var(--bleu-clair)" : undefined }}>
@@ -67,7 +67,7 @@ export default function Accueil() {
         </div>
       </section>
 
-      <section className="wrap" style={{ paddingTop: 130, paddingBottom: 130 }}>
+      <section className="wrap" style={{ paddingTop: fluide(130, 72), paddingBottom: fluide(130, 72) }}>
         <div className="g-split" style={{ gap: 40 }}>
           <div>
             <p className="surtitre" style={{ marginBottom: 20 }}>Cerveau d'entreprise</p>
@@ -85,11 +85,11 @@ export default function Accueil() {
         </div>
       </section>
 
-      <section className="wrap" style={{ paddingTop: 110, paddingBottom: 120 }}>
+      <section className="wrap" style={{ paddingTop: fluide(110, 72), paddingBottom: fluide(120, 72) }}>
         <h2 className="h2" style={{ fontSize: fluide(52, 30), maxWidth: "24ch", margin: "0 auto", textAlign: "center", lineHeight: 1.08, letterSpacing: "-0.025em", textWrap: "balance" }}>
           Les grandes entreprises utilisent déjà l'IA. Les petites, beaucoup moins.
         </h2>
-        <div className="g-2 chiffres-pme" style={{ marginTop: 88, gap: 0, textAlign: "center" }}>
+        <div className="g-2 chiffres-pme" style={{ marginTop: fluide(88, 48), gap: 0, textAlign: "center" }}>
           <div>
             <p className="chiffre" style={{ margin: 0 }}>58 %</p>
             <p style={{ margin: "22px 0 0", fontSize: 16, color: "var(--gris-fonce)" }}>250 salariés et plus</p>
@@ -101,7 +101,7 @@ export default function Accueil() {
         </div>
       </section>
 
-      <section className="wrap" style={{ paddingTop: 120, paddingBottom: 120 }}>
+      <section className="wrap" style={{ paddingTop: fluide(120, 72), paddingBottom: fluide(120, 72) }}>
         <div className="g-split large centre">
           <h2 className="titre" style={{ fontSize: fluide(68, 40) }}>Une personne garde la main.</h2>
           <div className="lignes">

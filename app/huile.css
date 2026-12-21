@@ -1909,3 +1909,89 @@ a {
     margin-left: 0 !important;
   }
 }
+
+/* ---------------------------------------------------------------- ajustements responsive */
+
+/* le bouton du héros respire sous la phrase */
+.heros .sous p {
+  margin-bottom: 28px;
+}
+
+/* cibles tactiles : même rendu, zone cliquable d'au moins 32 px */
+.pied ul {
+  gap: 0;
+}
+.pied li a {
+  display: inline-block;
+  padding: 6px 0;
+}
+.pied li:not(:has(a)) {
+  padding: 6px 0;
+}
+.pied-bas a,
+.miettes a {
+  display: inline-block;
+  padding: 7px 0;
+  margin: -7px 0;
+}
+.marque {
+  padding: 4px 0;
+}
+
+/* étapes sous la crête : numérotées dès que la grille ne suit plus les repères */
+.etapes-crete .num {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  .etapes-crete {
+    row-gap: 44px;
+  }
+  .etapes-crete .num {
+    display: block;
+    margin-bottom: 8px;
+  }
+}
+
+/* colonnes d'offres empilées : un filet entre deux offres, pas sous le lien */
+@media (max-width: 860px) {
+  .offres-v .g-3 {
+    row-gap: 28px;
+  }
+  .offres-v .g-3 > .maj {
+    padding: 28px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--filet);
+  }
+  .offres-v .g-3 > .maj:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .offres-v .g-3 > .maj p {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .offres-v .g-4 {
+    row-gap: 28px;
+  }
+  .maj p {
+    min-height: 0;
+  }
+
+  /* titre du héros en trois lignes équilibrées, sans mot isolé */
+  .heros h1 {
+    text-wrap: balance;
+  }
+  .heros h1 .l {
+    display: inline;
+  }
+  .heros {
+    min-height: 620px;
+    padding: 148px var(--marge) 88px;
+  }
+  .heros .sous {
+    margin-top: 28px;
+  }
+}
