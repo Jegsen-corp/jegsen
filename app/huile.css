@@ -686,7 +686,8 @@ a {
 
 .heros {
   position: relative;
-  height: 940px;
+  /* la hauteur suit l'écran visible, sans dépasser la maquette (940 px) */
+  height: clamp(600px, calc(100svh / var(--z, 1)), 940px);
   overflow: hidden;
 }
 .heros > img,
@@ -713,19 +714,22 @@ a {
   z-index: 4;
   max-width: 1440px;
   margin-inline: auto;
+  padding-top: 72px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(32px, 3.472vw, 50px);
 }
+/* positions de la maquette 1440, proportionnelles à la largeur en dessous */
 .heros h1 {
-  position: absolute;
-  left: 150px;
-  top: 300px;
-  font-size: 118px;
-  --decal: 250px;
+  margin-left: clamp(0px, 10.417vw, 150px);
+  font-size: clamp(64px, 8.194vw, 118px);
+  --decal: clamp(0px, 17.361vw, 250px);
 }
 .heros .sous {
-  position: absolute;
-  left: 660px;
-  top: 566px;
-  width: 400px;
+  margin-left: clamp(0px, 45.833vw, 660px);
+  width: clamp(360px, 27.778vw, 400px);
 }
 .heros .sous p {
   margin: 0;
@@ -868,7 +872,7 @@ a {
 }
 .maj .gros {
   margin-top: 4px;
-  font-size: clamp(72px, 7.2vw, 104px);
+  font-size: clamp(64px, calc(104px - (1440px - 100vw) * 0.1), 104px);
   transition: transform 0.6s var(--courbe);
 }
 .maj:hover .gros {
@@ -904,8 +908,9 @@ a {
 /* le schéma du cerveau */
 .schema {
   position: relative;
-  width: 760px;
-  height: 520px;
+  width: 100%;
+  max-width: 760px;
+  aspect-ratio: 760 / 520;
   justify-self: end;
 }
 .derive {
@@ -1181,21 +1186,6 @@ a {
 
 /* ---------------------------------------------------------------- écrans moyens */
 
-@media (max-width: 1240px) {
-  .heros h1 {
-    left: var(--marge);
-    font-size: clamp(64px, 9vw, 118px);
-    --decal: 18vw;
-  }
-  .heros .sous {
-    left: calc(var(--marge) + 18vw);
-  }
-  .schema {
-    transform: scale(0.82);
-    transform-origin: right top;
-    height: 430px;
-  }
-}
 
 @media (max-width: 1100px) {
   .g-split,
@@ -1227,8 +1217,6 @@ a {
   }
   .schema {
     justify-self: center;
-    transform: none;
-    height: 520px;
   }
 }
 
@@ -1275,12 +1263,12 @@ a {
   .heros .contenu {
     position: relative;
     inset: auto;
+    display: block;
+    padding-top: 0;
   }
   .heros h1,
   .heros .sous {
-    position: relative;
-    left: auto;
-    top: auto;
+    margin-left: 0;
     width: auto;
   }
   .heros h1 {
@@ -1289,11 +1277,6 @@ a {
   .heros .sous {
     margin-top: 36px;
     max-width: 420px;
-  }
-  .schema {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 760 / 520;
   }
   .appel {
     padding: 120px var(--marge);
@@ -1993,5 +1976,275 @@ a {
   }
   .heros .sous {
     margin-top: 28px;
+  }
+}
+
+/* ---------------------------------------------------------------- grands écrans */
+
+/* Au-delà de 1440 px, la page est la maquette 1440 agrandie : mêmes proportions,
+   même composition. Paliers de 40 px (80 px au-delà de 2560 px) ; --z sert aux
+   unités d'écran (svh), que le zoom ne corrige pas. */
+@media (min-width: 1480px) {
+  html {
+    zoom: 1.0278;
+    --z: 1.0278;
+  }
+}
+@media (min-width: 1520px) {
+  html {
+    zoom: 1.0556;
+    --z: 1.0556;
+  }
+}
+@media (min-width: 1560px) {
+  html {
+    zoom: 1.0833;
+    --z: 1.0833;
+  }
+}
+@media (min-width: 1600px) {
+  html {
+    zoom: 1.1111;
+    --z: 1.1111;
+  }
+}
+@media (min-width: 1640px) {
+  html {
+    zoom: 1.1389;
+    --z: 1.1389;
+  }
+}
+@media (min-width: 1680px) {
+  html {
+    zoom: 1.1667;
+    --z: 1.1667;
+  }
+}
+@media (min-width: 1720px) {
+  html {
+    zoom: 1.1944;
+    --z: 1.1944;
+  }
+}
+@media (min-width: 1760px) {
+  html {
+    zoom: 1.2222;
+    --z: 1.2222;
+  }
+}
+@media (min-width: 1800px) {
+  html {
+    zoom: 1.25;
+    --z: 1.25;
+  }
+}
+@media (min-width: 1840px) {
+  html {
+    zoom: 1.2778;
+    --z: 1.2778;
+  }
+}
+@media (min-width: 1880px) {
+  html {
+    zoom: 1.3056;
+    --z: 1.3056;
+  }
+}
+@media (min-width: 1920px) {
+  html {
+    zoom: 1.3333;
+    --z: 1.3333;
+  }
+}
+@media (min-width: 1960px) {
+  html {
+    zoom: 1.3611;
+    --z: 1.3611;
+  }
+}
+@media (min-width: 2000px) {
+  html {
+    zoom: 1.3889;
+    --z: 1.3889;
+  }
+}
+@media (min-width: 2040px) {
+  html {
+    zoom: 1.4167;
+    --z: 1.4167;
+  }
+}
+@media (min-width: 2080px) {
+  html {
+    zoom: 1.4444;
+    --z: 1.4444;
+  }
+}
+@media (min-width: 2120px) {
+  html {
+    zoom: 1.4722;
+    --z: 1.4722;
+  }
+}
+@media (min-width: 2160px) {
+  html {
+    zoom: 1.5;
+    --z: 1.5;
+  }
+}
+@media (min-width: 2200px) {
+  html {
+    zoom: 1.5278;
+    --z: 1.5278;
+  }
+}
+@media (min-width: 2240px) {
+  html {
+    zoom: 1.5556;
+    --z: 1.5556;
+  }
+}
+@media (min-width: 2280px) {
+  html {
+    zoom: 1.5833;
+    --z: 1.5833;
+  }
+}
+@media (min-width: 2320px) {
+  html {
+    zoom: 1.6111;
+    --z: 1.6111;
+  }
+}
+@media (min-width: 2360px) {
+  html {
+    zoom: 1.6389;
+    --z: 1.6389;
+  }
+}
+@media (min-width: 2400px) {
+  html {
+    zoom: 1.6667;
+    --z: 1.6667;
+  }
+}
+@media (min-width: 2440px) {
+  html {
+    zoom: 1.6944;
+    --z: 1.6944;
+  }
+}
+@media (min-width: 2480px) {
+  html {
+    zoom: 1.7222;
+    --z: 1.7222;
+  }
+}
+@media (min-width: 2520px) {
+  html {
+    zoom: 1.75;
+    --z: 1.75;
+  }
+}
+@media (min-width: 2560px) {
+  html {
+    zoom: 1.7778;
+    --z: 1.7778;
+  }
+}
+@media (min-width: 2640px) {
+  html {
+    zoom: 1.8333;
+    --z: 1.8333;
+  }
+}
+@media (min-width: 2720px) {
+  html {
+    zoom: 1.8889;
+    --z: 1.8889;
+  }
+}
+@media (min-width: 2800px) {
+  html {
+    zoom: 1.9444;
+    --z: 1.9444;
+  }
+}
+@media (min-width: 2880px) {
+  html {
+    zoom: 2.0;
+    --z: 2.0;
+  }
+}
+@media (min-width: 2960px) {
+  html {
+    zoom: 2.0556;
+    --z: 2.0556;
+  }
+}
+@media (min-width: 3040px) {
+  html {
+    zoom: 2.1111;
+    --z: 2.1111;
+  }
+}
+@media (min-width: 3120px) {
+  html {
+    zoom: 2.1667;
+    --z: 2.1667;
+  }
+}
+@media (min-width: 3200px) {
+  html {
+    zoom: 2.2222;
+    --z: 2.2222;
+  }
+}
+@media (min-width: 3280px) {
+  html {
+    zoom: 2.2778;
+    --z: 2.2778;
+  }
+}
+@media (min-width: 3360px) {
+  html {
+    zoom: 2.3333;
+    --z: 2.3333;
+  }
+}
+@media (min-width: 3440px) {
+  html {
+    zoom: 2.3889;
+    --z: 2.3889;
+  }
+}
+@media (min-width: 3520px) {
+  html {
+    zoom: 2.4444;
+    --z: 2.4444;
+  }
+}
+@media (min-width: 3600px) {
+  html {
+    zoom: 2.5;
+    --z: 2.5;
+  }
+}
+@media (min-width: 3680px) {
+  html {
+    zoom: 2.5556;
+    --z: 2.5556;
+  }
+}
+@media (min-width: 3760px) {
+  html {
+    zoom: 2.6111;
+    --z: 2.6111;
+  }
+}
+@media (min-width: 3840px) {
+  html {
+    zoom: 2.6667;
+    --z: 2.6667;
   }
 }
