@@ -53,7 +53,7 @@ export default function Accueil() {
                 {o.nom}
               </h3>
               <span className="des">{o.dessus}</span>
-              <p className="gros grand-prix revele" style={{ margin: "4px 0 0" }}>
+              <p className="gros grand-prix revele">
                 {o.prix}
                 <sup>€</sup>
               </p>

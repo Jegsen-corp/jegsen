@@ -101,7 +101,7 @@ export default function NantesPage() {
             <Link key={o.slug} href={offerHref(o.slug)} className="maj">
               <h3 className="nom" style={{ margin: 0, color: k === 0 ? "var(--bleu-clair)" : undefined }}>{o.nom}</h3>
               <span className="des">{o.dessus}</span>
-              <p className="gros grand-prix revele" style={{ margin: "4px 0 0", fontSize: fluide(96, 72) }}>
+              <p className="gros grand-prix revele" style={{ fontSize: fluide(96, 72) }}>
                 {o.prix}
                 <sup>€</sup>
               </p>
